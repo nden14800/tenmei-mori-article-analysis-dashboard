@@ -117,6 +117,20 @@ function extractSourceArray(marker) {
 
 const sourceNewsData = Function('"use strict"; return (' + extractSourceArray('const newsData = [') + ')')();
 const sourceColData = Function('"use strict"; return (' + extractSourceArray('const columnData = [') + ')')();
+
+const latestByDate = (items) => items.reduce((latest, article) => article.date.replaceAll('/', '-') > latest.date.replaceAll('/', '-') ? article : latest, items[0]);
+const latestSourceNews = latestByDate(sourceNewsData);
+const latestSourceColumn = latestByDate(sourceColData);
+const formatSourceDate = (value) => String(value || '').split('/').join('-');
+const expectedHeaderMeta = 'GitHub本体main確認コミット：' + process.env.TENMEI_SOURCE_COMMIT.slice(0, 8)
+  + ' · 記事データ最新公開：ニュース' + formatSourceDate(latestSourceNews.date) + ' ID' + latestSourceNews.id
+  + '／コラム' + formatSourceDate(latestSourceColumn.date) + ' ID' + latestSourceColumn.id;
+const actualHeaderMeta = [...html.matchAll(/<p class="header-meta">([^<]*)<\/p>/g)].map((match) => match[1]).find((value) => value.includes('GitHub本体main確認コミット'));
+assert.strictEqual(actualHeaderMeta, expectedHeaderMeta, 'ヘッダーの確認コミットと最新公開記事を本体mainに同期します');
+assert(sourceSnapshotText.startsWith('【監査履歴】'), '過去のSHA・件数・翻訳数を現行値と誤認しないよう監査履歴と明示します');
+assert(sourceSnapshotText.includes('現行main<strong>' + process.env.TENMEI_SOURCE_COMMIT + '</strong>'), '監査履歴末尾に本体mainの現行コミットを記録します');
+assert(!html.includes('2026-11-27') && !html.includes('e3b9e4f8'), 'ヘッダーに古い本体確認日・コミットを残しません');
+
 const contentHash = (content) => crypto.createHash('sha256').update(String(content || ''), 'utf8').digest('hex');
 const expectedNewsHashes = Object.fromEntries(sourceNewsData.map((article) => [String(article.id), contentHash(article.content)]));
 const expectedColHashes = Object.fromEntries(sourceColData.map((article) => [String(article.id), contentHash(article.content)]));
@@ -310,23 +324,29 @@ const synchronizedInsightFacts = [
   [6, ['11本で平均3,890字', '「新機能」が1,073字']],
   [9, ['38.0%']],
   [10, ['平均794字']],
-  [13, ['107,211字', '64,696字', '171,907字', '1,165字', '938字', '1,068字', '62.4%', '37.6%']],
-  [16, ['ニュースは土曜日22本・日曜日18本', 'コラムは火曜日17本・土曜日14本・日曜日13本・金曜日12本']],
-  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超23本', 'コラムは同じ順に0本、10本、20本、14本、9本、15本', '合計39本', '24.2%']],
-  [18, ['ID87のVer.4.0は4,230字', 'ID89のVer.4.2は4,185字', 'ID65は2,014字', 'ID68が3,197字', '3,346〜6,546字']],
+  [13, ['107,211字', '64,696字', '171,907字', '1,165字', '938字', '1,068字', '62.4%', '37.6%', '約62.4%', '約37.6%']],
+  [14, ['16〜19時台の37本']],
+  [16, ['ニュースは土曜日22本・日曜日18本', 'コラムは火曜日17本・土曜日14本・日曜日13本・金曜日12本', '土曜・日曜の合計が40本']],
+  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超23本', 'コラムは同じ順に0本、10本、20本、14本、9本、16本', '合計39本', '24.2%']],
+  [18, ['ID87のVer.4.0は4,230字', 'ID89のVer.4.2は4,185字', 'ID90のVer.4.3は3,547字', 'ID65は2,014字', 'ID68が3,197字', '3,547〜6,546字']],
   [19, ['1,430字', '1,518字', '1,170字', '1,110字', '1,062字', '755字', '610字', '1,112字', '1,294字', '951字', '944字', '688字', '687字', '647字']],
   [20, ['3,890字', '4,185字']],
+  [22, ['最多の「新機能・改善」は11本']],
   [21, ['1,618字', '1,508字', '1,390字', '1,003字', '634字']],
   [23, ['ニュース11本・コラム19本', 'ニュースは500〜999字が41本、コラムは36本']],
   [27, ['1,165字', '938字', '700.5字', '744字']],
   [29, ['500〜999字帯がニュース41本・コラム36本', '1,000〜1,999字はニュース11本・コラム19本', '2,000〜3,999字はニュース7本・コラム4本', 'ニュース7本、コラム0本']],
   [30, ['ID68の3,197字']],
+  [31, ['2.67本/日']],
+  [33, ['中央値がニュース1日・コラム1.5日']],
   [32, ['ID68（3,197字）', '平均は2,800字']],
   [34, ['ニュース3,902字・コラム1,276字', 'ニュース562字・コラム582字']],
   [35, ['コラムは1月692字、2月762字、5月1,222字、6月1,370字、7月1,151字']],
   [39, ['中央値はニュース700.5字・コラム744字', '2,479字', '1,477字']],
   [24, ['ニュース700.5字、コラム744字', 'コラム569〜1,193字']],
-  [42, ['0.478', '0.287', '56.8％', '38.7％', '5.4％', '10.2％']]
+  [40, ['全体0.44本/日', 'ニュース0.25本/日', 'コラム0.19本/日']],
+  [42, ['0.478', '0.287', '56.8％', '38.7％', '5.4％', '10.2％']],
+  [43, ['中央値はニュース1日・コラム1.5日']]
 ];
 for (const [number, fragments] of synchronizedInsightFacts) {
   const body = chartTextAt(number);
@@ -346,6 +366,17 @@ for (const match of chartDescriptions) {
 const chartNarrativeText = chartDescriptions
   .map((match) => match[1].replace(/<strong class="chart-insight-label">[^<]*<\/strong>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ''))
   .join('');
+
+const staleNarrativeFacts = [
+  '61.8%', '38.2%', '16〜19時台の36本', 'ニュースは土曜・日曜の合計が39本',
+  'ニュースでは1,200字超が22本、コラムでは15本', 'ニュース22本・コラム15本',
+  '3,346字', '3,346〜', '2.69本/日', '全体0.46本/日', 'ニュース0.26本/日',
+  'ニュース・コラムとも1日', '最多の「新機能・改善」は10本'
+];
+for (const staleFact of staleNarrativeFacts) {
+  assert(!chartNarrativeText.includes(staleFact), '古い分析文章を残しません: ' + staleFact);
+}
+
 const descriptionLengths = chartDescriptions.map((match) =>
   Array.from(match[1].replace(/<strong class="chart-insight-label">[^<]*<\/strong>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '')).length
 );
