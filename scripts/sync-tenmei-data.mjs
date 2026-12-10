@@ -326,5 +326,19 @@ const providedSnapshotFields = sourceSnapshotFields.filter(([, value]) => value)
 if (providedSnapshotFields.length && providedSnapshotFields.length !== sourceSnapshotFields.length) throw new Error('source snapshot environment is incomplete');
 for (const [name, value] of sourceSnapshotFields) dashboard = setSourceSnapshotMeta(dashboard, name, value);
 
+function setSourceHeaderMeta(text) {
+  const sourceCommit = process.env.TENMEI_SOURCE_COMMIT;
+  if (!sourceCommit) return text;
+  if (!/^[0-9a-f]{40}$/i.test(sourceCommit)) throw new Error('invalid TENMEI_SOURCE_COMMIT for dashboard header');
+  const formatDate = value => String(value || '').replace(/\\//g, '-');
+  const header = 'GitHub本体main確認コミット：' + sourceCommit.slice(0, 8)
+    + ' · 記事データ最新公開：ニュース' + formatDate(latestNews.date) + ' ID' + latestNews.id
+    + '／コラム' + formatDate(latestColumn.date) + ' ID' + latestColumn.id;
+  const pattern = /<p class="header-meta">GitHub本体[^<]*<\\/p>/;
+  if (!pattern.test(text)) throw new Error('dashboard source confirmation header not found');
+  return text.replace(pattern, '<p class="header-meta">' + header + '</p>');
+}
+dashboard = setSourceHeaderMeta(dashboard);
+
 fs.writeFileSync(DASHBOARD_FILE,dashboard);
 console.log(JSON.stringify({news:news.length,columns:cols.length,total:news.length+cols.length,latestNews,latestColumn},null,2));
