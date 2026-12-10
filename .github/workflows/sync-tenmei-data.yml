@@ -16,6 +16,14 @@ on:
       - "index.html"
       - "scripts/sync-tenmei-data.mjs"
       - "tests/dashboard-data-sync-regression.cjs"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync-tenmei-data.yml"
+      - "index.html"
+      - "scripts/sync-tenmei-data.mjs"
+      - "tests/dashboard-data-sync-regression.cjs"
 
 permissions:
   contents: write
@@ -103,6 +111,7 @@ jobs:
           echo "dashboard source: $(git rev-parse HEAD)"
 
       - name: Commit synchronized data
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
