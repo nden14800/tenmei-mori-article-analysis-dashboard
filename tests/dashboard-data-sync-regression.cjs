@@ -438,8 +438,10 @@ assert.strictEqual(sourceSnapshotMeta['tenmei-source-health-current-blob'], proc
 assert(html.includes('data-source-executive-summary') && html.includes('data-source-snapshot-summary'), '動的なExecutive Summaryと運用スナップショットの更新箇所を保持します');
 const sourceAIGuide = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/ai-guide-knowledge.json', 'utf8'));
 const sourceDocumentHistory = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/public-document-history.json', 'utf8'));
-const sourceSnapshotText = (html.match(/data-source-snapshot-summary>([\\s\\S]*?)<\\/p>/) || [])[1] || '';
-assert(sourceSnapshotText.includes('AI案内の公開FAQがversion ' + sourceAIGuide.version) && sourceSnapshotText.includes(sourceAIGuide.updatedAt.replace(/-/g, '年').replace(/年(\\d{2})年/, '年$1月').replace(/-(\\d{2})$/, '日')) && sourceSnapshotText.includes(sourceAIGuide.entries.length + '項目'), 'AI案内FAQの最新版を運用スナップショットへ記録します');
+const sourceSnapshotText = (html.match(/data-source-snapshot-summary>([\s\S]*?)<\/p>/) || [])[1] || '';
+const [guideYear, guideMonth, guideDay] = sourceAIGuide.updatedAt.split('-').map(Number);
+const guideDateLabel = guideYear + '年' + guideMonth + '月' + guideDay + '日';
+assert(sourceSnapshotText.includes('AI案内の公開FAQがversion ' + sourceAIGuide.version) && sourceSnapshotText.includes(guideDateLabel + '更新・' + sourceAIGuide.entries.length + '項目'), 'AI案内FAQの最新版を運用スナップショットへ記録します');
 for (const key of ['about', 'privacy']) {
   const latest = sourceDocumentHistory.documents[key].versions[0];
   assert(sourceSnapshotText.includes('第' + latest.edition + '版'), '公開文書の最新版を運用スナップショットへ記録します: ' + key);
