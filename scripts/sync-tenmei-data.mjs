@@ -330,11 +330,11 @@ function setSourceHeaderMeta(text) {
   const sourceCommit = process.env.TENMEI_SOURCE_COMMIT;
   if (!sourceCommit) return text;
   if (!/^[0-9a-f]{40}$/i.test(sourceCommit)) throw new Error('invalid TENMEI_SOURCE_COMMIT for dashboard header');
-  const formatDate = value => String(value || '').replace(/\\//g, '-');
+  const formatDate = value => String(value || '').split('/').join('-');
   const header = 'GitHub本体main確認コミット：' + sourceCommit.slice(0, 8)
     + ' · 記事データ最新公開：ニュース' + formatDate(latestNews.date) + ' ID' + latestNews.id
     + '／コラム' + formatDate(latestColumn.date) + ' ID' + latestColumn.id;
-  const pattern = /<p class="header-meta">GitHub本体[^<]*<\\/p>/;
+  const pattern = /<p class="header-meta">GitHub本体[^<]*<\/p>/;
   if (!pattern.test(text)) throw new Error('dashboard source confirmation header not found');
   return text.replace(pattern, '<p class="header-meta">' + header + '</p>');
 }
