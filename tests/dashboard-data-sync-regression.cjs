@@ -266,6 +266,8 @@ assert(analysisSummaryText.includes('最新コラムはID' + latestColumn.id) &&
 assert(totalNewsChars > 0 && totalColChars > 0 && totalArticleChars > 0, '記事本文の総文字数を正の値で集計します');
 assert(html.includes('<dd id="print-total-summary">' + totalArticleCount + '記事・'), '印刷概要の件数を最新データと一致させます');
 assert(html.includes(expectedPeriodSummary), '印刷概要の対象期間を本体mainの最古・最新日と一致させます');
+assert(html.includes('2025年12月10日〜2026年11月22日の348日間'), '前回同期スナップショットの日数を日付範囲から正しく計算します');
+assert(!html.includes('162,787字'), '過去の監査記録にもニュース・コラム合計との算術不整合を残しません');
 assert(html.includes('data-control-id="csv-export-type"') && html.includes('"label":"全記事データ（' + totalArticleCount + '件）"'), '全記事CSVの件数を最新データと一致させます');
 assert((html.match(/<th>内容（抜粋）<\/th>/g) || []).length === 2, '両媒体の一覧説明列を統一する必要があります');
 
