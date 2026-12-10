@@ -128,7 +128,7 @@ const expectedHeaderMeta = 'GitHub本体main確認コミット：' + process.env
 const actualHeaderMeta = [...html.matchAll(/<p class="header-meta">([^<]*)<\/p>/g)].map((match) => match[1]).find((value) => value.includes('GitHub本体main確認コミット'));
 assert.strictEqual(actualHeaderMeta, expectedHeaderMeta, 'ヘッダーの確認コミットと最新公開記事を本体mainに同期します');
 assert(sourceSnapshotText.startsWith('【監査履歴】'), '過去のSHA・件数・翻訳数を現行値と誤認しないよう監査履歴と明示します');
-assert(sourceSnapshotText.includes('現行main<strong>' + process.env.TENMEI_SOURCE_COMMIT + '</strong>'), '監査履歴末尾に本体mainの現行コミットを記録します');
+assert(sourceSnapshotText.includes('最新main ' + process.env.TENMEI_SOURCE_COMMIT), '監査履歴末尾に本体mainの現行コミットを記録します');
 assert(!html.includes('2026-11-27') && !html.includes('e3b9e4f8'), 'ヘッダーに古い本体確認日・コミットを残しません');
 
 const contentHash = (content) => crypto.createHash('sha256').update(String(content || ''), 'utf8').digest('hex');
@@ -327,7 +327,7 @@ const synchronizedInsightFacts = [
   [13, ['107,211字', '64,696字', '171,907字', '1,165字', '938字', '1,068字', '62.4%', '37.6%', '約62.4%', '約37.6%']],
   [14, ['16〜19時台の37本']],
   [16, ['ニュースは土曜日22本・日曜日18本', 'コラムは火曜日17本・土曜日14本・日曜日13本・金曜日12本', '土曜・日曜の合計が40本']],
-  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超23本', 'コラムは同じ順に0本、10本、20本、14本、9本、16本', '合計39本', '24.2%']],
+  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超23本', 'コラムは同じ順に0本、10本、20本、14本、9本、16本', '1,200字超はニュース23本・コラム16本', '合計39本', '24.2%']],
   [18, ['ID87のVer.4.0は4,230字', 'ID89のVer.4.2は4,185字', 'ID90のVer.4.3は3,547字', 'ID65は2,014字', 'ID68が3,197字', '3,547〜6,546字']],
   [19, ['1,430字', '1,518字', '1,170字', '1,110字', '1,062字', '755字', '610字', '1,112字', '1,294字', '951字', '944字', '688字', '687字', '647字']],
   [20, ['3,890字', '4,185字']],
