@@ -415,6 +415,12 @@ assert(!/legend:\s*\{[^}]*\btop\s*:\s*(?!null)/.test(html), '右上配置の凡�
 assert(html.includes('chartMonthly.setOption') && html.includes('chartScatter.setOption') && html.includes('chartTagBubble.setOption') && html.includes('分類のパレート線'), '月別投稿数・記事ID・カテゴリバブル分析にもパレート線を表示します');
 const graphIds = [...html.matchAll(/id="(chart-[^"]+)"/g)].map((match) => match[1]).filter((id) => !['chart-reset-all', 'chart-action-status'].includes(id));
 assert.strictEqual(graphIds.length, 49, '描画対象のグラフ数を49件維持します');
+const createdChartVars = [...html.matchAll(/const\s+(chart\w+)\s*=\s*(?:createDashboardChart|createAdvancedChart)\(/g)].map((match) => match[1]).sort();
+const dashboardChartsStart = html.indexOf('const dashboardCharts = [');
+const dashboardChartsEnd = html.indexOf('\n];', dashboardChartsStart);
+assert(dashboardChartsStart >= 0 && dashboardChartsEnd > dashboardChartsStart, '共通グラフ管理リストが必要です');
+const registeredChartVars = [...html.slice(dashboardChartsStart, dashboardChartsEnd).matchAll(/chart:\s*(chart\w+)/g)].map((match) => match[1]).sort();
+assert.deepStrictEqual(registeredChartVars, createdChartVars, '全グラフを共通リサイズ・リセット・印刷管理へ登録します');
 assert.strictEqual(new Set(graphIds).size, graphIds.length, 'グラフIDの重複を残しません');
 const graphTitles = [...html.matchAll(/<div class="chart-title">([\s\S]*?)<\/div>/g)].map((match) => match[1].replace(/<[^>]+>/g, '').trim());
 assert.strictEqual(new Set(graphTitles).size, graphTitles.length, '同じタイトルの重複グラフを残しません');
