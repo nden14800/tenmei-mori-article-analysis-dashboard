@@ -270,7 +270,7 @@ assert(html.includes('data-control-id="csv-export-type"') && html.includes('"lab
 assert((html.match(/<th>内容（抜粋）<\/th>/g) || []).length === 2, '両媒体の一覧説明列を統一する必要があります');
 
 const requiredHeadings = [
-  '天命乃杜 — 348日間の軌跡が語るもの',
+  '天命乃杜 — 362日間の軌跡が語るもの',
   '▍ フェーズ I — 爆発的始動期（2025年12月〜2026年1月上旬）',
   '▍ フェーズ II — インフラ・機能拡張の集中期（2026年1月中旬〜2月）',
   '▍ フェーズ III — 投稿の空白と運営再開（2026年2月〜4月）',
@@ -305,26 +305,26 @@ const chartTextAt = (number) => chartDescriptions[number - 1][1].replace(/<[^>]*
 const synchronizedInsightFacts = [
   [3, ['3,902字', '2,796字', '3,212字', '7,732字', '3,866字']],
   [5, ['8,433字', '7,732字']],
-  [6, ['10本で平均3,625字', '「新機能」が1,073字']],
+  [6, ['10本で平均3,890字', '「新機能」が1,073字']],
   [9, ['37.4%']],
   [10, ['平均794字']],
-  [13, ['100,665字', '62,122字', '162,787字', '1,106字', '914字', '1,024字', '61.8%', '38.2%']],
-  [16, ['ニュースは土曜日22本・日曜日17本', 'コラムは火曜日17本・土曜日14本・日曜日12本・金曜日12本']],
-  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超22本', 'コラムは同じ順に0本、10本、20本、14本、9本、15本', '合計37本', '23.3%']],
+  [13, ['107,211字', '64,696字', '171,907字', '1,165字', '938字', '1,068字', '62.4%', '37.6%']],
+  [16, ['ニュースは土曜日22本・日曜日18本', 'コラムは火曜日17本・土曜日14本・日曜日13本・金曜日12本']],
+  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超23本', 'コラムは同じ順に0本、10本、20本、14本、9本、15本', '合計39本', '24.2%']],
   [18, ['ID87のVer.4.0は4,230字', 'ID89のVer.4.2は4,185字', 'ID65は2,014字', 'ID68が3,197字', '3,346〜4,248字']],
   [19, ['1,430字', '1,222字', '1,170字', '1,110字', '1,062字', '755字', '610字', '1,112字', '1,187字', '951字', '944字', '688字', '687字', '647字']],
-  [20, ['3,625字', '4,185字']],
+  [20, ['3,890字', '4,185字']],
   [21, ['1,618字', '1,508字', '1,390字', '1,003字', '634字']],
   [23, ['ニュース11本・コラム19本', 'ニュースは500〜999字が41本、コラムは36本']],
-  [27, ['1,106字', '914字', '699字', '743.5字']],
+  [27, ['1,165字', '938字', '700.5字', '744字']],
   [29, ['500〜999字帯がニュース41本・コラム36本', '1,000〜1,999字はニュース11本・コラム19本', '2,000〜3,999字はニュース7本・コラム3本', 'ニュース6本、コラム0本']],
   [30, ['ID68の3,197字']],
-  [32, ['ID68（3,197字）', '平均は2,449字']],
+  [32, ['ID68（3,197字）', '平均は2,800字']],
   [34, ['ニュース3,902字・コラム1,276字', 'ニュース562字・コラム582字']],
   [35, ['コラムは1月692字、2月762字、5月1,222字、6月1,370字、7月1,151字']],
-  [39, ['中央値はニュース699字・コラム743.5字', '2,479字', '1,402字']],
-  [24, ['ニュース699字、コラム743.5字', 'コラム565.25〜1,190字']],
-  [42, ['0.460', '0.276', '55.4％', '38.1％', '5.7％', '10.6％']]
+  [39, ['中央値はニュース700.5字・コラム744字', '2,479字', '1,477字']],
+  [24, ['ニュース700.5字、コラム744字', 'コラム569〜1,193字']],
+  [42, ['0.478', '0.287', '56.8％', '38.7％', '5.7％', '10.6％']]
 ];
 for (const [number, fragments] of synchronizedInsightFacts) {
   const body = chartTextAt(number);
@@ -335,7 +335,7 @@ assert(!html.includes('ID65の2,068字') && !html.includes('ID67の2,632字'), '
 assert(html.includes('ID68の3,197字'), '最新コラムを最長記事の記述へ反映します');
 assert(!html.includes('全記事データ（157件）'), 'CSVの古い固定件数を残しません');
 assert(analysisSummaryText.includes('小雪') && analysisSummaryText.includes('ID68'), '総合分析へ最新コラムの内容を反映します');
-assert(analysisSummaryText.includes('2026年11月22日') && analysisSummaryText.includes('348日間'), '総合分析の最新公開日と対象期間を本体mainに一致させます');
+assert(analysisSummaryText.includes('2026年12月6日') && analysisSummaryText.includes('362日間'), '総合分析の最新公開日と対象期間を本体mainに一致させます');
 
 for (const match of chartDescriptions) {
   const labels = [...match[1].matchAll(/<strong class="chart-insight-label">([^<]+)<\/strong>/g)].map((item) => item[1]);
@@ -495,10 +495,10 @@ const summaryText = html.slice(summaryStart, summaryEnd).replace(/<[^>]+>/g, '')
 assert(Array.from(summaryText).length >= 3000, '総合分析本文の文章量を維持する必要があります');
 const summaryLeadCount = (html.slice(summaryStart, summaryEnd).match(/class="summary-lead"/g) || []).length;
 const summarySubheadingCount = (html.slice(summaryStart, summaryEnd).match(/class="summary-subheading"/g) || []).length;
-const summaryParagraphCount = (html.slice(summaryStart, summaryEnd).match(/class="summary-paragraph"/g) || []).length;
+const summaryParagraphCount = (html.slice(summaryStart, summaryEnd).match(/class="summary-paragraph(?: [^"]*)?"/g) || []).length;
 assert.strictEqual(summaryLeadCount, 1, '総合分析のリード見出しを一つ保持します');
 assert.strictEqual(summarySubheadingCount, 13, '総合分析の全13小見出しを保持します');
-assert.strictEqual(summaryParagraphCount, 13, '総合分析の全13分析段落を保持します');
+assert.strictEqual(summaryParagraphCount, 14, 'Executive Summaryと全分析段落を保持します');
 assert.strictEqual((html.slice(summaryStart, summaryEnd).match(/<p\b/g) || []).length, 28, '総合分析の全28段落・見出しを保持します');
 
 
