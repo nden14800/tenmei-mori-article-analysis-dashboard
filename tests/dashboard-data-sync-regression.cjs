@@ -436,6 +436,15 @@ assert.strictEqual(sourceSnapshotMeta['tenmei-source-index-blob'], process.env.T
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-health-history-blob'], process.env.TENMEI_SOURCE_HEALTH_HISTORY_BLOB, '監視履歴Blob SHAをsnapshot metaへ記録します');
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-health-current-blob'], process.env.TENMEI_SOURCE_HEALTH_CURRENT_BLOB, '最新監視Blob SHAをsnapshot metaへ記録します');
 assert(html.includes('data-source-executive-summary') && html.includes('data-source-snapshot-summary'), '動的なExecutive Summaryと運用スナップショットの更新箇所を保持します');
+const sourceAIGuide = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/ai-guide-knowledge.json', 'utf8'));
+const sourceDocumentHistory = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/public-document-history.json', 'utf8'));
+const sourceSnapshotText = (html.match(/data-source-snapshot-summary>([\\s\\S]*?)<\\/p>/) || [])[1] || '';
+assert(sourceSnapshotText.includes('AI案内の公開FAQがversion ' + sourceAIGuide.version) && sourceSnapshotText.includes(sourceAIGuide.updatedAt.replace(/-/g, '年').replace(/年(\\d{2})年/, '年$1月').replace(/-(\\d{2})$/, '日')) && sourceSnapshotText.includes(sourceAIGuide.entries.length + '項目'), 'AI案内FAQの最新版を運用スナップショットへ記録します');
+for (const key of ['about', 'privacy']) {
+  const latest = sourceDocumentHistory.documents[key].versions[0];
+  assert(sourceSnapshotText.includes('第' + latest.edition + '版'), '公開文書の最新版を運用スナップショットへ記録します: ' + key);
+}
+assert(sourceSnapshotText.includes('assets/js/article-toc-rail.js') && sourceSnapshotText.includes('functions/_middleware.js'), '記事目次レールとCSPの更新を運用スナップショットへ記録します');
 
 assert(html.includes('.subtitle{font-family:var(--font-main);font-style:italic;color:var(--tm-muted)}'), '副題は本体サイトと同じ明朝の編集見出しにします');
 assert(html.includes('.stat-number{color:var(--stat-accent,var(--tm-red))!important;font-family:var(--font-ui);'), '統計数値はUI書体と等幅数字で揃えます');
