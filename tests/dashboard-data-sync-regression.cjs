@@ -451,6 +451,8 @@ const dashboardChartsStart = html.indexOf('const dashboardCharts = [');
 const dashboardChartsEnd = html.indexOf('\n];', dashboardChartsStart);
 assert(dashboardChartsStart >= 0 && dashboardChartsEnd > dashboardChartsStart, '共通グラフ管理リストが必要です');
 const registeredChartVars = [...html.slice(dashboardChartsStart, dashboardChartsEnd).matchAll(/chart:\s*(chart\w+)/g)].map((match) => match[1]).sort();
+assert.strictEqual(createdChartVars.length, graphIds.length, '全49個の描画領域にチャート初期化処理を用意します');
+assert.strictEqual(registeredChartVars.length, graphIds.length, '全49個のチャートを共通管理へ登録します');
 assert.deepStrictEqual(registeredChartVars, createdChartVars, '全グラフを共通リサイズ・リセット・印刷管理へ登録します');
 assert.strictEqual(new Set(graphIds).size, graphIds.length, 'グラフIDの重複を残しません');
 const graphTitles = [...html.matchAll(/<div class="chart-title">([\s\S]*?)<\/div>/g)].map((match) => match[1].replace(/<[^>]+>/g, '').trim());
