@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import crypto from 'node:crypto';
 
 const SOURCE_FILE = process.env.TENMEI_SOURCE_FILE || '../tenmei-mori/index.html';
@@ -121,8 +122,77 @@ function visibleChars(html) {
   return text.replace(/\s+/g, '').length;
 }
 
-const newsSource = evalArray(getArray(source, 'const newsData = ['));
-const colSource = evalArray(getArray(source, 'const columnData = ['));
+// 記事データの読み込み: 新しいJSON3ファイルが揃えばJSONを優先し、無ければ従来通り
+// index.html 内の配列を読む（移行途中の一時的な混在を避けるため、部分存在はエラーにする）。
+// 色定義（COLUMN_TAG_STYLES / NEWS_TAG_COLOR_CLASS_MAP / CSS変数）は当面 index.html から
+// 読むため、source の読み込みはどちらの形式でも常に必要。形式の正本は tenmei-mori の REDESIGN.md。
+const SOURCE_DIR = process.env.TENMEI_SOURCE_DIR || path.dirname(path.resolve(SOURCE_FILE));
+const ARTICLES_INDEX_FILE = process.env.TENMEI_ARTICLES_INDEX_FILE || path.join(SOURCE_DIR, 'assets', 'data', 'articles-index.json');
+const NEWS_ARTICLES_FILE = process.env.TENMEI_NEWS_ARTICLES_FILE || path.join(SOURCE_DIR, 'assets', 'data', 'news-articles.json');
+const COLUMN_ARTICLES_FILE = process.env.TENMEI_COLUMN_ARTICLES_FILE || path.join(SOURCE_DIR, 'assets', 'data', 'column-articles.json');
+
+function readArticleJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+function assertArticleJsonSchema(data, file, expectedKeys) {
+  if (!data || data.schemaVersion !== 1) throw new Error(`${file} の schemaVersion が想定外です: ${data && data.schemaVersion}`);
+  for (const key of expectedKeys) {
+    if (!Array.isArray(data[key])) throw new Error(`${file} の ${key} が配列ではありません`);
+  }
+}
+function mergeArticleBodies(metas, bodies, label, bodyFile) {
+  const metaIds = new Set();
+  for (const meta of metas) {
+    if (metaIds.has(meta.id)) throw new Error(`${label} ID ${meta.id} が索引で重複しています`);
+    metaIds.add(meta.id);
+  }
+  const bodyById = new Map();
+  for (const body of bodies) {
+    if (bodyById.has(body.id)) throw new Error(`${label} ID ${body.id} が ${bodyFile} で重複しています`);
+    if (typeof body.content !== 'string') throw new Error(`${label} ID ${body.id} の content が文字列ではありません`);
+    bodyById.set(body.id, body);
+  }
+  for (const id of bodyById.keys()) {
+    if (!metaIds.has(id)) throw new Error(`${label} ID ${id} の本文が ${bodyFile} にだけ存在します（索引にありません）`);
+  }
+  return metas.map((meta) => {
+    const body = bodyById.get(meta.id);
+    if (!body) throw new Error(`${label} ID ${meta.id} の本文が ${bodyFile} にありません`);
+    return { ...meta, content: body.content };
+  });
+}
+function loadArticlesFromJson() {
+  const index = readArticleJson(ARTICLES_INDEX_FILE);
+  assertArticleJsonSchema(index, ARTICLES_INDEX_FILE, ['news', 'columns']);
+  const newsBodies = readArticleJson(NEWS_ARTICLES_FILE);
+  assertArticleJsonSchema(newsBodies, NEWS_ARTICLES_FILE, ['articles']);
+  const columnBodies = readArticleJson(COLUMN_ARTICLES_FILE);
+  assertArticleJsonSchema(columnBodies, COLUMN_ARTICLES_FILE, ['articles']);
+  return {
+    newsSource: mergeArticleBodies(index.news, newsBodies.articles, 'ニュース', NEWS_ARTICLES_FILE),
+    colSource: mergeArticleBodies(index.columns, columnBodies.articles, 'コラム', COLUMN_ARTICLES_FILE),
+  };
+}
+
+const articleJsonFiles = [ARTICLES_INDEX_FILE, NEWS_ARTICLES_FILE, COLUMN_ARTICLES_FILE];
+const existingArticleJson = articleJsonFiles.map((file) => fs.existsSync(file));
+const articleJsonEnvProvided = ['TENMEI_ARTICLES_INDEX_FILE', 'TENMEI_NEWS_ARTICLES_FILE', 'TENMEI_COLUMN_ARTICLES_FILE'].some((key) => process.env[key]);
+let newsSource;
+let colSource;
+let sourceMode;
+if (articleJsonEnvProvided || existingArticleJson.every(Boolean)) {
+  const missing = articleJsonFiles.filter((file, i) => !existingArticleJson[i]);
+  if (missing.length) throw new Error('記事JSONが一部だけ存在します。3ファイル揃うまで同期しません。不足: ' + missing.join(', '));
+  ({ newsSource, colSource } = loadArticlesFromJson());
+  sourceMode = 'json';
+} else if (existingArticleJson.some(Boolean)) {
+  const missing = articleJsonFiles.filter((file, i) => !existingArticleJson[i]);
+  throw new Error('記事JSONが一部だけ存在します。3ファイル揃うまで同期しません。不足: ' + missing.join(', '));
+} else {
+  newsSource = evalArray(getArray(source, 'const newsData = ['));
+  colSource = evalArray(getArray(source, 'const columnData = ['));
+  sourceMode = 'index-html';
+}
 const news = newsSource.map(a => ({id:a.id,title:a.title,date:a.date,time:a.time||'',tag:a.tag||'',tagColor:a.tagColor||'',borderColor:a.borderColor||'',desc:a.desc||'',content:''}));
 const cols = colSource.map(a => ({id:a.id,title:a.title,date:a.date,category:a.category||'',icon:a.icon||'',colorClass:a.colorClass||'',desc:a.desc||'',content:''}));
 if (!news.length || !cols.length) throw new Error('article arrays are empty');
@@ -327,4 +397,4 @@ if (providedSnapshotFields.length && providedSnapshotFields.length !== sourceSna
 for (const [name, value] of sourceSnapshotFields) dashboard = setSourceSnapshotMeta(dashboard, name, value);
 
 fs.writeFileSync(DASHBOARD_FILE,dashboard);
-console.log(JSON.stringify({news:news.length,columns:cols.length,total:news.length+cols.length,latestNews,latestColumn},null,2));
+console.log(JSON.stringify({news:news.length,columns:cols.length,total:news.length+cols.length,sourceMode,latestNews,latestColumn},null,2));
