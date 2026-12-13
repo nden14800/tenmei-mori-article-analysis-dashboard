@@ -115,8 +115,48 @@ function extractSourceArray(marker) {
   throw new Error('本体ソースの配列終端が見つかりません: ' + marker);
 }
 
-const sourceNewsData = Function('"use strict"; return (' + extractSourceArray('const newsData = [') + ')')();
-const sourceColData = Function('"use strict"; return (' + extractSourceArray('const columnData = [') + ')')();
+// 本体の記事データは、移行前はindex.html内の配列、移行後はassets/data/のJSON3ファイル。
+// どちらでもメタ＋contentの配列に揃え、以降の検査は共通で実行する（検査内容は変えない）。
+function loadSourceArticlesFromJson() {
+  const index = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/articles-index.json', 'utf8'));
+  assert.strictEqual(index.schemaVersion, 1, '本体articles-index.json の schemaVersion が1ではありません。');
+  const merge = (metas, bodyFile, label) => {
+    const bodies = JSON.parse(fs.readFileSync(bodyFile, 'utf8'));
+    assert.strictEqual(bodies.schemaVersion, 1, `${bodyFile} の schemaVersion が1ではありません。`);
+    assert(Array.isArray(bodies.articles), `${bodyFile} の articles が配列ではありません。`);
+    const byId = new Map();
+    for (const body of bodies.articles) {
+      assert(!byId.has(body.id), `${label} ID ${body.id} が ${bodyFile} で重複しています。`);
+      byId.set(body.id, body.content);
+    }
+    const metaIds = new Set(metas.map((meta) => meta.id));
+    assert.strictEqual(metaIds.size, metas.length, `${label}の索引に重複idがあります。`);
+    for (const id of byId.keys()) assert(metaIds.has(id), `${label} ID ${id} の本文が ${bodyFile} にだけ存在します。`);
+    return metas.map((meta) => {
+      assert(byId.has(meta.id), `${label} ID ${meta.id} の本文が ${bodyFile} にありません。`);
+      return { ...meta, content: byId.get(meta.id) };
+    });
+  };
+  return {
+    news: merge(index.news, 'tenmei-mori/assets/data/news-articles.json', 'ニュース'),
+    columns: merge(index.columns, 'tenmei-mori/assets/data/column-articles.json', 'コラム'),
+  };
+}
+const sourceJsonPaths = [
+  'tenmei-mori/assets/data/articles-index.json',
+  'tenmei-mori/assets/data/news-articles.json',
+  'tenmei-mori/assets/data/column-articles.json',
+];
+const existingSourceJson = sourceJsonPaths.map((file) => fs.existsSync(file));
+assert(!existingSourceJson.some(Boolean) || existingSourceJson.every(Boolean), '本体の記事JSONが一部だけ存在します。3ファイル揃うまで検査しません。');
+const sourceArticles = existingSourceJson.every(Boolean)
+  ? loadSourceArticlesFromJson()
+  : {
+      news: Function('"use strict"; return (' + extractSourceArray('const newsData = [') + ')')(),
+      columns: Function('"use strict"; return (' + extractSourceArray('const columnData = [') + ')')(),
+    };
+const sourceNewsData = sourceArticles.news;
+const sourceColData = sourceArticles.columns;
 const contentHash = (content) => crypto.createHash('sha256').update(String(content || ''), 'utf8').digest('hex');
 const expectedNewsHashes = Object.fromEntries(sourceNewsData.map((article) => [String(article.id), contentHash(article.content)]));
 const expectedColHashes = Object.fromEntries(sourceColData.map((article) => [String(article.id), contentHash(article.content)]));

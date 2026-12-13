@@ -40,9 +40,52 @@ function getArray(text, marker) {
   throw new Error('unterminated array: ' + marker);
 }
 const evalArray = (literal) => Function('"use strict"; return (' + literal + ')')();
-const legacyNews = evalArray(getArray(source, 'const newsData = ['));
-const legacyColumns = evalArray(getArray(source, 'const columnData = ['));
-assert(legacyNews.length > 0 && legacyColumns.length > 0, '従来形式の記事が空です');
+
+// 本体の記事データは、移行前はindex.html内の配列、移行後はassets/data/のJSON3ファイル。
+// どちらからでも同じ形（メタ＋contentの配列）に揃えて基準データにする。
+const sourceDir = path.dirname(sourceFile);
+const sourceJsonPaths = [
+  path.join(sourceDir, 'assets', 'data', 'articles-index.json'),
+  path.join(sourceDir, 'assets', 'data', 'news-articles.json'),
+  path.join(sourceDir, 'assets', 'data', 'column-articles.json'),
+];
+const existingSourceJson = sourceJsonPaths.map((file) => fs.existsSync(file));
+assert(!existingSourceJson.some(Boolean) || existingSourceJson.every(Boolean), '本体の記事JSONが一部だけ存在します。3ファイル揃うまで検査しません。');
+function loadDatasetFromJson() {
+  const index = JSON.parse(fs.readFileSync(sourceJsonPaths[0], 'utf8'));
+  assert.strictEqual(index.schemaVersion, 1, '本体articles-index.json の schemaVersion が1ではありません。');
+  const merge = (metas, bodyFile, label) => {
+    const bodies = JSON.parse(fs.readFileSync(bodyFile, 'utf8'));
+    assert.strictEqual(bodies.schemaVersion, 1, `${bodyFile} の schemaVersion が1ではありません。`);
+    assert(Array.isArray(bodies.articles), `${bodyFile} の articles が配列ではありません。`);
+    const byId = new Map();
+    for (const body of bodies.articles) {
+      assert(!byId.has(body.id), `${label} ID ${body.id} が本体JSONで重複しています。`);
+      byId.set(body.id, body.content);
+    }
+    const metaIds = new Set(metas.map((meta) => meta.id));
+    assert.strictEqual(metaIds.size, metas.length, `${label}の索引に重複idがあります。`);
+    for (const id of byId.keys()) assert(metaIds.has(id), `${label} ID ${id} の本文が本体JSONにだけ存在します。`);
+    return metas.map((meta) => {
+      assert(byId.has(meta.id), `${label} ID ${meta.id} の本文が本体JSONにありません。`);
+      return { ...meta, content: byId.get(meta.id) };
+    });
+  };
+  return {
+    news: merge(index.news, sourceJsonPaths[1], 'ニュース'),
+    columns: merge(index.columns, sourceJsonPaths[2], 'コラム'),
+  };
+}
+function loadDatasetFromLegacy() {
+  return {
+    news: evalArray(getArray(source, 'const newsData = [')),
+    columns: evalArray(getArray(source, 'const columnData = [')),
+  };
+}
+const dataset = existingSourceJson.every(Boolean) ? loadDatasetFromJson() : loadDatasetFromLegacy();
+const legacyNews = dataset.news;
+const legacyColumns = dataset.columns;
+assert(legacyNews.length > 0 && legacyColumns.length > 0, '基準データの記事が空です');
 
 // --- REDESIGN.md の仕様どおりに3ファイルを組み立てる ---
 const newsMeta = legacyNews.map((a) => ({
@@ -69,6 +112,19 @@ try {
   fs.writeFileSync(newsFile, JSON.stringify({ schemaVersion: 1, articles: toBodies(legacyNews) }), 'utf8');
   fs.writeFileSync(columnFile, JSON.stringify({ schemaVersion: 1, articles: toBodies(legacyColumns) }), 'utf8');
 
+  // 従来形式の入力は一時ディレクトリに再構成する（assets/data/を置かないことで従来形式として読ませる）。
+  // 本体が移行前形式ならそのindex.htmlをそのまま使い、移行後形式なら基準データの配列を末尾に差し込む。
+  const legacySourceDir = path.join(tempRoot, 'tenmei-legacy');
+  fs.mkdirSync(legacySourceDir, { recursive: true });
+  let legacySourceText = source;
+  if (!source.includes('const newsData = [')) {
+    const injection = `<script>const newsData = ${JSON.stringify(legacyNews)};const columnData = ${JSON.stringify(legacyColumns)};</script>`;
+    const bodyClose = source.lastIndexOf('</body>');
+    assert(bodyClose >= 0, '本体index.htmlに</body>が見つかりません。');
+    legacySourceText = source.slice(0, bodyClose) + injection + source.slice(bodyClose);
+  }
+  fs.writeFileSync(path.join(legacySourceDir, 'index.html'), legacySourceText, 'utf8');
+
   const dashboardHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const legacyDashboard = path.join(tempRoot, 'dashboard-legacy.html');
   const jsonDashboard = path.join(tempRoot, 'dashboard-json.html');
@@ -85,7 +141,7 @@ try {
   };
   const runSync = (env) => spawnSync(process.execPath, [syncScript], { cwd: root, env, encoding: 'utf8' });
 
-  const legacyResult = runSync(cleanEnv({ TENMEI_SOURCE_FILE: sourceFile, DASHBOARD_FILE: legacyDashboard }));
+  const legacyResult = runSync(cleanEnv({ TENMEI_SOURCE_FILE: path.join(legacySourceDir, 'index.html'), DASHBOARD_FILE: legacyDashboard }));
   assert.strictEqual(legacyResult.status, 0, '従来形式での同期に失敗: ' + (legacyResult.stderr || legacyResult.stdout));
   const legacyLog = JSON.parse(legacyResult.stdout.trim());
   assert.strictEqual(legacyLog.sourceMode, 'index-html', '従来形式では sourceMode=index-html になります');
