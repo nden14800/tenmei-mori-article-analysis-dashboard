@@ -376,25 +376,82 @@ if (comprehensiveCharsAfter !== comprehensiveCharsBefore) {
   throw new Error(`Comprehensive Analysis の文字数が変化しました: ${comprehensiveCharsBefore} -> ${comprehensiveCharsAfter}`);
 }
 
-function setSourceSnapshotMeta(text, name, value) {
-  if (!value) return text;
-  if (!/^[0-9a-f]{40}$/i.test(value)) throw new Error('invalid source snapshot SHA for ' + name);
-  const tag = '<meta name="' + name + '" content="' + value + '">';
+function setDashboardMeta(text, name, value) {
+  if (value === undefined || value === null || value === '') return text;
+  const stringValue = String(value);
+  if (/["<>]/.test(stringValue)) throw new Error('invalid dashboard meta value for ' + name);
+  const tag = '<meta name="' + name + '" content="' + stringValue + '">';
   const pattern = new RegExp("<meta\\s+name=[\"']" + name + "[\"'][^>]*>", 'i');
   if (pattern.test(text)) return text.replace(pattern, tag);
   const headEnd = text.indexOf('</head>');
   if (headEnd < 0) throw new Error('dashboard <head> not found while writing source snapshot');
   return text.slice(0, headEnd) + '  ' + tag + '\n' + text.slice(headEnd);
 }
+function setSourceSnapshotMeta(text, name, value) {
+  if (!value) return text;
+  if (!/^[0-9a-f]{40}$/i.test(value)) throw new Error('invalid source snapshot SHA for ' + name);
+  return setDashboardMeta(text, name, value);
+}
+// 本体ファイルのGit Blob SHAを、ワークフローから渡される環境変数が無い場合も
+// 同期スクリプト自身で算出できるようにする（git blob形式: "blob <bytes>\0" + 内容）。
+function sourceBlobSha(file) {
+  if (!file || !fs.existsSync(file)) return undefined;
+  const buffer = fs.readFileSync(file);
+  return crypto.createHash('sha1').update(Buffer.from('blob ' + buffer.length + '\0')).update(buffer).digest('hex');
+}
+function readSourceJsonIfExists(file) {
+  if (!file || !fs.existsSync(file)) return null;
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+const sourceManifestFile = process.env.TENMEI_MANIFEST_FILE || path.join(SOURCE_DIR, 'assets', 'data', 'static-translations', 'manifest.json');
+const sourceCuratedFile = process.env.TENMEI_CURATED_FILE || path.join(SOURCE_DIR, 'assets', 'data', 'static-translations', 'curated.json');
+const sourceManifest = readSourceJsonIfExists(sourceManifestFile);
+const sourceCurated = readSourceJsonIfExists(sourceCuratedFile);
+const translationEntryCount = sourceManifest && Number.isInteger(sourceManifest.entryCount) ? sourceManifest.entryCount : undefined;
+const curatedEntryCount = sourceManifest && Number.isInteger(sourceManifest.curatedEntryCount)
+  ? sourceManifest.curatedEntryCount
+  : (sourceCurated && Number.isInteger(sourceCurated.entryCount) ? sourceCurated.entryCount : undefined);
 const sourceSnapshotFields = [
   ['tenmei-source-commit', process.env.TENMEI_SOURCE_COMMIT],
-  ['tenmei-source-index-blob', process.env.TENMEI_SOURCE_INDEX_BLOB],
-  ['tenmei-source-health-history-blob', process.env.TENMEI_SOURCE_HEALTH_HISTORY_BLOB],
-  ['tenmei-source-health-current-blob', process.env.TENMEI_SOURCE_HEALTH_CURRENT_BLOB]
+  ['tenmei-source-index-blob', process.env.TENMEI_SOURCE_INDEX_BLOB || sourceBlobSha(SOURCE_FILE)],
+  ['tenmei-source-articles-index-blob', sourceBlobSha(ARTICLES_INDEX_FILE)],
+  ['tenmei-source-news-articles-blob', sourceBlobSha(NEWS_ARTICLES_FILE)],
+  ['tenmei-source-column-articles-blob', sourceBlobSha(COLUMN_ARTICLES_FILE)],
+  ['tenmei-source-health-history-blob', process.env.TENMEI_SOURCE_HEALTH_HISTORY_BLOB || sourceBlobSha(path.join(SOURCE_DIR, 'status', 'health-history.json'))],
+  ['tenmei-source-public-health-history-blob', sourceBlobSha(path.join(SOURCE_DIR, 'status', 'public', 'health-history.json'))],
+  ['tenmei-source-health-current-blob', process.env.TENMEI_SOURCE_HEALTH_CURRENT_BLOB || sourceBlobSha(path.join(SOURCE_DIR, 'status', 'public', 'health.json'))],
+  ['tenmei-source-curated-blob', sourceBlobSha(sourceCuratedFile)],
+  ['tenmei-source-manifest-blob', sourceBlobSha(sourceManifestFile)]
 ];
-const providedSnapshotFields = sourceSnapshotFields.filter(([, value]) => value);
-if (providedSnapshotFields.length && providedSnapshotFields.length !== sourceSnapshotFields.length) throw new Error('source snapshot environment is incomplete');
+// 基準コミットだけは環境変数が無い場合に記録を据え置く（Blob SHAはファイルから算出する）。
+const missingBlobFields = sourceSnapshotFields.filter(([name, value]) => name !== 'tenmei-source-commit' && !value);
+if (missingBlobFields.length) throw new Error('source snapshot files are incomplete: ' + missingBlobFields.map(([name]) => name).join(', '));
 for (const [name, value] of sourceSnapshotFields) dashboard = setSourceSnapshotMeta(dashboard, name, value);
+// 記事数・翻訳系metaも本体のその時点の値へ毎回追随させる（手作業更新を不要にする）。
+const dashboardMetaFields = [
+  ['tenmei-source-news-count', news.length],
+  ['tenmei-source-column-count', cols.length],
+  ['tenmei-source-translation-fingerprint', sourceManifest && sourceManifest.sourceFingerprint],
+  ['tenmei-source-translation-entry-count', translationEntryCount],
+  ['tenmei-source-curated-entry-count', curatedEntryCount],
+  ['tenmei-source-unreviewed-count', translationEntryCount !== undefined && curatedEntryCount !== undefined ? translationEntryCount - curatedEntryCount : undefined],
+  ['tenmei-source-translation-generation-version', sourceManifest && Number.isInteger(sourceManifest.curatedGenerationVersion) ? sourceManifest.curatedGenerationVersion : (sourceCurated && sourceCurated.generationVersion)],
+  ['tenmei-source-translation-language-count', sourceManifest && Array.isArray(sourceManifest.languages) ? sourceManifest.languages.length : undefined]
+];
+for (const [name, value] of dashboardMetaFields) dashboard = setDashboardMeta(dashboard, name, value);
+// ヘッダーの確認基準表示も基準コミットへ追随させる。日付は基準コミットの
+// コミット日時（ワークフローが渡す）を日本時間に直したものを使う。
+if (process.env.TENMEI_SOURCE_COMMIT && process.env.TENMEI_SOURCE_COMMIT_DATE) {
+  const commitDate = new Date(process.env.TENMEI_SOURCE_COMMIT_DATE);
+  if (Number.isNaN(commitDate.getTime())) throw new Error('invalid TENMEI_SOURCE_COMMIT_DATE');
+  const jstDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(commitDate);
+  const latestDate = [latestNews.date, latestColumn.date].sort().at(-1).replaceAll('/', '-');
+  const headerLine = 'GitHub本体リポジトリ確認基準：' + jstDate + ' · ' + process.env.TENMEI_SOURCE_COMMIT.slice(0, 7)
+    + ' · 記事データ最新公開：' + latestDate + '（社務所だより ID' + latestNews.id + '／神籤草子 ID' + latestColumn.id + '）';
+  const headerPattern = /GitHub本体リポジトリ確認基準：[^<]*/;
+  if (!headerPattern.test(dashboard)) throw new Error('dashboard header source line not found');
+  dashboard = dashboard.replace(headerPattern, headerLine);
+}
 
 fs.writeFileSync(DASHBOARD_FILE,dashboard);
 console.log(JSON.stringify({news:news.length,columns:cols.length,total:news.length+cols.length,sourceMode,latestNews,latestColumn},null,2));
