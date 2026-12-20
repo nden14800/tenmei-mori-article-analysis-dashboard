@@ -404,13 +404,20 @@ function readSourceJsonIfExists(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 const sourceManifestFile = process.env.TENMEI_MANIFEST_FILE || path.join(SOURCE_DIR, 'assets', 'data', 'static-translations', 'manifest.json');
-const sourceCuratedFile = process.env.TENMEI_CURATED_FILE || path.join(SOURCE_DIR, 'assets', 'data', 'static-translations', 'curated.json');
 const sourceManifest = readSourceJsonIfExists(sourceManifestFile);
-const sourceCurated = readSourceJsonIfExists(sourceCuratedFile);
-const translationEntryCount = sourceManifest && Number.isInteger(sourceManifest.entryCount) ? sourceManifest.entryCount : undefined;
-const curatedEntryCount = sourceManifest && Number.isInteger(sourceManifest.curatedEntryCount)
-  ? sourceManifest.curatedEntryCount
-  : (sourceCurated && Number.isInteger(sourceCurated.entryCount) ? sourceCurated.entryCount : undefined);
+if (!sourceManifest) throw new Error('source translation manifest not found: ' + sourceManifestFile);
+// 翻訳辞書は言語別ファイル curated.<lang>.json に分割されている。manifest の
+// curatedFiles を正本として各ファイルの Blob SHA を meta へ記録し、旧 curated.json は参照しない。
+const sourceTranslationDir = path.dirname(sourceManifestFile);
+const curatedFiles = sourceManifest.curatedFiles && typeof sourceManifest.curatedFiles === 'object'
+  ? sourceManifest.curatedFiles
+  : Object.fromEntries((sourceManifest.languages || []).map((language) => [language, 'curated.' + language + '.json']));
+const curatedBlobFields = Object.entries(curatedFiles).map(([language, fileName]) => [
+  'tenmei-source-curated-' + language + '-blob',
+  sourceBlobSha(path.join(sourceTranslationDir, fileName))
+]);
+const translationEntryCount = Number.isInteger(sourceManifest.entryCount) ? sourceManifest.entryCount : undefined;
+const curatedEntryCount = Number.isInteger(sourceManifest.curatedEntryCount) ? sourceManifest.curatedEntryCount : undefined;
 const sourceSnapshotFields = [
   ['tenmei-source-commit', process.env.TENMEI_SOURCE_COMMIT],
   ['tenmei-source-index-blob', process.env.TENMEI_SOURCE_INDEX_BLOB || sourceBlobSha(SOURCE_FILE)],
@@ -420,11 +427,13 @@ const sourceSnapshotFields = [
   ['tenmei-source-health-history-blob', process.env.TENMEI_SOURCE_HEALTH_HISTORY_BLOB || sourceBlobSha(path.join(SOURCE_DIR, 'status', 'health-history.json'))],
   ['tenmei-source-public-health-history-blob', sourceBlobSha(path.join(SOURCE_DIR, 'status', 'public', 'health-history.json'))],
   ['tenmei-source-health-current-blob', process.env.TENMEI_SOURCE_HEALTH_CURRENT_BLOB || sourceBlobSha(path.join(SOURCE_DIR, 'status', 'public', 'health.json'))],
-  ['tenmei-source-curated-blob', sourceBlobSha(sourceCuratedFile)],
+  ...curatedBlobFields,
   ['tenmei-source-manifest-blob', sourceBlobSha(sourceManifestFile)]
 ];
 // 基準コミットだけは環境変数が無い場合に記録を据え置く（Blob SHAはファイルから算出する）。
-const missingBlobFields = sourceSnapshotFields.filter(([name, value]) => name !== 'tenmei-source-commit' && !value);
+// 記事JSONのBlobはJSON形式のときだけ必須（従来形式には実ファイルが無い）。
+const articleBlobFields = new Set(['tenmei-source-articles-index-blob', 'tenmei-source-news-articles-blob', 'tenmei-source-column-articles-blob']);
+const missingBlobFields = sourceSnapshotFields.filter(([name, value]) => name !== 'tenmei-source-commit' && !value && (sourceMode === 'json' || !articleBlobFields.has(name)));
 if (missingBlobFields.length) throw new Error('source snapshot files are incomplete: ' + missingBlobFields.map(([name]) => name).join(', '));
 for (const [name, value] of sourceSnapshotFields) dashboard = setSourceSnapshotMeta(dashboard, name, value);
 // 記事数・翻訳系metaも本体のその時点の値へ毎回追随させる（手作業更新を不要にする）。
@@ -435,7 +444,7 @@ const dashboardMetaFields = [
   ['tenmei-source-translation-entry-count', translationEntryCount],
   ['tenmei-source-curated-entry-count', curatedEntryCount],
   ['tenmei-source-unreviewed-count', translationEntryCount !== undefined && curatedEntryCount !== undefined ? translationEntryCount - curatedEntryCount : undefined],
-  ['tenmei-source-translation-generation-version', sourceManifest && Number.isInteger(sourceManifest.curatedGenerationVersion) ? sourceManifest.curatedGenerationVersion : (sourceCurated && sourceCurated.generationVersion)],
+  ['tenmei-source-translation-generation-version', Number.isInteger(sourceManifest.curatedGenerationVersion) ? sourceManifest.curatedGenerationVersion : undefined],
   ['tenmei-source-translation-language-count', sourceManifest && Array.isArray(sourceManifest.languages) ? sourceManifest.languages.length : undefined]
 ];
 for (const [name, value] of dashboardMetaFields) dashboard = setDashboardMeta(dashboard, name, value);

@@ -9,23 +9,30 @@ const { spawnSync } = require('child_process');
 const html = fs.readFileSync('index.html', 'utf8');
 const sourceHtml = fs.readFileSync('tenmei-mori/index.html', 'utf8');
 const sourceManifest = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/static-translations/manifest.json', 'utf8'));
-const sourceCurated = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/static-translations/curated.json', 'utf8'));
 const sourceTranslationRuntime = fs.readFileSync('tenmei-mori/assets/js/static-translation.js', 'utf8');
 const supportedTranslationLanguages = ['en','ko','zh','zh_hant','fr','de','es','pt','vi','id','th'];
-const sourceCuratedKeys = Object.keys(sourceCurated.languages.en || {}).sort();
+// 翻訳辞書は言語別ファイル curated.<lang>.json に分割されている。
+const sourceCuratedByLanguage = Object.fromEntries(supportedTranslationLanguages.map((language) => [
+  language,
+  JSON.parse(fs.readFileSync('tenmei-mori/assets/data/static-translations/curated.' + language + '.json', 'utf8'))
+]));
+const sourceCuratedKeys = Object.keys(sourceCuratedByLanguage.en.entries || {}).sort();
 for (const language of supportedTranslationLanguages) {
-  assert.deepStrictEqual(Object.keys(sourceCurated.languages[language] || {}).sort(), sourceCuratedKeys, language + ' の翻訳キー集合を一致させます');
-  assert(Object.values(sourceCurated.languages[language] || {}).every((value) => typeof value === 'string' && value.trim()), language + ' に空の翻訳を残しません');
+  const curated = sourceCuratedByLanguage[language];
+  assert.strictEqual(curated.language, language, language + ' の辞書ファイルの言語表記を一致させます');
+  assert.deepStrictEqual(Object.keys(curated.entries || {}).sort(), sourceCuratedKeys, language + ' の翻訳キー集合を一致させます');
+  assert(Object.values(curated.entries || {}).every((value) => typeof value === 'string' && value.trim()), language + ' に空の翻訳を残しません');
+  assert.strictEqual(curated.entryCount, sourceCuratedKeys.length, language + ' のentryCountは実データと一致します');
+  assert.strictEqual(curated.generationVersion, sourceManifest.curatedGenerationVersion, language + ' とmanifestの世代番号が一致します');
 }
 assert.deepStrictEqual(sourceManifest.languages, supportedTranslationLanguages, 'manifestは対象11言語を正確に列挙します');
-assert.strictEqual(sourceCurated.entryCount, sourceCuratedKeys.length, 'curatedのentryCountは実データと一致します');
+assert.deepStrictEqual(sourceManifest.curatedFiles, Object.fromEntries(supportedTranslationLanguages.map((language) => [language, 'curated.' + language + '.json'])), 'manifestのcuratedFilesは言語別ファイルを列挙します');
 assert.strictEqual(sourceManifest.curatedEntryCount, sourceCuratedKeys.length, 'manifestのcuratedEntryCountは実データと一致します');
-assert.strictEqual(sourceManifest.curatedGenerationVersion, sourceCurated.generationVersion, 'manifestとcuratedの世代番号が一致します');
 assert(sourceManifest.entryCount >= sourceCuratedKeys.length, '辞書総件数はcuratedの既存キー数以上である必要があります');
 const untranslatedByCount = sourceManifest.entryCount - sourceCuratedKeys.length;
 assert(Number.isInteger(untranslatedByCount) && untranslatedByCount >= 0, '未処理数は最新manifest.entryCountからcuratedキー数を動的に差し引いて算出します');
 assert(/^[0-9a-f]{64}$/i.test(sourceManifest.sourceFingerprint || ''), 'manifestに有効なsource fingerprintを保持します');
-assert(sourceTranslationRuntime.includes("fetch('/assets/data/static-translations/curated.json'"), '表示経路はcurated辞書を読み込みます');
+assert(sourceTranslationRuntime.includes("fetch('/assets/data/static-translations/curated.' + language + '.json'"), '表示経路は言語別curated辞書を読み込みます');
 assert(!sourceTranslationRuntime.toLowerCase().includes('status/data/static-translations') && !/argos|bergamot/i.test(sourceTranslationRuntime), '旧Argosや機械翻訳辞書を表示フォールバックに残しません');
 function gitBlobSha(filePath) {
   const buffer = fs.readFileSync(filePath);
@@ -301,12 +308,12 @@ assert(html.includes('data-control-id="csv-export-type"') && html.includes('"lab
 assert((html.match(/<th>内容（抜粋）<\/th>/g) || []).length === 2, '両媒体の一覧説明列を統一する必要があります');
 
 const requiredHeadings = [
-  '天命乃杜 — 362日間の軌跡が語るもの',
+  '天命乃杜 — 376日間の軌跡が語るもの',
   '▍ フェーズ I — 爆発的始動期（2025年12月〜2026年1月上旬）',
   '▍ フェーズ II — インフラ・機能拡張の集中期（2026年1月中旬〜2月）',
   '▍ フェーズ III — 投稿の空白と運営再開（2026年2月〜4月）',
   '▍ フェーズ IV — 「本数より説明量」への転換期（2026年5月〜8月）',
-  '▍ フェーズ V — 秋から初冬の継続改善と読み物の拡充（2026年9月〜12月上旬）',
+  '▍ フェーズ V — 秋から初冬の継続改善と読み物の拡充（2026年9月〜12月）',
   '▍ ニュースとコラムの役割分担',
   '▍ 公開日時の分布から見える傾向',
   '▍ 文字数に宿る情報量の違い',
@@ -336,32 +343,32 @@ const chartTextAt = (number) => chartDescriptions[number - 1][1].replace(/<[^>]*
 const synchronizedInsightFacts = [
   [3, ['3,902字', '2,796字', '3,212字', '7,732字', '3,866字']],
   [5, ['8,433字', '7,732字']],
-  [6, ['11本で平均3,890字', '「新機能」が1,073字']],
-  [9, ['37.0%', '新機能追加12本']],
+  [6, ['12本で平均3,861字', '「新機能」が1,073字']],
+  [9, ['36.6%', '新機能追加12本']],
   [10, ['平均794字']],
-  [13, ['107,211字', '64,696字', '171,907字', '1,165字', '938字', '1,068字', '62.4%', '37.6%']],
-  [16, ['ニュースは土曜日22本・日曜日18本', 'コラムは火曜日17本・土曜日14本・日曜日13本・金曜日12本']],
-  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超23本', 'コラムは同じ順に0本、10本、20本、14本、9本、16本', '合計39本', '24.2%']],
-  [18, ['ID87のVer.4.0は4,230字', 'ID89のVer.4.2は4,185字', 'ID65は2,014字', 'ID68が3,197字', '3,547〜6,546字']],
-  [19, ['1,430字', '1,518字', '1,170字', '1,110字', '1,062字', '755字', '610字', '1,112字', '1,294字', '951字', '944字', '688字', '687字', '647字']],
-  [20, ['3,890字', '4,185字']],
+  [13, ['110,754字', '64,696字', '175,450字', '1,191字', '938字', '1,083字', '63.1%', '36.9%']],
+  [16, ['ニュースは土曜日22本・日曜日19本', 'コラムは火曜日17本・土曜日14本・日曜日13本・金曜日12本']],
+  [17, ['300字以下8本', '301〜500字18本', '501〜700字20本', '701〜900字16本', '901〜1,200字7本', '1,200字超24本', 'コラムは同じ順に0本、10本、20本、14本、9本、16本', '合計40本', '24.7%']],
+  [18, ['ID87のVer.4.0は4,230字', 'ID89のVer.4.2は4,185字', 'ID65は2,014字', 'ID68が3,197字', '3,543〜6,546字']],
+  [19, ['1,624字', '1,430字', '1,170字', '1,110字', '1,062字', '755字', '610字', '1,112字', '1,294字', '951字', '944字', '688字', '687字', '647字']],
+  [20, ['3,861字', '4,185字']],
   [21, ['1,618字', '1,508字', '1,390字', '1,003字', '634字']],
-  [23, ['ニュース11本・コラム19本', 'ニュースは500〜999字が41本、コラムは36本']],
-  [27, ['1,165字', '938字', '700.5字', '744字']],
-  [29, ['500〜999字帯がニュース41本・コラム36本', '1,000〜1,999字はニュース11本・コラム19本', '2,000〜3,999字はニュース7本・コラム4本', 'ニュース7本、コラム0本']],
+  [23, ['ニュース8本・コラム4本', 'ニュースは500〜999字が41本、コラムは36本']],
+  [27, ['1,191字', '938字', '702字', '744字']],
+  [29, ['500〜999字帯がニュース41本・コラム36本', '1,000〜1,999字はニュース11本・コラム19本', '2,000〜3,999字はニュース8本・コラム4本', 'ニュース7本、コラム0本']],
   [30, ['ID68の3,197字']],
-  [32, ['ID68（3,197字）', '平均は2,800字']],
-  [34, ['ニュース3,902字・コラム1,276字', 'ニュース562字・コラム582字']],
+  [32, ['平均5,045字', '平均は2,886字']],
+  [34, ['ニュース5,045字・コラム2,574字', 'ニュース3,902字・コラム1,276字', 'ニュース562字・コラム582字']],
   [35, ['コラムは1月692字、2月762字、5月1,222字、6月1,370字、7月1,151字']],
-  [39, ['中央値はニュース700.5字・コラム744字', '2,479字', '1,477字']],
-  [24, ['ニュース700.5字、コラム744字', 'ニュース470〜1,204字', 'コラム569〜1,193字']],
-  [42, ['0.478', '0.287', '56.8％', '38.7％', '5.4％', '10.2％']],
+  [39, ['中央値はニュース702字・コラム744字', '2,853字', '1,486字']],
+  [24, ['ニュース702字、コラム744字', 'ニュース475〜1,265字', 'コラム569〜1,193字']],
+  [42, ['0.481', '0.287', '57.0％', '38.7％', '5.2％', '10.2％']],
   [4, ['月ごとに2〜14本']],
-  [14, ['16〜19時台が37本で全体の40.2%']],
-  [22, ['「新機能・改善」は11本']],
+  [14, ['16〜19時台が37本で全体の39.8%']],
+  [22, ['「新機能・改善」は12本']],
   [31, ['約2.67本/日']],
   [33, ['活動日どうしの間隔の中央値は2日']],
-  [40, ['全体0.44本/日', 'ニュース0.25本/日']],
+  [40, ['全体0.43本/日', 'ニュース0.25本/日', 'コラム0.18本/日']],
   [43, ['ニュース1日・コラム1.5日']]
 ];
 for (const [number, fragments] of synchronizedInsightFacts) {
@@ -373,7 +380,7 @@ assert(!html.includes('ID65の2,068字') && !html.includes('ID67の2,632字'), '
 assert(html.includes('ID68の3,197字'), '最長コラムID68の文字数を記述へ反映します');
 assert(!html.includes('全記事データ（157件）'), 'CSVの古い固定件数を残しません');
 assert(!html.includes('ニュースは総文字数の約61.8%'), '旧スナップショットの文字数構成比を残しません');
-assert(!html.includes('16〜19時台の36本は'), 'ID92追加前の時間帯件数を残しません');
+assert(!html.includes('16〜19時台の36本は') && !html.includes('全体の40.2%'), 'ID93追加前の時間帯割合を残しません');
 assert(!html.includes('1,200字超はニュース22本・コラム15本'), '旧スナップショットの長文帯件数を残しません');
 assert(!html.includes('ID90のVer.4.3は3,346字'), '改訂前のID90文字数を残しません');
 assert(!html.includes('3,346〜6,546字') && !html.includes('3,346〜4,248字'), '旧文字数範囲を残しません');
@@ -382,10 +389,10 @@ assert(!html.includes('平均1,313字'), 'チャート集約と一致しない�
 assert(!html.includes('全体0.46本/日') && !html.includes('ニュース0.26本/日'), '旧期間基準の投稿密度を残しません');
 assert(!html.includes('ニュース453〜1,184字'), '旧スナップショットの四分位範囲を残しません');
 assert(!html.includes('月ごとに3〜14本') && !html.includes('総数が3〜14本'), '12月を含む月別件数範囲を3本以上と残しません');
-assert(!html.includes('「新機能・改善」は10本・平均3,625字'), 'ID92追加前のタグ平均を残しません');
+assert(!html.includes('「新機能・改善」は10本・平均3,625字') && !html.includes('「新機能・改善」は11本・平均3,890字'), 'ID93追加前のタグ平均を残しません');
 assert(!html.includes('最多の「新機能・改善」は10本'), 'ツリーマップの旧最多タグ件数を残しません');
 assert(analysisSummaryText.includes('小雪') && analysisSummaryText.includes('ID68'), '総合分析へ最長コラムID68の内容を反映します');
-assert(analysisSummaryText.includes('2026年12月6日') && analysisSummaryText.includes('362日間'), '総合分析の最新公開日と対象期間を本体mainに一致させます');
+assert(analysisSummaryText.includes('2026年12月20日') && analysisSummaryText.includes('376日間'), '総合分析の最新公開日と対象期間を本体mainに一致させます');
 
 for (const match of chartDescriptions) {
   const labels = [...match[1].matchAll(/<strong class="chart-insight-label">([^<]+)<\/strong>/g)].map((item) => item[1]);
@@ -511,7 +518,10 @@ assert.strictEqual(sourceSnapshotMeta['tenmei-source-articles-index-blob'], gitB
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-news-articles-blob'], gitBlobSha('tenmei-mori/assets/data/news-articles.json'), 'ニュース本文Blob SHAを本体と一致させます');
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-column-articles-blob'], gitBlobSha('tenmei-mori/assets/data/column-articles.json'), 'コラム本文Blob SHAを本体と一致させます');
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-public-health-history-blob'], gitBlobSha('tenmei-mori/status/public/health-history.json'), '公開監視履歴Blob SHAを本体と一致させます');
-assert.strictEqual(sourceSnapshotMeta['tenmei-source-curated-blob'], gitBlobSha('tenmei-mori/assets/data/static-translations/curated.json'), 'curated Blob SHAを本体と一致させます');
+for (const language of supportedTranslationLanguages) {
+  assert.strictEqual(sourceSnapshotMeta['tenmei-source-curated-' + language + '-blob'], gitBlobSha('tenmei-mori/assets/data/static-translations/curated.' + language + '.json'), language + ' curated Blob SHAを本体と一致させます');
+}
+assert(!('tenmei-source-curated-blob' in sourceSnapshotMeta), '旧curated.jsonのBlob metaを残しません');
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-manifest-blob'], gitBlobSha('tenmei-mori/assets/data/static-translations/manifest.json'), 'manifest Blob SHAを本体と一致させます');
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-news-count'], String(newsData.length), 'ニュース件数metaを実データと一致させます');
 assert.strictEqual(sourceSnapshotMeta['tenmei-source-column-count'], String(colData.length), 'コラム件数metaを実データと一致させます');

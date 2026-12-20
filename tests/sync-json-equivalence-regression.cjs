@@ -125,6 +125,20 @@ try {
   }
   fs.writeFileSync(path.join(legacySourceDir, 'index.html'), legacySourceText, 'utf8');
 
+  // 同期スクリプトは翻訳manifest・言語別curated・監視healthのBlobも記録するため、
+  // 両フィクスチャへ同じスナップショットファイルを複製する。
+  for (const fixtureDir of [jsonSourceDir, legacySourceDir]) {
+    const translationsDir = path.join(fixtureDir, 'assets', 'data', 'static-translations');
+    fs.mkdirSync(translationsDir, { recursive: true });
+    for (const name of fs.readdirSync(path.join(sourceDir, 'assets', 'data', 'static-translations'))) {
+      fs.copyFileSync(path.join(sourceDir, 'assets', 'data', 'static-translations', name), path.join(translationsDir, name));
+    }
+    fs.mkdirSync(path.join(fixtureDir, 'status', 'public'), { recursive: true });
+    fs.copyFileSync(path.join(sourceDir, 'status', 'health-history.json'), path.join(fixtureDir, 'status', 'health-history.json'));
+    fs.copyFileSync(path.join(sourceDir, 'status', 'public', 'health-history.json'), path.join(fixtureDir, 'status', 'public', 'health-history.json'));
+    fs.copyFileSync(path.join(sourceDir, 'status', 'public', 'health.json'), path.join(fixtureDir, 'status', 'public', 'health.json'));
+  }
+
   const dashboardHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const legacyDashboard = path.join(tempRoot, 'dashboard-legacy.html');
   const jsonDashboard = path.join(tempRoot, 'dashboard-json.html');
@@ -162,9 +176,12 @@ try {
     '両形式の同期サマリーが一致します',
   );
 
-  const legacyBytes = fs.readFileSync(legacyDashboard);
-  const jsonBytes = fs.readFileSync(jsonDashboard);
-  assert(legacyBytes.equals(jsonBytes), '両形式の同期結果（ダッシュボードindex.html）がバイト単位で一致します');
+  // 記事JSONのBlob metaは従来形式フィクスチャに実ファイルが無いため記録が据え置かれる。
+  // 記事データ自体の同等性を見るため、source snapshot meta行を除いてバイト比較する。
+  const stripSnapshotMeta = (file) => fs.readFileSync(file, 'utf8').replace(/<meta name="tenmei-source-[^>]*>\n/g, '');
+  const legacyBytes = stripSnapshotMeta(legacyDashboard);
+  const jsonBytes = stripSnapshotMeta(jsonDashboard);
+  assert.strictEqual(legacyBytes, jsonBytes, '両形式の同期結果（source snapshot metaを除く）がバイト単位で一致します');
 
   // --- 部分存在はエラーになり、ダッシュボードを書き換えない ---
   const partialDashboard = path.join(tempRoot, 'dashboard-partial.html');
@@ -185,7 +202,7 @@ try {
     news: legacyLog.news,
     columns: legacyLog.columns,
     total: legacyLog.total,
-    byteIdentical: legacyBytes.equals(jsonBytes),
+    byteIdenticalExceptSnapshotMeta: legacyBytes === jsonBytes,
     partialJsonRejected: true,
   }, null, 2));
 } finally {
