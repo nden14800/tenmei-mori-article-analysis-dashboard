@@ -1,0 +1,24 @@
+Copyright (c) 2026 nden148
+
+独自素材に関する権利表示 / Rights notice for original project materials
+----------------------------------------------------------------------------
+
+本リポジトリに含まれる独自の文章、デザイン、画像、ソースコードその他の素材について、nden148 が権利を有する範囲では、すべての権利を留保します。
+
+本リポジトリは、学習・閲覧・ポートフォリオ参照のために公開しています。適用される法令上の例外、または各第三者ライセンスで明示的に許可される場合を除き、独自素材の複製、改変、再配布、公開、派生プロジェクトへの利用は、事前の書面による許可なく許諾されません。
+
+This repository is publicly viewable for educational and portfolio-reference purposes. To the extent rights subsist in original project materials and are held by nden148, all such rights are reserved. Except as permitted by applicable law or expressly granted by an applicable third-party license, no permission is granted to copy, modify, redistribute, publish, or deploy those original materials or derivative versions without prior written permission.
+
+AI支援と権利帰属 / AI-assisted materials and ownership
+-----------------------------------------------------
+
+このプロジェクトには AI 支援を用いて作成・変更した素材が含まれる場合があります。この表示は、法令上著作権が成立しない素材や、第三者が権利を有する素材について、nden148 が権利を有すると主張するものではありません。著作権その他の権利の成立・帰属は、素材ごとの事情と適用法令に従います。
+
+Some materials may have been created or modified with AI assistance. This notice does not claim ownership of material to the extent no copyright subsists or rights belong to another party. The existence and ownership of rights must be assessed for the relevant material under applicable law.
+
+第三者コンポーネント / Third-party components
+------------------------------------------------
+
+This repository includes or may load third-party software, models, APIs, fonts, images, hosted assets, and services. They remain subject to their respective licenses, notices, terms, and privacy policies. Nothing in this root-level notice removes or limits rights expressly granted by a third-party license.
+
+External services and integrations may change over time. For the current service configuration, see [README.md](./README.md). Third-party components retain their respective rights and licenses; this file applies only to original project materials to the extent rights are held by nden148.
