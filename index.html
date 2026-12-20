@@ -154,8 +154,9 @@ header {
   margin: 0 auto;
   padding: 40px 32px 24px;
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-columns: 64px minmax(0, 1fr);
   column-gap: 24px;
+  row-gap: 4px;
   align-items: center;
   border-bottom: 2px solid var(--tm-gold);
   position: relative;
@@ -164,7 +165,7 @@ header::after {
   content: ""; position: absolute; left: 32px; bottom: -2px;
   width: 64px; height: 2px; background: var(--tm-accent);
 }
-.header-kamon { width: 64px; height: 64px; }
+.header-kamon { width: 64px; height: 64px; grid-row: 1 / 3; align-self: center; }
 .header-kamon img { width: 64px; height: 64px; display: block; }
 h1.site-title {
   font-family: var(--font-heading);
@@ -173,11 +174,19 @@ h1.site-title {
   line-height: 1.3;
   letter-spacing: .04em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
+  grid-column: 2;
 }
 .subtitle{font-family:var(--font-heading);font-style:italic;color:var(--tm-text-sub);font-size:17px;line-height:1.6;margin-top:4px}
+.subtitle { grid-column: 2; }
 .header-meta {
   font-size: 14px; line-height: 1.7; color: var(--tm-text-sub);
-  text-align: right; overflow-wrap: anywhere;
+  text-align: left; overflow-wrap: anywhere;
+  grid-column: 1 / -1;
+}
+.subtitle + .header-meta {
+  margin-top: 16px; padding-top: 12px;
+  border-top: 1px solid var(--tm-border);
 }
 .header-meta + .header-meta { margin-top: 4px; }
 
