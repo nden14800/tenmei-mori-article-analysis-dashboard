@@ -4068,7 +4068,7 @@ chartScatter.setOption({
   textStyle: { fontFamily: dashboardChartFont },
   tooltip: {
     trigger: 'item',
-    appendTo: chartContainer => chartContainer.closest('.chart-card, .advanced-chart-card') || document.body,
+    confine: true,
     backgroundColor: DASH.tooltipBg,
     textStyle: { color: DASH.surface2, fontFamily: dashboardChartFont, fontSize: 12 },
     formatter: p => {
@@ -4329,7 +4329,7 @@ chartTitleBodyScatter.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: {
     trigger: 'item',
-    appendTo: chartContainer => chartContainer.closest('.chart-card, .advanced-chart-card') || document.body,
+    confine: true,
     backgroundColor: DASH.tooltipBg,
     textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
     formatter: formatTitleBodyTooltip
@@ -4832,7 +4832,7 @@ const parallelRows = advancedArticles.map(a => [a.id, a.chars, a.dayOffset, a.ty
 const chartAdvancedParallel = createAdvancedChart('chart-advanced-parallel', 'canvas');
 setAdvancedOption(chartAdvancedParallel, 'chart-advanced-parallel', {
   textStyle: { fontFamily: advancedFont },
-  tooltip: { ...advancedTooltip, trigger: 'item', appendTo: chartContainer => chartContainer.closest('.chart-card, .advanced-chart-card') || document.body, formatter: p => {
+  tooltip: { ...advancedTooltip, trigger: 'item', confine: true, formatter: p => {
     const row = p.data;
     const article = advancedArticles.find(a=>a.id===row[0] && a.type===(row[3]==='ニュース'?'news':'col'));
     return article ? '<strong>#' + article.id + ' ' + article.title.slice(0,34) + '</strong><br>媒体: ' + article.mediumLabel + '<br>文字数: ' + article.chars.toLocaleString() + '字<br>公開日: ' + article.date.toLocaleDateString('ja-JP') : '';
@@ -5211,7 +5211,7 @@ const sameMediumColGaps=sameMediumGapRows('col');
 const chartAdvancedGapScatter=createAdvancedChart('chart-advanced-gap-scatter','canvas');
 setAdvancedOption(chartAdvancedGapScatter,'chart-advanced-gap-scatter',{
   textStyle:{fontFamily:advancedFont},
-  tooltip:{...advancedTooltip,trigger:'item',appendTo: chartContainer => chartContainer.closest('.chart-card, .advanced-chart-card') || document.body,formatter:p=>{
+  tooltip:{...advancedTooltip,trigger:'item',confine: true,formatter:p=>{
     const d=p.data?.article,previous=p.data?.previous;
     return d?'<strong>'+d.mediumLabel+'</strong><br>#'+d.id+' '+String(d.title).slice(0,38)
       +(String(d.title).length>38?'…':'')
