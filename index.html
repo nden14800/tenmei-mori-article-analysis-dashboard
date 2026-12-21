@@ -3606,6 +3606,27 @@ function createDashboardChart(element, renderer = null) {
               const replaceMerge = Array.isArray(previous.replaceMerge) ? previous.replaceMerge : [];
               args[1] = { ...previous, replaceMerge: [...new Set([...replaceMerge, 'visualMap'])] };
             }
+            // Keep HTML tooltips outside clipped chart/card ancestors and wrap long content on narrow screens.
+            if (args[0] && typeof args[0] === 'object' && !Array.isArray(args[0])) {
+              const option = args[0];
+              const tooltipCss = 'max-width: min(360px, calc(100vw - 24px)); white-space: normal; overflow-wrap: anywhere; box-sizing: border-box; z-index: 10000;';
+              const applyTooltipDefaults = tooltip => {
+                if (!tooltip || typeof tooltip !== 'object') return tooltip;
+                return {
+                  appendTo: document.body,
+                  ...tooltip,
+                  extraCssText: [tooltipCss, tooltip.extraCssText || ''].filter(Boolean).join(' ')
+                };
+              };
+              args[0] = {
+                ...option,
+                ...(Array.isArray(option.tooltip)
+                  ? { tooltip: option.tooltip.map(applyTooltipDefaults) }
+                  : option.tooltip === false
+                    ? {}
+                    : { tooltip: applyTooltipDefaults(option.tooltip || {}) })
+              };
+            }
             const result = target.setOption(...args);
             element.dataset.chartState = 'configured';
             window.requestAnimationFrame(() => {
