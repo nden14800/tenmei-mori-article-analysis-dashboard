@@ -1039,7 +1039,7 @@ h1.site-title {
     <div class="chart-card advanced-chart-card advanced-chart-wide">
       <div class="chart-title">公開日と記事文字数の関係（時系列散布図）</div>
       <div class="chart-box chart-box-advanced" id="chart-advanced-date-scatter"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 横軸に公開日、縦軸に文字数を置き、記事一件を一つの点として表示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> ニュースの最長記事はID92の6,546字、コラムの最長記事はID68の3,197字で、最新のニュースID93は12月20日に3,543字で追加された。最大値の現れる時期も媒体ごとに異なる。 時系列に沿って記事の長さがどう分布しているかを追えるため、特定期間に長文記事が集中したか、短い告知がまとまって公開されたかを視覚的に探せる。色はニュースとコラムの媒体区分で、点に触れると記事タイトル、公開日、文字数を確認できる。日付が同じ記事は同じ横位置に並ぶため、重なりが発生する場合がある。重ねたパレート線は、より新しい公開日と長い本文量を同時に満たす記事の境界を示す。点の密集は同じ時期・文字数帯に複数記事があることを示すが、投稿の理由や制作工程を説明するものではない。日付軸の間隔は実際の経過日数に対応し、記事ID順とは異なる視点で時系列を確認できる。既存のIDと文字数の散布図、日別投稿タイムライン、箱ひげ図と照合し、時期による違いと媒体ごとの分布を切り分ける必要がある。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 文字数の変化だけから内容の質や情報の正確さを判断しないことも大切である。同日公開の点が重なるときはツールチップや記事一覧で複数件を確かめ、点の一つだけを代表例として扱わないことが重要である。</p></div></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 横軸に公開日、縦軸に文字数を置き、記事一件を一つの点として表示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> ニュースの最長記事はID92の6,546字、コラムの最長記事はID68の3,197字で、最新のニュースID93は12月20日に3,543字で追加された。最大値の現れる時期も媒体ごとに異なる。 時系列に沿って記事の長さがどう分布しているかを追えるため、特定期間に長文記事が集中したか、短い告知がまとまって公開されたかを視覚的に探せる。色はニュースとコラムの媒体区分で、点に触れると記事タイトル、公開日、文字数を確認できる。日付が同じ記事は同じ横位置に並ぶため、重なりが発生する場合がある。公開日と文字数の分布を点で比較し、長文記事が現れる時期を確認する。点の密集は同じ時期・文字数帯に複数記事があることを示すが、投稿の理由や制作工程を説明するものではない。日付軸の間隔は実際の経過日数に対応し、記事ID順とは異なる視点で時系列を確認できる。既存のIDと文字数の散布図、日別投稿タイムライン、箱ひげ図と照合し、時期による違いと媒体ごとの分布を切り分ける必要がある。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 文字数の変化だけから内容の質や情報の正確さを判断しないことも大切である。同日公開の点が重なるときはツールチップや記事一覧で複数件を確かめ、点の一つだけを代表例として扱わないことが重要である。</p></div></div>
     </div>
     <div class="chart-card advanced-chart-card advanced-chart-wide">
       <div class="chart-title">30日移動平均による投稿ペース</div>
@@ -1100,7 +1100,7 @@ h1.site-title {
     <div class="chart-card advanced-chart-card advanced-chart-wide">
       <div class="chart-title">同一媒体内の公開間隔と記事文字数の関係</div>
       <div class="chart-box chart-box-advanced" id="chart-advanced-gap-scatter"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 同じ媒体の直前記事から何日後に公開されたかを横軸、記事本文の文字数を縦軸に置き、記事一件を一つの点として示す。ニュースとコラムは別系列とし、各媒体の最初の記事は比較対象となる直前記事がないため除外する。同日公開の次の記事は0日として扱う。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 直前記事からの間隔の中央値はニュース1日・コラム1.5日であるが、最長はニュース58日、コラム57日である。最新記事までの間隔はニュース14日、コラム14日であった。同日公開による0日間隔もニュース39組、コラム24組あり、短い間隔と長い空白の両方が含まれている。点の分布から、長い空白の後に長文が続く例や、短い間隔で公開された記事の文字数の幅を媒体別に比較できる。重ねたパレート線は、公開間隔を短くしながら本文量を増やす両立が難しい記事の組み合わせを示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 公開日の差は記事の制作期間や執筆開始日を表さない。同日公開は複数記事の公開日が一致したことを示すだけで、執筆が同時に行われたという意味ではない。間隔と文字数に関係が見えても、空白期間が記事を長くしたといった因果関係はこの図から判断できない。</p></div></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 同じ媒体の直前記事から何日後に公開されたかを横軸、記事本文の文字数を縦軸に置き、記事一件を一つの点として示す。ニュースとコラムは別系列とし、各媒体の最初の記事は比較対象となる直前記事がないため除外する。同日公開の次の記事は0日として扱う。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 直前記事からの間隔の中央値はニュース1日・コラム1.5日であるが、最長はニュース58日、コラム57日である。最新記事までの間隔はニュース14日、コラム14日であった。同日公開による0日間隔もニュース39組、コラム24組あり、短い間隔と長い空白の両方が含まれている。点の分布から、長い空白の後に長文が続く例や、短い間隔で公開された記事の文字数の幅を媒体別に比較できる。パレート境界は、公開間隔を短くしながら本文量を増やすという二つの目標を両立しにくい記事の組み合わせを示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 公開日の差は記事の制作期間や執筆開始日を表さない。同日公開は複数記事の公開日が一致したことを示すだけで、執筆が同時に行われたという意味ではない。間隔と文字数に関係が見えても、空白期間が記事を長くしたといった因果関係はこの図から判断できない。</p></div></div>
     </div>
   
     <div class="chart-card advanced-chart-card advanced-chart-wide">
@@ -1129,7 +1129,7 @@ h1.site-title {
     <div class="chart-card">
       <div class="chart-title">記事タイトルの文字数と本文文字数の関係（散布図）</div>
       <div class="chart-box" id="chart-title-body-scatter"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 記事タイトルの文字数を横軸、本文文字数を縦軸に置き、記事一件を一つの点として示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 点の位置から、短い題名と長い本文の組み合わせや、題名・本文の双方が長い記事など、タイトルと本文量の関係を媒体別に確認できる。色は社務所だよりと神籤草子を区別し、点に触れると記事ID・タイトル・公開日・文字数を確認できる。最新のニュースID93はタイトル45文字・本文3,543字、最新コラムID69はタイトル35文字・本文2,574字である。タイトル文字数はUnicode文字単位で数え、本文文字数は既存の集計値をそのまま使用する。線はタイトルを短く、本文を長くする二つの目標で両立できない記事を結んだパレート線である。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 同じ題名文字数の点は重なる場合があるため、ツールチップや記事一覧で個別記事を照合する必要がある。相関が見えても、タイトルの長さが本文量を決めるとは限りない。記事の主題や編集方針、媒体の違いが影響する可能性があり、この図だけで読みやすさ・内容の質・読者の反応を評価することはできない。</p></div></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 記事タイトルの文字数を横軸、本文文字数を縦軸に置き、記事一件を一つの点として示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 点の位置から、短い題名と長い本文の組み合わせや、題名・本文の双方が長い記事など、タイトルと本文量の関係を媒体別に確認できる。色は社務所だよりと神籤草子を区別し、点に触れると記事ID・タイトル・公開日・文字数を確認できる。最新のニュースID93はタイトル45文字・本文3,543字、最新コラムID69はタイトル35文字・本文2,574字である。タイトル文字数はUnicode文字単位で数え、本文文字数は既存の集計値をそのまま使用する。パレート境界は、タイトルを短くし本文を長くするという二つの目標で、他の記事に同時に上回られない記事の組み合わせを示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 同じ題名文字数の点は重なる場合があるため、ツールチップや記事一覧で個別記事を照合する必要がある。相関が見えても、タイトルの長さが本文量を決めるとは限りない。記事の主題や編集方針、媒体の違いが影響する可能性があり、この図だけで読みやすさ・内容の質・読者の反応を評価することはできない。</p></div></div>
     </div>
     <div class="chart-card">
       <div class="chart-title">月内の公開日分布（1日〜31日）</div>
@@ -3646,15 +3646,13 @@ chartMonthly.setOption({
       }).join('<br>');
     }
   },
-  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート線', 'コラムのパレート線'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
   grid: { left: '5%', right: '5%', bottom: '15%', top: '10%', containLabel: true },
   xAxis: { type: 'category', data: sortedMonths, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 }, axisLine: { lineStyle: { color: DASH.line } } },
   yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
     { name: '社務所だより', type: 'bar', data: mNewsCnt, itemStyle: { color: DASH.red }, barMaxWidth: 40 },
     { name: '神籤草子', type: 'bar', data: mColCnt, itemStyle: { color: DASH.gold }, barMaxWidth: 40 },
-    { name: 'ニュースのパレート線', type: 'line', data: calculateScatterPareto(mNewsCnt.map((value,index)=>({index,value})),row=>-row.index,row=>row.value).reverse().map(row=>[sortedMonths[row.index],row.value]), showSymbol:true, symbol:'diamond', symbolSize:7, smooth:false, lineStyle:{color:DASH.red,width:2.5,type:'dashed'}, itemStyle:{color:DASH.red}, tooltip:{show:false}, z:5 },
-    { name: 'コラムのパレート線', type: 'line', data: calculateScatterPareto(mColCnt.map((value,index)=>({index,value})),row=>-row.index,row=>row.value).reverse().map(row=>[sortedMonths[row.index],row.value]), showSymbol:true, symbol:'diamond', symbolSize:7, smooth:false, lineStyle:{color:DASH.gold,width:2.5,type:'dashed'}, itemStyle:{color:DASH.gold}, tooltip:{show:false}, z:5 }
   ]
 });
 
@@ -3821,7 +3819,7 @@ chartTagBubble.setOption({
     },
     backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 }
   },
-  legend: { data: ['分類', '分類のパレート線'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['分類'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
   grid: { left: '10%', right: '10%', bottom: '15%', top: '15%', containLabel: true },
   xAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
   yAxis: { type: 'value', name: '平均文字数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
@@ -3833,17 +3831,6 @@ chartTagBubble.setOption({
     label: { show: true, formatter: '{b}', position: 'top', color: DASH.ink2, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
     labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
     emphasis: { label: { show: true, fontWeight: 700 } }
-  }, {
-    name: '分類のパレート線',
-    type: 'line',
-    data: calculateScatterPareto(bubbleData, row => row.value[0], row => row.value[1]),
-    showSymbol: true,
-    symbol: 'diamond',
-    symbolSize: 7,
-    smooth: false,
-    lineStyle: { color: DASH.ink2, width: 2.6, type: 'dashed' },
-    itemStyle: { color: DASH.ink2 },
-    tooltip:{show:false}, z: 5
   }]
 });
 
@@ -4099,7 +4086,7 @@ chartScatter.setOption({
     }
   },
   legend: {
-    data: ['社務所だより', '神籤草子', 'ニュースのパレート線', 'コラムのパレート線'],
+    data: ['社務所だより', '神籤草子'],
     bottom: 0,
     textStyle: { color: DASH.muted, fontFamily: dashboardChartFont, fontSize: 12 }
   },
@@ -4146,34 +4133,6 @@ chartScatter.setOption({
       symbolSize: 10,
       itemStyle: { color: DASH.gold, opacity: 0.82 },
       emphasis: { focus: 'series', scale: 1.45 }
-    },
-    {
-      name: 'ニュースのパレート線',
-      type: 'line',
-      data: calculateScatterPareto(scatterNews, row => -Number(row[0]), row => Number(row[1]))
-        .reverse().map(row => [Number(row[0]), Number(row[1])]),
-      showSymbol: true,
-      symbol: 'diamond',
-      symbolSize: 8,
-      smooth: false,
-      lineStyle: { color: DASH.red, width: 2.6 },
-      itemStyle: { color: DASH.red },
-      tooltip: { show: false },
-      z: 5
-    },
-    {
-      name: 'コラムのパレート線',
-      type: 'line',
-      data: calculateScatterPareto(scatterCol, row => -Number(row[0]), row => Number(row[1]))
-        .reverse().map(row => [Number(row[0]), Number(row[1])]),
-      showSymbol: true,
-      symbol: 'diamond',
-      symbolSize: 8,
-      smooth: false,
-      lineStyle: { color: DASH.gold, width: 2.6 },
-      itemStyle: { color: DASH.gold },
-      tooltip: { show: false },
-      z: 5
     }
   ]
 });
@@ -4373,7 +4332,7 @@ chartTitleBodyScatter.setOption({
     textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
     formatter: formatTitleBodyTooltip
   },
-  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート線', 'コラムのパレート線'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート境界', 'コラムのパレート境界'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
   grid: { left: 66, right: 28, top: 48, bottom: 64, containLabel: true },
   xAxis: {
     type: 'value', name: 'タイトル文字数', nameTextStyle: { color: DASH.muted, fontSize: 12 },
@@ -4388,8 +4347,8 @@ chartTitleBodyScatter.setOption({
   series: [
     { name: '社務所だより', type: 'scatter', data: titleBodyScatterData('news'), symbolSize: 10, itemStyle: { color: DASH.red, opacity: 0.76 }, emphasis: { focus: 'series', scale: 1.45 } },
     { name: '神籤草子', type: 'scatter', data: titleBodyScatterData('col'), symbolSize: 10, itemStyle: { color: DASH.gold, opacity: 0.82 }, emphasis: { focus: 'series', scale: 1.45 } },
-    { name: 'ニュースのパレート線', type: 'line', data: calculateScatterPareto(titleBodyScatterData('news'),d=>d.value[0],d=>d.value[1]).map(d=>d.value), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.red,width:2.6}, itemStyle:{color:DASH.red}, tooltip:{show:false}, z:5 },
-    { name: 'コラムのパレート線', type: 'line', data: calculateScatterPareto(titleBodyScatterData('col'),d=>d.value[0],d=>d.value[1]).map(d=>d.value), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.gold,width:2.6}, itemStyle:{color:DASH.gold}, tooltip:{show:false}, z:5 }
+    { name: 'ニュースのパレート境界', type: 'line', data: calculateScatterPareto(titleBodyScatterData('news'),d=>-d.value[0],d=>d.value[1]).reverse().map(d=>d.value), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.red,width:2.6}, itemStyle:{color:DASH.red}, tooltip:{show:false}, z:5 },
+    { name: 'コラムのパレート境界', type: 'line', data: calculateScatterPareto(titleBodyScatterData('col'),d=>-d.value[0],d=>d.value[1]).reverse().map(d=>d.value), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.gold,width:2.6}, itemStyle:{color:DASH.gold}, tooltip:{show:false}, z:5 }
   ]
 });
 
@@ -5039,15 +4998,13 @@ const chartAdvancedDateScatter=createAdvancedChart('chart-advanced-date-scatter'
 setAdvancedOption(chartAdvancedDateScatter,'chart-advanced-date-scatter',{
   textStyle:{fontFamily:advancedFont},
   tooltip:{...advancedTooltip,trigger:'item',formatter:p=>{const a=p.data.article;return a?'<strong>'+a.title+'</strong><br>媒体: '+a.mediumLabel+'<br>公開日: '+a.date.toLocaleDateString('ja-JP')+'<br>文字数: '+a.chars.toLocaleString()+'字':'';}},
-  legend:{data:['社務所だより','神籤草子','ニュースのパレート線','コラムのパレート線'],bottom:5,textStyle:advancedFontText},
+  legend:{data:['社務所だより','神籤草子'],bottom:5,textStyle:advancedFontText},
   grid:{left:72,right:32,top:52,bottom:78,containLabel:true},
   xAxis:{type:'time',name:'公開日',nameLocation:'middle',nameGap:42,axisLabel:{...advancedFontText,fontSize: 12,hideOverlap:true,formatter:v=>{const d=new Date(v);return d.getFullYear()+'/'+(d.getMonth()+1);}},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
   yAxis:{type:'value',name:'文字数',min:0,axisLabel:{...advancedFontText,fontSize: 12},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
   series:[
     {name:'社務所だより',type:'scatter',data:advancedArticles.filter(a=>a.type==='news').map(a=>({value:[a.date.getTime(),a.chars],article:a})),symbolSize:13,itemStyle:{color:DASH.red,opacity:.76,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}},
-    {name:'神籤草子',type:'scatter',data:advancedArticles.filter(a=>a.type==='col').map(a=>({value:[a.date.getTime(),a.chars],article:a})),symbolSize:13,itemStyle:{color:DASH.gold,opacity:.82,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}},
-    {name:'ニュースのパレート線',type:'line',data:calculateScatterPareto(advancedArticles.filter(a=>a.type==='news'),a=>-a.date.getTime(),a=>a.chars).reverse().map(a=>({value:[a.date.getTime(),a.chars],article:a})),showSymbol:true,symbol:'diamond',symbolSize:8,smooth:false,lineStyle:{color:DASH.red,width:2.6},itemStyle:{color:DASH.red},tooltip:{show:false}, z:5},
-    {name:'コラムのパレート線',type:'line',data:calculateScatterPareto(advancedArticles.filter(a=>a.type==='col'),a=>-a.date.getTime(),a=>a.chars).reverse().map(a=>({value:[a.date.getTime(),a.chars],article:a})),showSymbol:true,symbol:'diamond',symbolSize:8,smooth:false,lineStyle:{color:DASH.gold,width:2.6},itemStyle:{color:DASH.gold},tooltip:{show:false}, z:5}
+    {name:'神籤草子',type:'scatter',data:advancedArticles.filter(a=>a.type==='col').map(a=>({value:[a.date.getTime(),a.chars],article:a})),symbolSize:13,itemStyle:{color:DASH.gold,opacity:.82,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}}
   ]
 });
 
@@ -5260,15 +5217,15 @@ setAdvancedOption(chartAdvancedGapScatter,'chart-advanced-gap-scatter',{
       +'<br>公開間隔: '+(Number.isFinite(Number(p.data?.value?.[0])) ? Number(p.data.value[0])+'日' : 'データなし')
       +'<br>本文: '+Number(d.chars).toLocaleString()+'字':'';
   }},
-  legend:{data:['社務所だより','神籤草子','ニュースのパレート線','コラムのパレート線'],bottom:5,textStyle:advancedFontText},
+  legend:{data:['社務所だより','神籤草子','ニュースのパレート境界','コラムのパレート境界'],bottom:5,textStyle:advancedFontText},
   grid:{left:78,right:32,top:52,bottom:82,containLabel:true},
   xAxis:{type:'value',min:0,name:'同一媒体の前回公開からの日数',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>v+'日'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
   yAxis:{type:'value',min:0,name:'本文文字数',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
   series:[
     {name:'社務所だより',type:'scatter',data:sameMediumNewsGaps,symbolSize:10,itemStyle:{color:DASH.red,opacity:.74,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}},
     {name:'神籤草子',type:'scatter',data:sameMediumColGaps,symbolSize:10,itemStyle:{color:DASH.gold,opacity:.82,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}},
-    {name:'ニュースのパレート線',type:'line',data:calculateScatterPareto(sameMediumNewsGaps,d=>d.value[0],d=>d.value[1]),showSymbol:true,symbol:'diamond',symbolSize:8,smooth:false,lineStyle:{color:DASH.red,width:2.6},itemStyle:{color:DASH.red},tooltip:{show:false}, z:5},
-    {name:'コラムのパレート線',type:'line',data:calculateScatterPareto(sameMediumColGaps,d=>d.value[0],d=>d.value[1]),showSymbol:true,symbol:'diamond',symbolSize:8,smooth:false,lineStyle:{color:DASH.gold,width:2.6},itemStyle:{color:DASH.gold},tooltip:{show:false}, z:5}
+    {name:'ニュースのパレート境界',type:'line',data:calculateScatterPareto(sameMediumNewsGaps,d=>-d.value[0],d=>d.value[1]).reverse(),showSymbol:true,symbol:'diamond',symbolSize:8,smooth:false,lineStyle:{color:DASH.red,width:2.6},itemStyle:{color:DASH.red},tooltip:{show:false}, z:5},
+    {name:'コラムのパレート境界',type:'line',data:calculateScatterPareto(sameMediumColGaps,d=>-d.value[0],d=>d.value[1]).reverse(),showSymbol:true,symbol:'diamond',symbolSize:8,smooth:false,lineStyle:{color:DASH.gold,width:2.6},itemStyle:{color:DASH.gold},tooltip:{show:false}, z:5}
   ]
 });
 
@@ -5576,7 +5533,7 @@ function applyParetoVisibility(visible, announce = true) {
   dashboardCharts.forEach(({ chart }) => {
     if (!chart || chart.isDisposed?.()) return;
     const names = [...new Set((chart.getOption().series || [])
-      .filter(series => /パレート線/.test(String(series.name || '')))
+       .filter(series => /パレート(?:線|境界)/.test(String(series.name || '')))
       .map(series => series.name))];
     names.forEach(name => chart.dispatchAction({
       type: visible ? 'legendSelect' : 'legendUnSelect',
