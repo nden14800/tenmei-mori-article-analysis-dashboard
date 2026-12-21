@@ -4079,11 +4079,9 @@ chartHist.setOption({
 const chartScatter = createDashboardChart(document.getElementById('chart-scatter'));
 chartScatter.setOption({
   textStyle: { fontFamily: dashboardChartFont },
-  animationDuration: 450,
   tooltip: {
     trigger: 'item',
     backgroundColor: DASH.tooltipBg,
-    borderColor: DASH.line,
     textStyle: { color: DASH.surface2, fontFamily: dashboardChartFont, fontSize: 12 },
     formatter: p => {
       const row = Array.isArray(p.data) ? p.data
@@ -4095,9 +4093,9 @@ chartScatter.setOption({
       const title = String(row[2] || 'タイトルなし');
       const medium = String(row[3] || p.seriesName || '');
       const safeTitle = title.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-      return '<strong>#' + (Number.isFinite(id) ? id : '—') + ' · ' + medium + '</strong><br>'
-        + safeTitle.slice(0, 36) + (title.length > 36 ? '…' : '')
-        + '<br><strong>' + (Number.isFinite(chars) ? chars.toLocaleString() + '字' : '文字数不明') + '</strong>';
+      return '<strong>' + (Number.isFinite(id) ? '#' + id : '記事ID不明') + ' · ' + medium + '</strong><br>'
+        + safeTitle.slice(0, 34) + (title.length > 34 ? '…' : '')
+        + '<br>本文文字数: <strong>' + (Number.isFinite(chars) ? chars.toLocaleString() + '字' : '取得できません') + '</strong>';
     }
   },
   legend: {
@@ -4105,7 +4103,7 @@ chartScatter.setOption({
     bottom: 0,
     textStyle: { color: DASH.muted, fontFamily: dashboardChartFont, fontSize: 12 }
   },
-  grid: { left: '5%', right: '5%', bottom: '17%', top: '10%', containLabel: true },
+  grid: { left: 66, right: 28, top: 48, bottom: 64, containLabel: true },
   xAxis: {
     type: 'value',
     name: '記事ID',
@@ -4137,19 +4135,17 @@ chartScatter.setOption({
       name: '社務所だより',
       type: 'scatter',
       data: scatterNews,
-      symbol: 'circle',
-      symbolSize: 7,
-      itemStyle: { color: DASH.red, opacity: 0.75 },
-      emphasis: { focus: 'series', scale: 1.35 }
+      symbolSize: 10,
+      itemStyle: { color: DASH.red, opacity: 0.76 },
+      emphasis: { focus: 'series', scale: 1.45 }
     },
     {
       name: '神籤草子',
       type: 'scatter',
       data: scatterCol,
-      symbol: 'circle',
-      symbolSize: 7,
-      itemStyle: { color: DASH.gold, opacity: 0.75 },
-      emphasis: { focus: 'series', scale: 1.35 }
+      symbolSize: 10,
+      itemStyle: { color: DASH.gold, opacity: 0.82 },
+      emphasis: { focus: 'series', scale: 1.45 }
     },
     {
       name: 'ニュースのパレート線',
@@ -4158,9 +4154,9 @@ chartScatter.setOption({
         .reverse().map(row => [Number(row[0]), Number(row[1])]),
       showSymbol: true,
       symbol: 'diamond',
-      symbolSize: 7,
+      symbolSize: 8,
       smooth: false,
-      lineStyle: { color: DASH.red, width: 2.5, type: 'dashed' },
+      lineStyle: { color: DASH.red, width: 2.6 },
       itemStyle: { color: DASH.red },
       tooltip: { show: false },
       z: 5
@@ -4172,9 +4168,9 @@ chartScatter.setOption({
         .reverse().map(row => [Number(row[0]), Number(row[1])]),
       showSymbol: true,
       symbol: 'diamond',
-      symbolSize: 7,
+      symbolSize: 8,
       smooth: false,
-      lineStyle: { color: DASH.gold, width: 2.5, type: 'dashed' },
+      lineStyle: { color: DASH.gold, width: 2.6 },
       itemStyle: { color: DASH.gold },
       tooltip: { show: false },
       z: 5
