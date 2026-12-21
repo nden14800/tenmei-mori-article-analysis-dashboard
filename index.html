@@ -5,36 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>運勢・天命乃杜 — 記事分析ダッシュボード</title>
 <!-- 旧 /favicon/ のHTMLフォールバックを取得したブラウザの失敗キャッシュを避けるための初回版。以後は固定する。 -->
-<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg?v=20261118.1" sizes="any" />
-<link rel="icon" type="image/png" href="/favicon/favicon-96x96.png?v=20261118.1" sizes="96x96" />
-<link rel="shortcut icon" type="image/x-icon" href="/favicon/favicon.ico?v=20261118.1" />
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=20261118.1" />
-<link rel="manifest" href="/favicon/site.webmanifest?v=20261118.1" />
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=20261118.1" sizes="any" />
+<link rel="icon" type="image/png" href="favicon/favicon-96x96.png?v=20261118.1" sizes="96x96" />
+<link rel="shortcut icon" type="image/x-icon" href="favicon/favicon.ico?v=20261118.1" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=20261118.1" />
+<link rel="manifest" href="favicon/site.webmanifest?v=20261118.1" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Zen+Old+Mincho:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- 天命乃杜本体と同一のBootstrap Icons 1.13.1 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous">
-<script>
-/* Bootstrap Icons CDN fallback: raw.githack / browser cache / network failures must not leave icon-font glyphs blank. */
-(function () {
-  function loadFallback() {
-    if (document.getElementById('bootstrap-icons-fallback')) return;
-    var link = document.createElement('link');
-    link.id = 'bootstrap-icons-fallback';
-    link.rel = 'stylesheet';
-    link.href = 'https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css';
-    document.head.appendChild(link);
-  }
-  if (!document.fonts || typeof document.fonts.load !== 'function') {
-    loadFallback();
-    return;
-  }
-  document.fonts.load('16px "bootstrap-icons"').then(function (faces) {
-    if (!faces || faces.length === 0) loadFallback();
-  }).catch(loadFallback);
-})();
-</script>
+
 <script>
 (function () {
   try {
