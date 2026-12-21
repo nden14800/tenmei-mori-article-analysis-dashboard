@@ -3524,6 +3524,9 @@ function articleDateTime(a) {
 //  CHARTS INITIALIZATION
 // ═══════════════════════════════════════════
 
+// チャート初期化時に参照するため、すべてのチャート生成より前に定義する。
+const dashboardChartFont = "'Zen Kaku Gothic New', sans-serif";
+
 // 最新の本サイトデータ規模では、拡大しても線・文字がぼやけないSVGレンダラーを使う。
 // SVGはベクター描画のため、固定のdevicePixelRatio指定を必要としない。
 function createDashboardChart(element, renderer = null) {
@@ -4590,7 +4593,6 @@ function addChartCapabilities(chart, label, options = {}) {
 }
 
 
-const dashboardChartFont = "'Zen Kaku Gothic New', sans-serif";
 function createAdvancedChart(id, renderer = 'svg') {
   const element = document.getElementById(id);
   try { return createDashboardChart(element, renderer); }
