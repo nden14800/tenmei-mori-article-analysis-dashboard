@@ -3530,7 +3530,7 @@ function createDashboardChart(element, renderer = null) {
   const chartId = element?.id || '(unknown chart)';
   // 高密度データ・複雑な描画はCanvas、それ以外は軽量なSVGを使う。
   const canvasChartIds = [
-    'chart-heatmap', 'chart-dow-hour-heatmap', 'chart-scatter',
+    'chart-heatmap', 'chart-dow-hour-heatmap',
     'chart-timeline', 'chart-advanced-treemap', 'chart-advanced-sankey',
     'chart-advanced-parallel', 'chart-advanced-date-scatter',
     'chart-advanced-rolling'
@@ -4075,22 +4075,43 @@ chartHist.setOption({
 
 const chartScatter = createDashboardChart(document.getElementById('chart-scatter'));
 chartScatter.setOption({
-  textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+  textStyle: { fontFamily: dashboardChartFont },
   tooltip: {
     trigger: 'item',
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
-    formatter: p => `#${p.data[0]} [${p.data[3]}]<br>${p.data[2].slice(0,28)}…<br><strong>${p.data[1].toLocaleString()}字</strong>`
+    textStyle: { color: DASH.tooltipText, fontFamily: dashboardChartFont, fontSize: 14 },
+    formatter: p => {
+      // 共通テーマ適用後の散布図データは { value: [...] } 形式になる。
+      const row = Array.isArray(p.data) ? p.data : (Array.isArray(p.data?.value) ? p.data.value : p.value);
+      if (!Array.isArray(row)) return '';
+      const id = Number(row[0]);
+      const chars = Number(row[1]);
+      const title = String(row[2] || 'タイトルなし');
+      const medium = String(row[3] || p.seriesName || '');
+      return `#${Number.isFinite(id) ? id : '—'} · ${medium}<br>${title.slice(0, 36)}${title.length > 36 ? '…' : ''}<br><strong>${Number.isFinite(chars) ? chars.toLocaleString() + '字' : '文字数不明'}</strong>`;
+    }
   },
-  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート線', 'コラムのパレート線'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
-  grid: { left: '5%', right: '5%', bottom: '15%', top: '5%', containLabel: true },
-  xAxis: { type: 'value', name: 'ID', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
-  yAxis: { type: 'value', name: '文字数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート線', 'コラムのパレート線'], bottom: 5, textStyle: { color: DASH.ink2, fontFamily: dashboardChartFont, fontSize: 12 } },
+  grid: { left: 66, right: 28, top: 48, bottom: 68, containLabel: true },
+  xAxis: {
+    type: 'value', name: '記事ID', nameLocation: 'middle', nameGap: 34,
+    nameTextStyle: { color: DASH.ink2, fontSize: 12, fontFamily: dashboardChartFont, fontWeight: 600 },
+    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont, hideOverlap: true },
+    axisLine: { lineStyle: { color: DASH.line } },
+    splitLine: { lineStyle: { color: DASH.line, type: 'dashed' } }
+  },
+  yAxis: {
+    type: 'value', name: '本文文字数', nameLocation: 'middle', nameGap: 52,
+    nameTextStyle: { color: DASH.ink2, fontSize: 12, fontFamily: dashboardChartFont, fontWeight: 600 },
+    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont, formatter: value => Number(value).toLocaleString(), hideOverlap: true },
+    axisLine: { lineStyle: { color: DASH.line } },
+    splitLine: { lineStyle: { color: DASH.line, type: 'dashed' } }
+  },
   series: [
-    { name: '社務所だより', type: 'scatter', data: scatterNews, symbolSize: 7, itemStyle: { color: DASH.red, opacity: 0.75 } },
-    { name: '神籤草子',     type: 'scatter', data: scatterCol,  symbolSize: 7, itemStyle: { color: DASH.gold, opacity: 0.75 } },
-    { name: 'ニュースのパレート線', type: 'line', data: calculateScatterPareto(scatterNews,row=>-row[0],row=>row[1]).reverse().map(row=>row.slice(0,4)), showSymbol:true, symbol:'diamond', symbolSize:7, smooth:false, lineStyle:{color:DASH.red,width:2.5,type:'dashed'}, itemStyle:{color:DASH.red}, tooltip:{show:false}, z:5 },
-    { name: 'コラムのパレート線', type: 'line', data: calculateScatterPareto(scatterCol,row=>-row[0],row=>row[1]).reverse().map(row=>row.slice(0,4)), showSymbol:true, symbol:'diamond', symbolSize:7, smooth:false, lineStyle:{color:DASH.gold,width:2.5,type:'dashed'}, itemStyle:{color:DASH.gold}, tooltip:{show:false}, z:5 }
+    { name: '社務所だより', type: 'scatter', data: scatterNews, symbolSize: 10, itemStyle: { color: DASH.red, opacity: 0.76 }, emphasis: { focus: 'series', scale: 1.45 } },
+    { name: '神籤草子', type: 'scatter', data: scatterCol, symbolSize: 10, itemStyle: { color: DASH.gold, opacity: 0.82 }, emphasis: { focus: 'series', scale: 1.45 } },
+    { name: 'ニュースのパレート線', type: 'line', data: calculateScatterPareto(scatterNews,row=>-row[0],row=>row[1]).reverse().map(row=>row.slice(0,4)), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.red,width:2.6}, itemStyle:{color:DASH.red}, tooltip:{show:false}, z:5 },
+    { name: 'コラムのパレート線', type: 'line', data: calculateScatterPareto(scatterCol,row=>-row[0],row=>row[1]).reverse().map(row=>row.slice(0,4)), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.gold,width:2.6}, itemStyle:{color:DASH.gold}, tooltip:{show:false}, z:5 }
   ]
 });
 
