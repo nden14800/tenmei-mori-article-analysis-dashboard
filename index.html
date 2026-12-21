@@ -3533,7 +3533,7 @@ function createDashboardChart(element, renderer = null) {
   const chartId = element?.id || '(unknown chart)';
   // 高密度データ・複雑な描画はCanvas、それ以外は軽量なSVGを使う。
   const canvasChartIds = [
-    'chart-heatmap', 'chart-dow-hour-heatmap',
+    'chart-heatmap', 'chart-dow-hour-heatmap', 'chart-scatter',
     'chart-timeline', 'chart-advanced-treemap', 'chart-advanced-sankey',
     'chart-advanced-parallel', 'chart-advanced-date-scatter',
     'chart-advanced-rolling'
@@ -4079,42 +4079,106 @@ chartHist.setOption({
 const chartScatter = createDashboardChart(document.getElementById('chart-scatter'));
 chartScatter.setOption({
   textStyle: { fontFamily: dashboardChartFont },
+  animationDuration: 450,
   tooltip: {
     trigger: 'item',
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.tooltipText, fontFamily: dashboardChartFont, fontSize: 14 },
+    borderColor: DASH.line,
+    textStyle: { color: DASH.surface2, fontFamily: dashboardChartFont, fontSize: 12 },
     formatter: p => {
-      // 共通テーマ適用後の散布図データは { value: [...] } 形式になる。
-      const row = Array.isArray(p.data) ? p.data : (Array.isArray(p.data?.value) ? p.data.value : p.value);
-      if (!Array.isArray(row)) return '';
+      const row = Array.isArray(p.data) ? p.data
+        : (Array.isArray(p.data?.value) ? p.data.value
+        : (Array.isArray(p.value) ? p.value : null));
+      if (!row) return '';
       const id = Number(row[0]);
       const chars = Number(row[1]);
       const title = String(row[2] || 'タイトルなし');
       const medium = String(row[3] || p.seriesName || '');
-      return `#${Number.isFinite(id) ? id : '—'} · ${medium}<br>${title.slice(0, 36)}${title.length > 36 ? '…' : ''}<br><strong>${Number.isFinite(chars) ? chars.toLocaleString() + '字' : '文字数不明'}</strong>`;
+      const safeTitle = title.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+      return '<strong>#' + (Number.isFinite(id) ? id : '—') + ' · ' + medium + '</strong><br>'
+        + safeTitle.slice(0, 36) + (title.length > 36 ? '…' : '')
+        + '<br><strong>' + (Number.isFinite(chars) ? chars.toLocaleString() + '字' : '文字数不明') + '</strong>';
     }
   },
-  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート線', 'コラムのパレート線'], bottom: 5, textStyle: { color: DASH.ink2, fontFamily: dashboardChartFont, fontSize: 12 } },
-  grid: { left: 66, right: 28, top: 48, bottom: 68, containLabel: true },
+  legend: {
+    data: ['社務所だより', '神籤草子', 'ニュースのパレート線', 'コラムのパレート線'],
+    bottom: 0,
+    textStyle: { color: DASH.muted, fontFamily: dashboardChartFont, fontSize: 12 }
+  },
+  grid: { left: '5%', right: '5%', bottom: '17%', top: '10%', containLabel: true },
   xAxis: {
-    type: 'value', name: '記事ID', nameLocation: 'middle', nameGap: 34,
-    nameTextStyle: { color: DASH.ink2, fontSize: 12, fontFamily: dashboardChartFont, fontWeight: 600 },
+    type: 'value',
+    name: '記事ID',
+    nameLocation: 'middle',
+    nameGap: 30,
+    nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont },
     axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont, hideOverlap: true },
     axisLine: { lineStyle: { color: DASH.line } },
-    splitLine: { lineStyle: { color: DASH.line, type: 'dashed' } }
+    splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }
   },
   yAxis: {
-    type: 'value', name: '本文文字数', nameLocation: 'middle', nameGap: 52,
-    nameTextStyle: { color: DASH.ink2, fontSize: 12, fontFamily: dashboardChartFont, fontWeight: 600 },
-    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont, formatter: value => Number(value).toLocaleString(), hideOverlap: true },
+    type: 'value',
+    name: '本文文字数',
+    nameLocation: 'middle',
+    nameGap: 48,
+    nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont },
+    axisLabel: {
+      color: DASH.muted,
+      fontSize: 12,
+      fontFamily: dashboardChartFont,
+      formatter: value => Number(value).toLocaleString(),
+      hideOverlap: true
+    },
     axisLine: { lineStyle: { color: DASH.line } },
-    splitLine: { lineStyle: { color: DASH.line, type: 'dashed' } }
+    splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }
   },
   series: [
-    { name: '社務所だより', type: 'scatter', data: scatterNews, symbolSize: 10, itemStyle: { color: DASH.red, opacity: 0.76 }, emphasis: { focus: 'series', scale: 1.45 } },
-    { name: '神籤草子', type: 'scatter', data: scatterCol, symbolSize: 10, itemStyle: { color: DASH.gold, opacity: 0.82 }, emphasis: { focus: 'series', scale: 1.45 } },
-    { name: 'ニュースのパレート線', type: 'line', data: calculateScatterPareto(scatterNews,row=>-row[0],row=>row[1]).reverse().map(row=>row.slice(0,4)), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.red,width:2.6}, itemStyle:{color:DASH.red}, tooltip:{show:false}, z:5 },
-    { name: 'コラムのパレート線', type: 'line', data: calculateScatterPareto(scatterCol,row=>-row[0],row=>row[1]).reverse().map(row=>row.slice(0,4)), showSymbol:true, symbol:'diamond', symbolSize:8, smooth:false, lineStyle:{color:DASH.gold,width:2.6}, itemStyle:{color:DASH.gold}, tooltip:{show:false}, z:5 }
+    {
+      name: '社務所だより',
+      type: 'scatter',
+      data: scatterNews,
+      symbol: 'circle',
+      symbolSize: 7,
+      itemStyle: { color: DASH.red, opacity: 0.75 },
+      emphasis: { focus: 'series', scale: 1.35 }
+    },
+    {
+      name: '神籤草子',
+      type: 'scatter',
+      data: scatterCol,
+      symbol: 'circle',
+      symbolSize: 7,
+      itemStyle: { color: DASH.gold, opacity: 0.75 },
+      emphasis: { focus: 'series', scale: 1.35 }
+    },
+    {
+      name: 'ニュースのパレート線',
+      type: 'line',
+      data: calculateScatterPareto(scatterNews, row => -Number(row[0]), row => Number(row[1]))
+        .reverse().map(row => [Number(row[0]), Number(row[1])]),
+      showSymbol: true,
+      symbol: 'diamond',
+      symbolSize: 7,
+      smooth: false,
+      lineStyle: { color: DASH.red, width: 2.5, type: 'dashed' },
+      itemStyle: { color: DASH.red },
+      tooltip: { show: false },
+      z: 5
+    },
+    {
+      name: 'コラムのパレート線',
+      type: 'line',
+      data: calculateScatterPareto(scatterCol, row => -Number(row[0]), row => Number(row[1]))
+        .reverse().map(row => [Number(row[0]), Number(row[1])]),
+      showSymbol: true,
+      symbol: 'diamond',
+      symbolSize: 7,
+      smooth: false,
+      lineStyle: { color: DASH.gold, width: 2.5, type: 'dashed' },
+      itemStyle: { color: DASH.gold },
+      tooltip: { show: false },
+      z: 5
+    }
   ]
 });
 
