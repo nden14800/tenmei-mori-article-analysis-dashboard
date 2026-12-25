@@ -5454,7 +5454,7 @@ function polishDashboardChartOptions() {
     inRange:{...map.inRange,color:DASH.heat},
     textStyle:{...map.textStyle,fontFamily:font,color:DASH.ink2,fontSize: 14}
    }));
-   if(current.dataZoom?.length)option.dataZoom=current.dataZoom.map(zoom=>zoom?{...zoom,borderColor:DASH.line,backgroundColor:DASH.surface2,fillerColor:DASH.goldDeepA20,handleStyle:{...zoom.handleStyle,color:DASH.surface,borderColor:DASH.goldDeep},moveHandleStyle:{...zoom.moveHandleStyle,color:DASH.goldDeep},textStyle:{...zoom.textStyle,fontFamily:font,color:DASH.muted,fontSize: 14}}:zoom));
+   if(current.dataZoom?.length)option.dataZoom=current.dataZoom.map(zoom=>zoom?{...zoom,borderColor:DASH.line,backgroundColor:DASH.surface2,fillerColor:DASH.goldDeepA20,handleStyle:{...zoom.handleStyle,color:DASH.surface,borderColor:DASH.goldDeep},moveHandleStyle:{...zoom.moveHandleStyle,color:DASH.goldDeep},textStyle:{...zoom.textStyle,fontFamily:font,color:DASH.muted,fontSize: 14}}:zoom);
    if(series.length)option.series=series.map((item,index)=>{
     const rawColor=item.itemStyle?.color??item.lineStyle?.color??item.areaStyle?.color;
     const dataLegendSeries=['pie','funnel'].includes(item.type);
