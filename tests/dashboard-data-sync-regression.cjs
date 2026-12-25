@@ -317,6 +317,22 @@ assert(sourceSnapshotMeta['tenmei-source-commit'] === process.env.TENMEI_SOURCE_
 assert(/最新コラムはID\d+/.test(analysisSummaryText), '総合分析に最新コラムの記述形式を保持します');
 
 assert(totalNewsChars > 0 && totalColChars > 0 && totalArticleChars > 0, '記事本文の総文字数を正の値で集計します');
+// 見出し級の数値は同期スクリプトが実データへ自動追随させるため、
+// 総合分析・印刷概要・結語の総件数・総文字数・平均は再計算値と一致させる。
+// （解釈を含む洞察本文の数値は従来どおり毎日更新タスクの責務とする。）
+const formatAuditNumber = (value) => Math.round(value).toLocaleString('en-US');
+assert(analysisSummaryText.includes('本文総文字数は' + formatAuditNumber(totalArticleChars) + '字で、ニュース' + formatAuditNumber(totalNewsChars) + '字・コラム' + formatAuditNumber(totalColChars) + '字'),
+  'Executive Summaryの総文字数・内訳を実データの再計算値と一致させます');
+assert(analysisSummaryText.includes('平均はニュース約' + formatAuditNumber(totalNewsChars / newsData.length) + '字、コラム約' + formatAuditNumber(totalColChars / colData.length) + '字、全体約' + formatAuditNumber(totalArticleChars / totalArticleCount) + '字'),
+  'Executive Summaryの平均文字数を実データの再計算値と一致させます');
+assert(analysisSummaryText.includes('このダッシュボードが収録するのは、' + totalArticleCount + '本・' + formatAuditNumber(totalArticleChars) + '字・' + inclusiveDays + '日間'),
+  '結語の総件数・総文字数・対象日数を実データの再計算値と一致させます');
+assert(html.includes('<dd id="print-total-summary">' + totalArticleCount + '記事・' + formatAuditNumber(totalArticleChars) + '字</dd>'),
+  '印刷概要の静的表示も実データの再計算値と一致させます');
+// ニュース属性分類は8グループ＋「その他」で全件を覆い、合計が総数と一致する。
+assert(html.includes("groupCharData['その他']") && html.includes('groupedNewsIds'),
+  '属性分類の集計外記事を「その他」へ集約して合計をニュース総数と一致させます');
+
 assert(/<dd id="print-total-summary">\d+記事・[\d,]+字<\/dd>/.test(html), '印刷概要の件数・文字数の表示形式を保持します');
 assert(html.includes("document.getElementById('print-total-summary').textContent = reportSummaryText"),
   '印刷概要の件数は実データから算出した値で上書きします');
@@ -422,15 +438,12 @@ assert(html.includes("chart: chartTitleBodyScatter") && html.includes("chart: ch
 assert(html.includes('calculateScatterPareto') && html.includes('calculateLorenzCurve') && html.includes('chart-title-body-scatter') && html.includes('chart-advanced-gap-scatter') && html.includes('chart-advanced-date-scatter') && html.includes('lorenzNews'), '複数の既存散布図へパレート線を統合し、ローレンツ曲線をデータから計算します');
 assert(/const share\s*=\s*cumulative\s*\/\s*total;/.test(html), 'ジニ係数の面積計算は累積割合0〜1で行います');
 assert(/points\.push\(\[x,\s*share\s*\*\s*100\]\)/.test(html), 'ローレンツ曲線の表示座標だけを百分率へ変換します');
-assert((html.match(/name: ?'(?:ニュース|コラム)のパレート線'/g) || []).length >= 6, '3つの既存散布図へ媒体別のパレート線を追加します');
-assert.strictEqual((html.match(/name: ?'(?:ニュース|コラム)のパレート線'|name: ?'分類のパレート線'/g) || []).length, 11, '6つのグラフにパレート線を配置します');
+// パレート境界は意味のあるトレードオフを示す2つの散布図（タイトル×本文、公開間隔×本文）にのみ配置する。
+assert.strictEqual((html.match(/name: ?'(?:ニュース|コラム)のパレート境界'/g) || []).length, 4, '2つの散布図へ媒体別のパレート境界を配置します');
+assert(!html.includes('分類のパレート線'), '意味の薄いグラフへパレート線を残しません');
 const paretoLegendCharts = [
-  ['chartMonthly.setOption({', ['ニュースのパレート線', 'コラムのパレート線']],
-  ['chartTagBubble.setOption({', ['分類のパレート線']],
-  ['chartScatter.setOption({', ['ニュースのパレート線', 'コラムのパレート線']],
-  ['chartTitleBodyScatter.setOption({', ['ニュースのパレート線', 'コラムのパレート線']],
-  ['setAdvancedOption(chartAdvancedDateScatter,', ['ニュースのパレート線', 'コラムのパレート線']],
-  ['setAdvancedOption(chartAdvancedGapScatter,', ['ニュースのパレート線', 'コラムのパレート線']]
+  ['chartTitleBodyScatter.setOption({', ['ニュースのパレート境界', 'コラムのパレート境界']],
+  ['setAdvancedOption(chartAdvancedGapScatter,', ['ニュースのパレート境界', 'コラムのパレート境界']]
 ];
 for (const [chartStart, paretoNames] of paretoLegendCharts) {
   const start = html.indexOf(chartStart);
@@ -441,27 +454,26 @@ for (const [chartStart, paretoNames] of paretoLegendCharts) {
   const legendMatch = option.match(/legend\s*:\s*\{[^}]*data\s*:\s*\[([^\]]*)\]/);
   assert(legendMatch, 'パレート対象グラフには操作可能な凡例が必要です: ' + chartStart);
   for (const name of paretoNames) {
-    assert(legendMatch[1].includes("'" + name + "'"), 'パレート線を凡例から個別に切り替えられる必要があります: ' + chartStart + ' / ' + name);
-    assert(option.includes("name: '" + name + "'") || option.includes("name:'" + name + "'"), '凡例に対応するパレート系列が必要です: ' + chartStart + ' / ' + name);
+    assert(legendMatch[1].includes("'" + name + "'"), 'パレート境界を凡例から個別に切り替えられる必要があります: ' + chartStart + ' / ' + name);
+    assert(option.includes("name: '" + name + "'") || option.includes("name:'" + name + "'"), '凡例に対応するパレート境界系列が必要です: ' + chartStart + ' / ' + name);
   }
 }
 
 
-assert.strictEqual((html.match(/tooltip\s*:\s*\{\s*show\s*:\s*false\s*\}/g) || []).length, 11, '全11本のパレート系列は独立したツールチップを表示しません');
-assert(html.includes("params.filter(item => !String(item.seriesName || '').includes('パレート線'))"), '軸ツールチップからパレート線を除外します');
+assert.strictEqual((html.match(/tooltip\s*:\s*\{\s*show\s*:\s*false\s*\}/g) || []).length, 4, '全4本のパレート境界系列は独立したツールチップを表示しません');
 
 const dayOfMonthChartStart = html.indexOf('chartDayOfMonth.setOption({');
 const dayOfMonthChartEnd = html.indexOf('\n});', dayOfMonthChartStart);
 assert(dayOfMonthChartStart >= 0 && dayOfMonthChartEnd > dayOfMonthChartStart, '月内の公開日分布の設定が必要です');
-assert(!html.slice(dayOfMonthChartStart, dayOfMonthChartEnd).includes('パレート線'), 'パレート線のないグラフに余分なパレート凡例を追加しません');
+assert(!html.slice(dayOfMonthChartStart, dayOfMonthChartEnd).includes('パレート'), 'パレート境界のないグラフに余分なパレート凡例を追加しません');
 
 assert(html.includes('id="pareto-toggle-all"') && html.includes('function applyParetoVisibility'), '全グラフのパレート表示を一括で切り替える操作を用意します');
-assert(html.includes("type: visible ? 'legendSelect' : 'legendUnSelect'"), '凡例操作と連動してパレート線を全グラフで表示・非表示にします');
+assert(html.includes("type: visible ? 'legendSelect' : 'legendUnSelect'"), '凡例操作と連動してパレート境界を全グラフで表示・非表示にします');
 assert(html.includes('pareto-chart-hidden') && html.includes("paretoChartCard?.classList.toggle('pareto-chart-hidden', !visible)"), '独立したパレート図も一括操作の対象にします');
 assert(html.includes('top:null,bottom:5,left:\'center\',right:null,selectedMode:\'multiple\''), '全グラフの凡例を下部中央へ統一し、複数系列を切り替え可能にします');
 assert(/zoomLegendBottom\s*=\s*5/.test(html) && /bottom:\s*28/.test(html), 'ズーム用スライダーと凡例の位置を分離します');
 assert(!/legend:\s*\{[^}]*\btop\s*:\s*(?!null)/.test(html), '右上配置の凡例を残しません');
-assert(html.includes('chartMonthly.setOption') && html.includes('chartScatter.setOption') && html.includes('chartTagBubble.setOption') && html.includes('分類のパレート線'), '月別投稿数・記事ID・カテゴリバブル分析にもパレート線を表示します');
+assert(html.includes('chartMonthly.setOption') && html.includes('chartScatter.setOption') && html.includes('chartTagBubble.setOption'), '月別投稿数・記事ID・カテゴリバブル分析のグラフを保持します');
 const graphIds = [...html.matchAll(/id="(chart-[^"]+)"/g)].map((match) => match[1]).filter((id) => !['chart-reset-all', 'chart-action-status'].includes(id));
 assert.strictEqual(graphIds.length, 49, '描画対象のグラフ数を49件維持します');
 const createdChartVars = [...html.matchAll(/const\s+(chart\w+)\s*=\s*(?:createDashboardChart|createAdvancedChart)\(/g)].map((match) => match[1]).sort();

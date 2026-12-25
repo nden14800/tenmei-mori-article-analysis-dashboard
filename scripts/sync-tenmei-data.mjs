@@ -454,12 +454,96 @@ if (process.env.TENMEI_SOURCE_COMMIT && process.env.TENMEI_SOURCE_COMMIT_DATE) {
   const commitDate = new Date(process.env.TENMEI_SOURCE_COMMIT_DATE);
   if (Number.isNaN(commitDate.getTime())) throw new Error('invalid TENMEI_SOURCE_COMMIT_DATE');
   const jstDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(commitDate);
-  const latestDate = [latestNews.date, latestColumn.date].sort().at(-1).replaceAll('/', '-');
+  const parseArticleDate = (value) => { const [y, m, d] = String(value).split('/').map(Number); return Date.UTC(y, m - 1, d); };
+  const latestArticleTime = Math.max(...[...news, ...cols].map((a) => parseArticleDate(a.date)));
+  const latestDate = new Date(latestArticleTime).toISOString().slice(0, 10);
   const headerLine = 'GitHub本体リポジトリ確認基準：' + jstDate + ' · ' + process.env.TENMEI_SOURCE_COMMIT.slice(0, 7)
     + ' · 記事データ最新公開：' + latestDate + '（社務所だより ID' + latestNews.id + '／神籤草子 ID' + latestColumn.id + '）';
   const headerPattern = /GitHub本体リポジトリ確認基準：[^<]*/;
   if (!headerPattern.test(dashboard)) throw new Error('dashboard header source line not found');
   dashboard = dashboard.replace(headerPattern, headerLine);
+}
+
+// 見出し級の数値（総件数・総文字数・平均・対象期間・最新記事の文字数など）は
+// 記事データから機械的に算出できるため、自動同期でも実データへ追随させる。
+// これにより、本文改訂で文字数が変わっても総合分析・洞察の見出し数値が
+// 古いまま残る矛盾を防ぐ。解釈を含む文章そのものは書き換えず、
+// 数字だけを置換したことを数字マスク比較で保証する。
+function updateNarrativeNumbers(text) {
+  const formatNumber = (value) => Math.round(value).toLocaleString('en-US');
+  const sumChars = (charsMap) => Object.values(charsMap).reduce((sum, value) => sum + value, 0);
+  const newsCharsTotal = sumChars(newsChars);
+  const colCharsTotal = sumChars(colChars);
+  const totalChars = newsCharsTotal + colCharsTotal;
+  const totalCount = news.length + cols.length;
+  const parseDate = (value) => { const [y, m, d] = String(value).split('/').map(Number); return Date.UTC(y, m - 1, d); };
+  const allTimes = [...news, ...cols].map((a) => parseDate(a.date));
+  const startTime = Math.min(...allTimes);
+  const endTime = Math.max(...allTimes);
+  const inclusiveDays = Math.round((endTime - startTime) / 86400000) + 1;
+  const japaneseDate = (time) => { const d = new Date(time); return d.getUTCFullYear() + '年' + (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日'; };
+  const medianChars = (charsMap) => {
+    const sorted = Object.values(charsMap).sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  };
+  const percent = (part, whole) => (Math.round(part / whole * 1000) / 10).toFixed(1);
+  const replacements = [
+    [/<dd id="print-total-summary">\d+記事・[\d,]+字<\/dd>/,
+      '<dd id="print-total-summary">' + totalCount + '記事・' + formatNumber(totalChars) + '字</dd>'],
+    [/<dd id="print-period-summary">\d+年\d+月\d+日〜\d+年\d+月\d+日（\d+日間）<\/dd>/,
+      '<dd id="print-period-summary">' + japaneseDate(startTime) + '〜' + japaneseDate(endTime) + '（' + inclusiveDays + '日間）</dd>'],
+    [/"label":"全記事データ（\d+件）"/, '"label":"全記事データ（' + totalCount + '件）"'],
+    [/\d{4}年\d+月\d+日から\d{4}年\d+月\d+日までの\d+日間に、社務所だより（ニュース）\d+本・神籤草子（コラム）\d+本、合計\d+本/,
+      japaneseDate(startTime) + 'から' + japaneseDate(endTime) + 'までの' + inclusiveDays + '日間に、社務所だより（ニュース）' + news.length + '本・神籤草子（コラム）' + cols.length + '本、合計' + totalCount + '本'],
+    [/本文総文字数は[\d,]+字で、ニュース[\d,]+字・コラム[\d,]+字。平均はニュース約[\d,]+字、コラム約[\d,]+字、全体約[\d,]+字。/,
+      '本文総文字数は' + formatNumber(totalChars) + '字で、ニュース' + formatNumber(newsCharsTotal) + '字・コラム' + formatNumber(colCharsTotal) + '字。平均はニュース約' + formatNumber(newsCharsTotal / news.length) + '字、コラム約' + formatNumber(colCharsTotal / cols.length) + '字、全体約' + formatNumber(totalChars / totalCount) + '字。'],
+    [/累積文字数はニュース[\d,]+字、コラム[\d,]+字、合計[\d,]+字。/,
+      '累積文字数はニュース' + formatNumber(newsCharsTotal) + '字、コラム' + formatNumber(colCharsTotal) + '字、合計' + formatNumber(totalChars) + '字。'],
+    [/平均はニュース約[\d,]+字、コラム約[\d,]+字、全体約[\d,]+字となる。/,
+      '平均はニュース約' + formatNumber(newsCharsTotal / news.length) + '字、コラム約' + formatNumber(colCharsTotal / cols.length) + '字、全体約' + formatNumber(totalChars / totalCount) + '字となる。'],
+    [/ニュースが全体文字数の約[\d.]+%、コラムが約[\d.]+%を占める構成で、記事数の比率（約[\d.]+%対[\d.]+%）/,
+      'ニュースが全体文字数の約' + percent(newsCharsTotal, totalChars) + '%、コラムが約' + percent(colCharsTotal, totalChars) + '%を占める構成で、記事数の比率（約' + percent(news.length, totalCount) + '%対' + percent(cols.length, totalCount) + '%）'],
+    [/ニュースは総文字数の約[\d.]+%、コラムは約[\d.]+%。/,
+      'ニュースは総文字数の約' + percent(newsCharsTotal, totalChars) + '%、コラムは約' + percent(colCharsTotal, totalChars) + '%。'],
+    [/ニュース平均は約[\d,]+字、コラムは約[\d,]+字である。/,
+      'ニュース平均は約' + formatNumber(newsCharsTotal / news.length) + '字、コラムは約' + formatNumber(colCharsTotal / cols.length) + '字である。'],
+    [/平均文字数は[\d,]+字・[\d,]+字、中央値は[\d,]+字・[\d,]+字/,
+      '平均文字数は' + formatNumber(newsCharsTotal / news.length) + '字・' + formatNumber(colCharsTotal / cols.length) + '字、中央値は' + formatNumber(medianChars(newsChars)) + '字・' + formatNumber(medianChars(colChars)) + '字'],
+    [/ニュースは合計[\d,]+字・平均約[\d,]+字、コラムは合計[\d,]+字・平均約[\d,]+字。全体では[\d,]+字、平均約[\d,]+字となる。/,
+      'ニュースは合計' + formatNumber(newsCharsTotal) + '字・平均約' + formatNumber(newsCharsTotal / news.length) + '字、コラムは合計' + formatNumber(colCharsTotal) + '字・平均約' + formatNumber(colCharsTotal / cols.length) + '字。全体では' + formatNumber(totalChars) + '字、平均約' + formatNumber(totalChars / totalCount) + '字となる。'],
+    [/このダッシュボードが収録するのは、\d+本・[\d,]+字・\d+日間/,
+      'このダッシュボードが収録するのは、' + totalCount + '本・' + formatNumber(totalChars) + '字・' + inclusiveDays + '日間'],
+    [/ニュース[\d,]+字・コラム[\d,]+字の本文量/,
+      'ニュース' + formatNumber(newsCharsTotal) + '字・コラム' + formatNumber(colCharsTotal) + '字の本文量'],
+  ];
+  let updated = text;
+  for (const [pattern, replacement] of replacements) {
+    if (!pattern.test(updated)) throw new Error('narrative number pattern not found: ' + pattern);
+    updated = updated.replace(pattern, replacement);
+  }
+  // 最新記事の文字数（Executive Summary）はタイトル・日付を保持したまま数字だけ置換する。
+  const latestPatterns = [
+    [new RegExp('(最新ニュースはID' + latestNews.id + '「[\\s\\S]*?」（\\d{4}/\\d{2}/\\d{2}、)[\\d,]+字'), '$1' + formatNumber(newsChars[String(latestNews.id)]) + '字'],
+    [new RegExp('(最新コラムはID' + latestColumn.id + '「[\\s\\S]*?」（\\d{4}/\\d{2}/\\d{2}、)[\\d,]+字'), '$1' + formatNumber(colChars[String(latestColumn.id)]) + '字'],
+  ];
+  for (const [pattern, replacement] of latestPatterns) {
+    if (!pattern.test(updated)) throw new Error('latest article narrative pattern not found: ' + pattern);
+    updated = updated.replace(pattern, replacement);
+  }
+  return updated;
+}
+const maskNumbers = (value) => value.replace(/[0-9][0-9,.]*/g, '#');
+const insightsBeforeNarrative = extractInsights(dashboard);
+const comprehensiveBeforeNarrative = extractComprehensive(dashboard);
+dashboard = updateNarrativeNumbers(dashboard);
+const insightsAfterNarrative = extractInsights(dashboard);
+if (insightsAfterNarrative.length !== insightsBeforeNarrative.length
+  || insightsAfterNarrative.some((value, index) => maskNumbers(value) !== maskNumbers(insightsBeforeNarrative[index]))) {
+  throw new Error('洞察・考察の文章が数値追随以外の形で変更されました');
+}
+if (maskNumbers(extractComprehensive(dashboard)) !== maskNumbers(comprehensiveBeforeNarrative)) {
+  throw new Error('Comprehensive Analysis の文章が数値追随以外の形で変更されました');
 }
 
 fs.writeFileSync(DASHBOARD_FILE,dashboard);
