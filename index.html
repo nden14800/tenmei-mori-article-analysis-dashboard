@@ -335,15 +335,16 @@ h1.site-title {
   border: 1px solid var(--tm-border);
   border-radius: var(--radius-s);
 }
-.chart-box { height: 360px; }
-.chart-box-tall { height: 420px; }
-.chart-box-advanced { height: 400px; }
-.advanced-chart-wide .chart-box-advanced { height: 440px; }
-.chart-box-compact { height: 360px; }
-.chart-box.zoomable-chart, .chart-box-tall.zoomable-chart { height: 400px; }
+.chart-box { height: 400px; }
+.chart-box-tall { height: 460px; }
+.chart-box-advanced { height: 440px; }
+.advanced-chart-wide .chart-box-advanced { height: 480px; }
+.chart-box-compact { height: 400px; }
+.chart-box.zoomable-chart, .chart-box-tall.zoomable-chart { height: 440px; }
 .heatmap-scroll { overflow-x: auto; overscroll-behavior-inline: contain; border-radius: var(--radius-s); }
 .heatmap-chart { min-width: 820px; height: 400px; }
 .heatmap-navigation-note { font-size: 14px; line-height: 1.7; color: var(--tm-text-sub); margin-bottom: 8px; }
+.chart-box:focus-visible, .chart-box-tall:focus-visible, .chart-box-advanced:focus-visible { outline: 3px solid var(--tm-gold-text); outline-offset: 3px; }
 .advanced-charts-intro { font-size: 16px; line-height: 1.8; color: var(--tm-text-2); margin-bottom: 32px; max-width: 880px; }
 .chart-render-fallback { padding: 24px; font-size: 15px; line-height: 1.8; color: var(--tm-text-sub); overflow-wrap: anywhere; }
 
@@ -535,8 +536,8 @@ h1.site-title {
   .tool-band { grid-template-columns: minmax(0, 1fr); }
   header { grid-template-columns: 64px minmax(0, 1fr); }
   .header-meta { grid-column: 1 / -1; text-align: left; }
-  .chart-box, .chart-box-advanced { height: 400px; }
-  .advanced-chart-wide .chart-box-advanced { height: 440px; }
+  .chart-box, .chart-box-advanced { height: 440px; }
+  .advanced-chart-wide .chart-box-advanced { height: 480px; }
 }
 @media (max-width: 768px) {
   header { padding: 32px 16px 24px; column-gap: 16px; }
@@ -546,9 +547,9 @@ h1.site-title {
   .stat-number { font-size: 32px; }
   .stat-grid .stat-card:first-child .stat-number { font-size: 40px; }
   .tool-band { padding: 16px; }
-  .chart-box, .chart-box-advanced, .chart-box-compact { height: 360px; }
-  .chart-box-tall { height: 400px; }
-  .advanced-chart-wide .chart-box-advanced { height: 400px; }
+  .chart-box, .chart-box-advanced, .chart-box-compact { height: 400px; }
+  .chart-box-tall { height: 440px; }
+  .advanced-chart-wide .chart-box-advanced { height: 440px; }
   .section-title { margin-top: 48px; }
 }
 @media (max-width: 480px) {
@@ -556,8 +557,8 @@ h1.site-title {
   header { grid-template-columns: 48px minmax(0, 1fr); padding-top: 24px; }
   .header-kamon, .header-kamon img { width: 48px; height: 48px; }
   .chart-insight-paragraph, .summary-paragraph { font-size: 16px; }
-  .chart-box, .chart-box-advanced, .chart-box-compact { height: 320px; }
-  .chart-box-tall, .advanced-chart-wide .chart-box-advanced { height: 360px; }
+  .chart-box, .chart-box-advanced, .chart-box-compact { height: 380px; }
+  .chart-box-tall, .advanced-chart-wide .chart-box-advanced { height: 420px; }
   .csv-export-row .export-button { flex: 1 1 100%; justify-content: center; }
   .line-style-button, .chart-reset-button { flex: 1 1 auto; justify-content: center; }
 }
@@ -597,7 +598,7 @@ h1.site-title {
   .tool-band, .dashboard-toc, .article-index-section, .ornamental-divider { display: none !important; }
   .print-report-meta {
     display: block; margin: 16px 0 0; text-align: right;
-    font-size: 10pt; color: var(--tm-text-sub);
+    font-size: 11pt; color: var(--tm-text-sub);
   }
   .print-overview-note {
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
@@ -772,10 +773,17 @@ h1.site-title {
 
   <!-- 月別平均文字数 -->
   <div class="chart-card">
-    <div class="chart-title">月別ニュース記事数・総文字数・平均文字数の推移（複合チャート）</div>
+    <div class="chart-title">月別ニュース総文字数と平均文字数（上下2段）</div>
     <div class="chart-box" id="chart-monthly-avg"></div>
     <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 月別ニュース文字数では、2025年12月が3本・平均96字、2026年1月が53本・平均641字、2月が12本・平均704字。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 再開後は4月2本・平均574字、5月9本・平均1,521字、6月2本・平均3,902字、7月4本・平均2,796字、8月2本・平均3,212字、9月1本・平均4,248字、10月2本・合計7,732字・平均3,866字、11月1本・合計5,713字・平均5,713字。10月のニュース2本はVer.4.2（ID89）とVer.4.3（ID90）で、コラムID65・66はいずれもこのニュース集計には含まれない。11月のニュース1本はID91であり、2026年12月にはID92（6,546字）とID93（3,637字）の2本・合計10,183字・平均約5,092字が追加された。月別平均は本数の少ない月ほど個々の記事の長さに左右される。たとえば9月は1本のため、その平均値はその記事の文字数と同じになり、月全体の一般的な傾向とはみなせない。10月も2本のみなので、平均3,866字はVer.4.2とVer.4.3という2件の構成を反映した値である。コラムを混ぜずニュースだけを比較することで、媒体ごとの記事目的の違いを避けている。平均値は母数に左右される。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 2025年12月は3本、2026年1月は53本、9月は1本、2026年12月は2本であり、月ごとの平均を同じ確かさで比較できない。中央値や四分位範囲があれば、典型的な記事長をさらに詳しく比較できる。</p></div></div>
   </div>
+  <!-- 月別総文字数（媒体別） -->
+  <div class="chart-card">
+    <div class="chart-title">月別総文字数の推移（ニュースとコラムの積み上げ）</div>
+    <div class="chart-box" id="chart-monthly-chars"></div>
+    <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 月ごとに社務所だよりと神籤草子の本文総文字数を積み上げ、棒全体の高さでその月の説明量、色の境目で媒体別の内訳を示す。記事数ではなく文字数を数えるため、少数の長文記事がある月も高く現れる。対象は全163本・177,781字で、月別合計を足し上げると総文字数に一致する。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 最多は2026年1月の52,109字（ニュース33,993字・コラム18,116字）で、次いで2026年5月の19,602字、2月の18,423字となった。2026年3月は投稿がなく0字であり、4月は2,544字まで落ち込んだ。その後は6月14,181字、7月15,375字、12月14,994字と、記事数が少なくても長文の更新報告や読み物によって一定の文字量が保たれている。媒体の比率は月によって入れ替わり、11月はコラム5,825字がニュース5,713字をわずかに上回った。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 2025年12月は12月10日からの部分月、2026年12月は12月25日時点の途中経過であり、満了した月とそのまま比べられない。文字数は説明量の一指標であり、記事の正確さや有用性を示すものではない。月別投稿数と平均文字数を併せて見ると、本数の集中による増加か、1本あたりの長さによる増加かを区別できる。</p></div></div>
+  </div>
+
 
   <!-- WEEKLY -->
   <span class="anchor" id="sec-weekly"></span>
@@ -988,13 +996,13 @@ h1.site-title {
     <div class="chart-card advanced-chart-card advanced-chart-wide">
       <div class="chart-title">媒体・分類別の記事構成（ツリーマップ）</div>
       <div class="chart-box chart-box-advanced" id="chart-advanced-treemap"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> この図は記事本数を面積に置き換え、媒体→分類という階層を一度に俯瞰するためのものである。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> ニュース93本は52種類のタグに分かれ、最多の「新機能・改善」は12本である。コラム70本では「クイズ」が11本で最多となっている。 最も面積の大きい分類は収録記事の構成を強く左右するが、面積が大きいこと自体は内容の質や重要度を意味しない。小さな分類も独立した領域として残るため、主要テーマに記事が集中しているのか、複数のテーマへ分散しているのかを比較できる。媒体ごとの親領域を先に見てから分類へ進むと、ニュースとコラムで分類の粒度や構成が異なる場合にも、同じ分類名を安易に同一視せずに済みる。面積の差が大きいと小分類は見つけにくくなるため、パンくずから階層を拡大し、全体と部分を往復して確認する必要がある。分類数の多さだけで多様性を断定せず、各分類の記事数と合わせて読むことが重要である。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong>  拡大後は分類の面積だけでなく、パンくずで一段上へ戻った際の親分類全体の比率も見比べると、局所的な偏りと媒体全体の構造を取り違えにくくなる。特に小分類は件数が少ないほど割合が大きく変動するため、構成上の存在を確認する用途にとどめ、安定した傾向かどうかは時系列や記事一覧でも確かめる必要がある。</p></div></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> この図は記事本数を面積に置き換え、媒体→分類という階層を一度に俯瞰するためのものである。初期表示は分類までとし、セルを選ぶと文字数帯の内訳へ進める。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> ニュース93本は52種類のタグに分かれ、最多の「新機能・改善」は12本である。コラム70本では「クイズ」が11本で最多となっている。 最も面積の大きい分類は収録記事の構成を強く左右するが、面積が大きいこと自体は内容の質や重要度を意味しない。小さな分類も独立した領域として残るため、主要テーマに記事が集中しているのか、複数のテーマへ分散しているのかを比較できる。媒体ごとの親領域を先に見てから分類へ進むと、ニュースとコラムで分類の粒度や構成が異なる場合にも、同じ分類名を安易に同一視せずに済みる。面積の差が大きいと小分類は見つけにくくなるため、パンくずから階層を拡大し、全体と部分を往復して確認する必要がある。分類数の多さだけで多様性を断定せず、各分類の記事数と合わせて読むことが重要である。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong>  拡大後は分類の面積だけでなく、パンくずで一段上へ戻った際の親分類全体の比率も見比べると、局所的な偏りと媒体全体の構造を取り違えにくくなる。特に小分類は件数が少ないほど割合が大きく変動するため、構成上の存在を確認する用途にとどめ、安定した傾向かどうかは時系列や記事一覧でも確かめる必要がある。</p></div></div>
     </div>
     
     <div class="chart-card advanced-chart-card advanced-chart-wide">
       <div class="chart-title">媒体から分類、記事長への流れ（サンキー図）</div>
       <div class="chart-box chart-box-advanced" id="chart-advanced-sankey"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> サンキー図は、記事一件を媒体・分類・文字数帯の三段階へ割り当て、その件数を帯の太さで示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 文字数帯別では、500字未満がニュース26本・コラム10本、500〜999字がニュース41本・コラム36本で最多である。1,000〜1,999字はニュース11本・コラム19本、2,000〜3,999字はニュース8本・コラム5本、4,000字以上はニュース7本・コラム0本となっている。 媒体から分類へ向かう流れと、分類から文章量帯へ向かう流れを連続して読むことで、単なる分類ランキングでは分からない構成のつながりを把握できる。同じ分類名が複数媒体に存在しても内部ノードを分離しているため、異なる母集団が一つに合算されることはない。太い帯は該当記事が多いことを示すが、記事間の因果関係や編集上の意図を表すものではない。細い帯にも独自のテーマや長文記事が含まれる可能性があるため、主要な流れだけで結論を出さず、ツールチップで件数を確認する必要がある。分類の粒度が媒体ごとに異なる場合、流れの比較は分類体系の違いも反映するため、分類定義の見直しにも役立ちる。 この図の流量は一件の記事を各段階へ一度ずつ配分した件数なので、各段階の合計が同じ記事集合を表す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 流れが細くなる箇所は記事が減ったことではなく、より細かな分類へ分岐した結果である。ラベルが長い場合はノード名とツールチップを確認し、見た目の交差や配置から存在しない関係を読み取らないようにする必要がある。</p></div></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> サンキー図は、記事一件を媒体・分類・文字数帯の三段階へ割り当て、その件数を帯の太さで示す。ラベルの重なりを避けるため、4本未満の分類は「その他分類（各4本未満）」へ集約している。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 文字数帯別では、500字未満がニュース26本・コラム10本、500〜999字がニュース41本・コラム36本で最多である。1,000〜1,999字はニュース11本・コラム19本、2,000〜3,999字はニュース8本・コラム5本、4,000字以上はニュース7本・コラム0本となっている。 媒体から分類へ向かう流れと、分類から文章量帯へ向かう流れを連続して読むことで、単なる分類ランキングでは分からない構成のつながりを把握できる。同じ分類名が複数媒体に存在しても内部ノードを分離しているため、異なる母集団が一つに合算されることはない。太い帯は該当記事が多いことを示すが、記事間の因果関係や編集上の意図を表すものではない。細い帯にも独自のテーマや長文記事が含まれる可能性があるため、主要な流れだけで結論を出さず、ツールチップで件数を確認する必要がある。分類の粒度が媒体ごとに異なる場合、流れの比較は分類体系の違いも反映するため、分類定義の見直しにも役立ちる。 この図の流量は一件の記事を各段階へ一度ずつ配分した件数なので、各段階の合計が同じ記事集合を表す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 流れが細くなる箇所は記事が減ったことではなく、より細かな分類へ分岐した結果である。ラベルが長い場合はノード名とツールチップを確認し、見た目の交差や配置から存在しない関係を読み取らないようにする必要がある。</p></div></div>
     </div>
     <div class="chart-card advanced-chart-card">
       <div class="chart-title">媒体・主要分類別の文字数分布（箱ひげ図）</div>
@@ -1002,20 +1010,14 @@ h1.site-title {
       <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 箱ひげ図は平均値だけでは隠れる記事長のばらつきを、最小値・第1四分位・中央値・第3四分位・最大値で比較する。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 媒体全体の中央値はニュース702字、コラム745字で、中央50％の範囲はニュース475〜1,265字、コラム570〜1,194字である。 箱の中央線が中央値、箱の高さが中央50%の広がりを表し、ひげは観測された最小値と最大値までを示す。平均が大きくても中央値が低い分類では、一部の長文記事が平均を押し上げている可能性がある。反対に箱が狭い分類は、記事長が比較的一定の範囲に集まっていると読める。ただし、ここでは分類ごとの記事数が均等ではなく、上位分類を中心に比較しているため、少数サンプルの箱は不安定である。ニュース全体・コラム全体の差と、上位分類ごとの差を分けて読み、文字数の多さを内容の充実度や品質と同一視しないことが重要である。 ひげを外れ値判定の境界として使っているわけではなく、ここでは観測された最小値と最大値を示している。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 一般的な箱ひげ図の1.5倍四分位範囲による外れ値表現とは異なるため、極端な記事を統計的な外れ値と断定せず、個別データとして確認する必要がある。サンプル数が少ない分類は中央値や四分位点も変わりやすくなる。</p></div></div>
     </div>
     <div class="chart-card advanced-chart-card">
-      <div class="chart-title">月別の媒体構成変化（テーマリバー）</div>
-      <div class="chart-box chart-box-advanced" id="chart-advanced-themeriver"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> テーマリバーは月ごとの投稿本数を連続した帯として描き、時間の経過に伴う媒体構成の変化を見やすくする。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 月別総数は2026年1月80本、2月26本、5月14本で、3月は0本である。2026年12月はニュース2本・コラム2本の計4本となった。1月の内訳はニュース53本・コラム27本であった。 帯の厚みはその月の件数に対応し、上下に積み重なる形状からニュースとコラムの比率がどの時期に変化したかを追える。投稿がない月も時系列から省略せず、空白期間を含めて連続した月軸にしているため、更新の集中と停止を同じ視野で確認できる。全体の高さが大きい月は総投稿数が多く、帯の片方だけが厚くなる月は媒体構成に偏りがあることを示す。ただし、テーマリバーは正確な月別件数の読み取りよりも構成の流れを把握する図である。具体的な数値は既存の月別棒グラフやツールチップと照合し、帯の面積だけから厳密な差を推定しないことが重要である。 この表示は月単位に集約しているため、同じ月の中で何日に投稿が集中したかまでは表さない。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 月内の公開集中を調べる場合は日別カレンダーへ、期間全体の量を比較する場合は月別棒グラフへ移動する必要がある。月の区切りをまたぐ記事は公開日の月に一度だけ計上され、投稿のない月もゼロとして時間軸に残している。</p></div></div>
-    </div>
-    
-    <div class="chart-card advanced-chart-card advanced-chart-wide">
-      <div class="chart-title">記事単位の多変量比較（並行座標）</div>
-      <div class="chart-box chart-box-advanced" id="chart-advanced-parallel"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 並行座標は記事一件を一本の線として、記事ID・文字数・対象期間内の日数・媒体という異なる軸を横断して示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 対象は全163本で、ニュース93本・コラム70本である。公開日、記事ID、本文文字数、媒体を同じ記事単位で追跡できる。 一本の線を軸から軸へ追うことで、公開時期と文章量の組み合わせ、媒体ごとの分布、特定ID帯に偏った長文記事などを探せる。記事数が多いと線が重なり、密集部分が濃く見えるため、線の濃さをそのまま件数や確率と解釈しないことが重要である。IDは記事の識別番号であり、時間や品質を直接表す尺度ではない。文字数と公開日を中心に見て、媒体軸で色分けされた線のまとまりを確認すると、全体の傾向と例外的な記事を区別しやすくなる。個々の記事を調べる場合は線に触れてツールチップのタイトル・公開日・文字数を確認し、他のグラフや記事一覧で内容を照合する必要がある。 軸ごとに数値の範囲が異なるため、線の傾きや交差角度そのものに統計的な意味はない。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 読み取る際は各軸の値を個別に追い、同じ記事の公開時期・文字数・媒体の組み合わせを確認する必要がある。多数の線が重なると全体像が見えにくくなるので、ツールチップで個別記事を確認し、箱ひげ図や散布図で分布を補完するのが適切である。</p></div></div>
+      <div class="chart-title">累積分類数の推移（タグとカテゴリの広がり）</div>
+      <div class="chart-box chart-box-advanced" id="chart-advanced-cumulative-classes"></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 各月末までに一度でも使われたニュースのタグ種類数と、コラムのカテゴリ種類数を累積で数える。線が上がる月は新しい分類が初めて現れた月であり、水平な月は既存の分類の範囲で記事が追加されたことを示す。最終値はニュース52種類、コラム15種類である。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 2025年12月末はタグ2種類・カテゴリ3種類だったが、2026年1月末にはタグ40種類・カテゴリ14種類まで一気に広がった。その後は2月にタグ45種類、5月に50種類、6月に51種類とカテゴリ15種類、10月にタグ52種類へ達し、分類体系の骨格は初期にほぼ定まったことが分かる。2026年3月と4月は累積値が変わらず、投稿の空白と再開直後の既存分類中心の構成が表れている。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> タグとカテゴリは粒度の異なる別体系であり、52と15という種類数の差だけで内容の多様性を単純比較できない。分類名の変更や細分化でも累積値は増えるため、線の上昇は新しい主題の出現と同義ではない。月別の分類バリエーション数と併せると、その月に使われた分類の幅と、累積で蓄積した分類の総数を区別できる。</p></div></div>
     </div>
     <div class="chart-card advanced-chart-card advanced-chart-wide">
-      <div class="chart-title">媒体別の特徴プロファイル（レーダーチャート）</div>
-      <div class="chart-box chart-box-advanced" id="chart-advanced-radar"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> レーダーチャートでは記事数・平均文字数・中央値・最大文字数・分類数・活動月数を、それぞれ二媒体の大きい方が100になる相対尺度へ変換している。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 記事数はニュース93本・コラム70本、平均文字数は1,192字・956字、中央値は702字・745字で、指標によって媒体間の大小関係が入れ替わる。 異なる単位を一枚に重ねることで、媒体ごとの特徴の輪郭を比較できるが、半径の長さは実数そのものではない。たとえば記事数の軸で100でも、文字数の軸で100でも、意味する単位と実際の量は異なる。また、最大値は少数の長文記事に影響されやすく、分類数や活動月数は記録期間の長さにも左右される。面積が大きい方を総合的に優れていると評価する図ではなく、どの指標で差があるかを発見するための要約である。各軸の実数はツールチップで確認し、記事数の差と記事長の差を分けて解釈する必要がある。 相対値は二媒体の大きい方を100としているため、両媒体が同じ値ならどちらも100となり、絶対的な規模の違いは見えない。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 比較する二媒体が変われば尺度も変わる点に注意する必要がある。各指標は記事数や文字数など異なる意味を持つため、レーダーの形を一つの総合点として扱わず、差が現れた軸を個別の集計表で確認することが重要である。</p></div></div>
+      <div class="chart-title">媒体別の特徴プロファイル（指標別・最大=100）</div>
+      <div class="chart-box chart-box-advanced" id="chart-advanced-profile"></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 記事数・平均文字数・中央値・最大文字数・分類数・活動月数の6指標について、二媒体の大きい方を100とする相対値で横棒を描く。棒の右端には相対値、ツールチップには実数を示すため、形の面積ではなく指標ごとの差を読み取る図である。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 記事数はニュース93本・コラム70本、平均文字数は1,192字・956字、最大文字数は6,546字・3,197字、分類数は52種類・15種類でニュースが大きい。一方、中央値はニュース702字・コラム745字とコラムがわずかに大きく、活動月数はどちらも12か月で並ぶ。平均と中央値で大小が入れ替わるのは、ニュースに少数の非常に長い更新報告が含まれるためであり、典型的な記事長と説明量の偏りを分けて見る必要がある。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 相対値は二媒体の大きい方を100とするため、比較対象が変われば尺度も変わる。異なる単位の指標を同じ長さで並べても、総合点や優劣を意味しない。最大値は1本の長文に、分類数は分類体系の粒度に左右されるため、差が現れた指標は件数・分布・分類別の各グラフで実数を確認することが重要である。</p></div></div>
     </div>
   </div>
 
@@ -1025,7 +1027,7 @@ h1.site-title {
     <div class="chart-card advanced-chart-card advanced-chart-wide">
       <div class="chart-title">分類別の記事数と累積構成比（パレート図）</div>
       <div class="chart-box chart-box-advanced" id="chart-advanced-pareto"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 分類を記事数の多い順に並べた棒グラフに、左から順に足し上げた累積構成比の折れ線を重ねる。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> ニュースの最多タグは「新機能・改善」12本、コラムの最多カテゴリは「クイズ」11本である。分類別の上位と裾野を同時に確認できる。 少数の主要分類が全体のどの程度を占めるか、上位分類の後にどれほど裾野が広がるかを確認できる。これは構成比を整理するためのパレート形式であり、原因分析や重要度の順位付けではない。ニュースとコラムで同名の分類があっても媒体別に分けて集計し、分類名の違いによる誤統合を避けている。上位に集中している場合は主要テーマが明確である一方、下位分類にも少数の独自記事が残っている可能性がある。累積線の傾きが緩やかになる箇所は分類の裾野を示す目安である。棒の実数と累積比率を併せて読み、上位だけで全体像を決めつけないことが重要である。 上位11分類（計81本）を表示し、それ以外は「その他」82本にまとめているため、右端の棒は複数分類の合計であり、単一分類の首位ではない。同数分類が境界にある場合は表示順で上位に入る分類が変わりうる。累積構成比は表示された順に記事数を足し上げた全体比で、最後は100%に到達する。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 上位の集中度を確認した後は、その他に含まれる分類を元のタグ・カテゴリ別グラフで確認する必要がある。パレートの形は整理の目安であり、少数分類を削除すべきという判断を意味しない。</p></div></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 分類を記事数の多い順に並べた横棒グラフに、上から順に足し上げた累積構成比を棒の右端へ直接表示する。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> ニュースの最多タグは「新機能・改善」12本、コラムの最多カテゴリは「クイズ」11本である。分類別の上位と裾野を同時に確認できる。 少数の主要分類が全体のどの程度を占めるか、上位分類の後にどれほど裾野が広がるかを確認できる。これは構成比を整理するためのパレート形式であり、原因分析や重要度の順位付けではない。ニュースとコラムで同名の分類があっても媒体別に分けて集計し、分類名の違いによる誤統合を避けている。上位に集中している場合は主要テーマが明確である一方、下位分類にも少数の独自記事が残っている可能性がある。累積構成比の増え方が緩やかになる箇所は分類の裾野を示す目安である。棒の実数と累積比率を併せて読み、上位だけで全体像を決めつけないことが重要である。 上位11分類（計81本）を表示し、それ以外は「その他」82本にまとめているため、最下段の棒は複数分類の合計であり、単一分類の首位ではない。同数分類が境界にある場合は表示順で上位に入る分類が変わりうる。累積構成比は表示された順に記事数を足し上げた全体比で、最後は100%に到達する。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 上位の集中度を確認した後は、その他に含まれる分類を元のタグ・カテゴリ別グラフで確認する必要がある。パレートの形は整理の目安であり、少数分類を削除すべきという判断を意味しない。</p></div></div>
     </div>
     
 
@@ -1132,9 +1134,9 @@ h1.site-title {
       <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 記事タイトルの文字数を横軸、本文文字数を縦軸に置き、記事一件を一つの点として示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 点の位置から、短い題名と長い本文の組み合わせや、題名・本文の双方が長い記事など、タイトルと本文量の関係を媒体別に確認できる。色は社務所だよりと神籤草子を区別し、点に触れると記事ID・タイトル・公開日・文字数を確認できる。最新のニュースID93はタイトル45文字・本文3,637字、最新コラムID70はタイトル42文字・本文2,237字である。タイトル文字数はUnicode文字単位で数え、本文文字数は既存の集計値をそのまま使用する。パレート境界は、タイトルを短くし本文を長くするという二つの目標で、他の記事に同時に上回られない記事の組み合わせを示す。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 同じ題名文字数の点は重なる場合があるため、ツールチップや記事一覧で個別記事を照合する必要がある。相関が見えても、タイトルの長さが本文量を決めるとは限りない。記事の主題や編集方針、媒体の違いが影響する可能性があり、この図だけで読みやすさ・内容の質・読者の反応を評価することはできない。</p></div></div>
     </div>
     <div class="chart-card">
-      <div class="chart-title">月内の公開日分布（1日〜31日）</div>
+      <div class="chart-title">月内の公開日分布（出現1回あたり・1日〜31日）</div>
       <div class="chart-box" id="chart-day-of-month"></div>
-      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 公開日の日にち部分を1〜31日の区分に分け、ニュースとコラムの件数を比較する。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> 月をまたいで同じ日付番号をまとめるため、たとえば5日や25日に公開が集中しやすいかを、媒体別に俯瞰できる。横軸は月内の日付、縦軸は収録期間全体での公開件数である。ニュースとコラムを別系列にすることで、媒体ごとの分布の違いを同じ尺度で確認できる。特定日の棒が高い場合でも、複数月にわたる投稿が重なっている可能性があるため、月別投稿数と日別投稿タイムラインを併せて確認すると、集中した時期を区別できる。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 月の日数が異なることや、収録期間の開始・終了が月途中であることに注意する必要がある。同じ日番号の棒は複数の月を合算した値であり、特定の月に毎回同じ日に公開されたことを示さない。今回の収録期間末尾では12月6日にニュース・コラム各1本、12月20日にニュース1本、12月25日にコラム1本が公開されている。公開日の偏りは記録上の特徴であり、制作日や公開判断の理由を示すものではない。</p></div></div>
+      <div class="chart-desc"><div class="chart-desc-title">▍ 洞察・考察</div><div class="chart-desc-copy"><p class="chart-insight-paragraph"><strong class="chart-insight-label">指標の概要</strong> 公開日の日にち部分を1〜31日に分け、対象期間にその日番号が現れた回数で件数を割った「出現1回あたりの公開件数」を媒体別に示す。31日は7回、29日と30日は11回、その他の日は12〜13回現れるため、単純な件数比較に生じる暦の偏りを補正している。実件数と出現回数はツールチップで確認できる。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">主な傾向</strong> ニュースは6日と8日が各9本で出現1回あたり0.75本、4日と5日が各8本で0.67本と高く、11日・14日・15日・16日・22日・26日・27日・29日は0本だった。コラムは6日が17本で1.42本と突出し、16日と25日が各7本で0.54本、12日が5本で0.38本となった。6日への集中は2026年1月6日の13本公開など、特定時期の集中投稿を複数月で合算した結果でもある。</p><p class="chart-insight-paragraph"><strong class="chart-insight-label">解釈上の注意</strong> 出現回数で割っても、曜日構成や投稿が集中した時期の影響は残る。同じ日番号の値は複数月の合算であり、毎月同じ日に公開する習慣を示すものではない。今回の収録期間末尾では12月6日にニュース・コラム各1本、12月20日にニュース1本、12月25日にコラム1本が公開されている。日別ヒートマップと併せて、集中した年月を特定して解釈する必要がある。</p></div></div>
     </div>
     <div class="chart-card">
       <div class="chart-title">記事タイトルの文字数分布（ニュースとコラム）</div>
@@ -1293,7 +1295,7 @@ const DASH_PALETTES = {
     bg: '#f5f4f0', surface: '#ffffff', surface2: '#edeae3',
     ink: '#1a1a1a', ink2: '#333333', muted: '#555555',
     line: '#e2e2e2', lineStrong: '#c9c9c9',
-    red: '#b91c1c', gold: '#c5a059', goldDeep: '#8a6a2c', goldLight: '#d9bc7f',
+    red: '#b91c1c', gold: '#8a6a2c', goldDeep: '#8a6a2c', goldLight: '#d9bc7f',
     blue: '#5b7a99', sage: '#5f7d63', plum: '#7d688c', pale: '#f3e5cf',
     tooltipBg: 'rgba(26,26,26,.97)', tooltipText: '#ffffff',
     toolboxBg: 'rgba(255,255,255,.94)',
@@ -1302,8 +1304,8 @@ const DASH_PALETTES = {
     redA12: 'rgba(185,28,28,.12)', redA14: 'rgba(185,28,28,.14)', redA18: 'rgba(185,28,28,.18)',
     goldA16: 'rgba(197,160,89,.16)', goldA42: 'rgba(197,160,89,.42)',
     goldDeepA20: 'rgba(138,106,44,.20)',
-    series: ['#b91c1c', '#c5a059', '#a34d28', '#6b4f3a', '#7a6a35', '#9c4a63', '#8a6a2c', '#5f7350', '#c08552', '#8d6b62', '#a58a5c', '#555555'],
-    heat: ['#ffffff', '#f3e5cf', '#dcbc7d', '#c47a3d', '#b91c1c'],
+    series: ['#b91c1c', '#8a6a2c', '#a34d28', '#6b4f3a', '#7a6a35', '#9c4a63', '#5b7a99', '#5f7350', '#7d688c', '#8d6b62', '#555555', '#5f7d63'],
+    heat: ['#ffffff', '#dcbc7d', '#c47a3d', '#a34d28', '#b91c1c'],
     valueStops: ['#f3e5cf', '#dcbc7d', '#c47a3d', '#b91c1c']
   },
   dark: {
@@ -3516,6 +3518,7 @@ groupCharData['その他'] = newsData.filter(a => !groupedNewsIds.has(a.id));
 const groupAvgCharsArr = Object.entries(groupCharData)
   .map(([name, articles]) => ({
     name,
+    count: articles.length,
     avg: articles.length > 0 ? Math.round(articles.reduce((s,a) => s+a.chars, 0) / articles.length) : 0
   }))
   .sort((a,b) => a.avg - b.avg);
@@ -3549,8 +3552,7 @@ function createDashboardChart(element, renderer = null) {
   const canvasChartIds = [
     'chart-heatmap', 'chart-dow-hour-heatmap', 'chart-scatter',
     'chart-timeline', 'chart-advanced-treemap', 'chart-advanced-sankey',
-    'chart-advanced-parallel', 'chart-advanced-date-scatter',
-    'chart-advanced-rolling'
+    'chart-advanced-date-scatter', 'chart-advanced-rolling'
   ];
   const selectedRenderer = renderer || (canvasChartIds.includes(chartId) ? 'canvas' : 'svg');
   let instance = null;
@@ -3660,50 +3662,87 @@ chartMonthly.setOption({
       }).join('<br>');
     }
   },
-  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '5%', right: '5%', bottom: '15%', top: '10%', containLabel: true },
-  xAxis: { type: 'category', data: sortedMonths, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  xAxis: { type: 'category', data: sortedMonths, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
     { name: '社務所だより', type: 'bar', data: mNewsCnt, itemStyle: { color: DASH.red }, barMaxWidth: 40 },
     { name: '神籤草子', type: 'bar', data: mColCnt, itemStyle: { color: DASH.gold }, barMaxWidth: 40 },
   ]
 });
 
-// 新規：月別ニュース 総文字数（棒）＋平均文字数（折れ線）複合チャート
+// 月別ニュース総文字数（上段の棒）と平均文字数（下段の折れ線）。
+// 単位の異なる二系列を二軸で重ねず、同じ月軸を共有する上下2段で示す。
 const chartMonthlyAvg = createDashboardChart(document.getElementById('chart-monthly-avg'));
 chartMonthlyAvg.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: {
     trigger: 'axis',
+    axisPointer: { link: [{ xAxisIndex: 'all' }] },
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     formatter: params => {
       const rows = Array.isArray(params) ? params : [params].filter(Boolean);
       if (!rows.length) return '';
       const label = rows[0].axisValueLabel || rows[0].name || '';
-      let html = label ? `<strong>${label}</strong><br>` : '';
+      let html = label ? '<strong>' + label + '</strong><br>' : '';
       rows.forEach(p => {
         const raw = Array.isArray(p.value) ? p.value[p.value.length - 1] : p.value;
         const n = Number(raw);
         const valid = raw !== null && raw !== '' && Number.isFinite(n);
         const valueText = !valid ? 'データなし'
           : (p.seriesIndex === 1 ? n.toLocaleString() + '字（平均）' : n.toLocaleString() + '字（合計）');
-        html += `${p.marker || ''}${p.seriesName || '系列'}: <strong>${valueText}</strong><br>`;
+        html += (p.marker || '') + (p.seriesName || '系列') + ': <strong>' + valueText + '</strong><br>';
       });
       return html;
     }
   },
-  legend: { data: ['月別ニュース総文字数', 'ニュース1記事平均文字数'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
-  grid: { left: '5%', right: '8%', bottom: '18%', top: '10%', containLabel: true },
-  xAxis: { type: 'category', data: sortedMonths, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 }, axisLine: { lineStyle: { color: DASH.line } } },
+  legend: { data: ['月別ニュース総文字数', 'ニュース1記事平均文字数'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
+  grid: [
+    { left: 72, right: 28, top: 44, height: '34%', containLabel: true },
+    { left: 72, right: 28, top: '56%', height: '26%', containLabel: true }
+  ],
+  xAxis: [
+    { type: 'category', gridIndex: 0, data: sortedMonths, axisLabel: { show: false }, axisLine: { lineStyle: { color: DASH.line } } },
+    { type: 'category', gridIndex: 1, data: sortedMonths, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14, rotate: 28, hideOverlap: true }, axisLine: { lineStyle: { color: DASH.line } } }
+  ],
   yAxis: [
-    { type: 'value', name: '総文字数', nameTextStyle: { color: DASH.red, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v >= 1000 ? (v/1000).toFixed(0)+'k' : v }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
-    { type: 'value', name: '平均文字数', nameTextStyle: { color: DASH.gold, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { show: false }, min: 0 }
+    { type: 'value', gridIndex: 0, min: 0, name: '総文字数', nameTextStyle: { color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v >= 1000 ? (v/1000).toFixed(0)+'k' : v }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+    { type: 'value', gridIndex: 1, min: 0, name: '平均文字数', nameTextStyle: { color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v >= 1000 ? (v/1000).toFixed(0)+'k' : v }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } }
   ],
   series: [
-    { name: '月別ニュース総文字数', type: 'bar', data: mNewsChars, yAxisIndex: 0, itemStyle: { color: DASH.red }, barMaxWidth: 50 },
-    { name: 'ニュース1記事平均文字数', type: 'line', data: mNewsAvg, yAxisIndex: 1, connectNulls: false, itemStyle: { color: DASH.gold }, lineStyle: { color: DASH.gold, width: 2.5 }, symbol: 'circle', symbolSize: 8, label: { show: false }, emphasis: { label: { show: true, position: 'top', color: DASH.gold, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => p.value == null ? '' : p.value+'字' } } }
+    { name: '月別ニュース総文字数', type: 'bar', data: mNewsChars, xAxisIndex: 0, yAxisIndex: 0, itemStyle: { color: DASH.red }, barMaxWidth: 42 },
+    { name: 'ニュース1記事平均文字数', type: 'line', data: mNewsAvg, xAxisIndex: 1, yAxisIndex: 1, connectNulls: false, itemStyle: { color: DASH.gold }, lineStyle: { color: DASH.gold, width: 2.5, type: 'dashed' }, symbol: 'diamond', symbolSize: 8, label: { show: false }, emphasis: { label: { show: true, position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => p.value == null ? '' : p.value+'字' } } }
+  ]
+});
+
+// 月別総文字数（媒体別積み上げ）。棒全体がその月の合計、境目が媒体別内訳。
+const mColChars = sortedMonths.map(m => monthlyStats[m].colChars);
+const chartMonthlyChars = createDashboardChart(document.getElementById('chart-monthly-chars'));
+chartMonthlyChars.setOption({
+  textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+  tooltip: {
+    trigger: 'axis', axisPointer: { type: 'shadow' },
+    backgroundColor: DASH.tooltipBg,
+    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
+    formatter: params => {
+      const rows = Array.isArray(params) ? params : [params];
+      const total = rows.reduce((sum, p) => sum + (Number(p.value) || 0), 0);
+      return '<strong>' + (rows[0]?.axisValueLabel || '') + '</strong><br>'
+        + rows.map(p => p.marker + p.seriesName + ': ' + Number(p.value).toLocaleString() + '字').join('<br>')
+        + '<br>合計: <strong>' + total.toLocaleString() + '字</strong>';
+    }
+  },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
+  grid: { left: 76, right: 28, bottom: 82, top: 44, containLabel: true },
+  xAxis: { type: 'category', data: sortedMonths, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14, rotate: 28, hideOverlap: true }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', min: 0, name: '総文字数', nameTextStyle: { color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v >= 1000 ? (v/1000).toFixed(0)+'k' : v }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  series: [
+    { name: '社務所だより', type: 'bar', stack: 'monthly-chars', data: mNewsChars, itemStyle: { color: DASH.red }, barMaxWidth: 42 },
+    { name: '神籤草子', type: 'bar', stack: 'monthly-chars', data: mColChars, itemStyle: { color: DASH.gold }, barMaxWidth: 42,
+      label: { show: true, position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => { const total = (mNewsChars[p.dataIndex] || 0) + (mColChars[p.dataIndex] || 0); return total > 0 ? total.toLocaleString() : ''; } },
+      labelLayout: { hideOverlap: true } }
   ]
 });
 
@@ -3732,9 +3771,9 @@ const heatmapCalendars = heatmapYears.map((year, index) => ({
   right: 28,
   top: heatmapTopPadding + (index * heatmapPanelHeight),
   itemStyle: { borderColor: DASH.line, borderWidth: 0.7 },
-  dayLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", nameMap: ['日','月','火','水','木','金','土'] },
-  monthLabel: { color: DASH.ink2, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", nameMap: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'] },
-  yearLabel: { show: true, position: 'left', margin: 22, color: DASH.ink2, fontSize: 13, fontWeight: 700, fontFamily: "'Zen Kaku Gothic New', sans-serif" }
+  dayLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", nameMap: ['日','月','火','水','木','金','土'] },
+  monthLabel: { color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", nameMap: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'] },
+  yearLabel: { show: true, position: 'left', margin: 22, color: DASH.ink2, fontSize: 14, fontWeight: 700, fontFamily: "'Zen Kaku Gothic New', sans-serif" }
 }));
 
 const heatmapSeries = heatmapYears.map((year, calendarIndex) => ({
@@ -3766,7 +3805,7 @@ chartHeatmap.setOption({
     calculable: false,
     realtime: false,
     inRange: { color: [DASH.surface2, DASH.pale, DASH.red] },
-    textStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }
+    textStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }
   },
   calendar: heatmapCalendars,
   series: heatmapSeries
@@ -3776,12 +3815,12 @@ const chartWeekly = createDashboardChart(document.getElementById('chart-weekly')
 chartWeekly.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
-  legend: { data: ['社務所だより','神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより','神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '5%', right: '5%', bottom: '18%', top: '8%', containLabel: true },
   xAxis: { type: 'category', data: wLabels,
-    axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12, rotate: 30 },
+    axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14, rotate: 30 },
     axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
     { name: '社務所だより', type: 'bar', data: wNews, itemStyle: { color: DASH.red }, barMaxWidth: 22, stack: 'w' },
     { name: '神籤草子',     type: 'bar', data: wCol,  itemStyle: { color: DASH.gold }, barMaxWidth: 22, stack: 'w',
@@ -3800,9 +3839,9 @@ chartWeeklyChars.setOption({
   } },
   grid: { left: '5%', right: '5%', bottom: '18%', top: '8%', containLabel: true },
   xAxis: { type: 'category', data: wLabels,
-    axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12, rotate: 30 },
+    axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14, rotate: 30 },
     axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v >= 1000 ? (v/1000).toFixed(0)+'k' : v }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v >= 1000 ? (v/1000).toFixed(0)+'k' : v }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [{
     type: 'bar', data: wChars,
     itemStyle: {
@@ -3816,7 +3855,7 @@ chartWeeklyChars.setOption({
     },
     barMaxWidth: 30,
     label: { show: false },
-    emphasis: { label: { show: true, position: 'top', color: DASH.ink2, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => p.value > 0 ? (p.value/1000).toFixed(1)+'k' : '0' } }
+    emphasis: { label: { show: true, position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => p.value > 0 ? (p.value/1000).toFixed(1)+'k' : '0' } }
   }]
 });
 
@@ -3831,21 +3870,28 @@ chartTagBubble.setOption({
       const format = (value, suffix) => value !== null && value !== '' && Number.isFinite(Number(value)) ? Number(value).toLocaleString() + suffix : 'データなし';
       return `${row.name || p?.name || '分類'}<br>記事数: ${format(values[0], '本')}<br>平均文字数: ${format(values[1], '字')}<br>総文字数: ${format(values[2], '字')}`;
     },
-    backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 }
+    backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 }
   },
-  legend: { data: ['分類'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だよりのタグ', '神籤草子のカテゴリ'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '10%', right: '10%', bottom: '15%', top: '15%', containLabel: true },
-  xAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
-  yAxis: { type: 'value', name: '平均文字数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
-  series: [{
-    name: '分類',
-    type: 'scatter',
-    data: bubbleData,
-    symbolSize: p => Math.sqrt(p[2]) * 0.4,
-    label: { show: true, formatter: '{b}', position: 'top', color: DASH.ink2, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
-    labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
-    emphasis: { label: { show: true, fontWeight: 700 } }
-  }]
+  xAxis: { type: 'value', min: 0, minInterval: 1, name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
+  yAxis: { type: 'value', min: 0, name: '平均文字数', nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
+  series: [
+    { name: '社務所だよりのタグ', type: 'scatter', symbol: 'circle',
+      data: bubbleData.filter(d => d.value[3] === 'news'),
+      itemStyle: { color: DASH.red, opacity: .78, borderColor: DASH.surface, borderWidth: 1 },
+      symbolSize: p => Math.max(10, Math.sqrt(p[2]) * 0.4),
+      label: { show: true, formatter: '{b}', position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+      labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
+      emphasis: { label: { show: true, fontWeight: 700 } } },
+    { name: '神籤草子のカテゴリ', type: 'scatter', symbol: 'diamond',
+      data: bubbleData.filter(d => d.value[3] === 'col'),
+      itemStyle: { color: DASH.gold, opacity: .85, borderColor: DASH.surface, borderWidth: 1 },
+      symbolSize: p => Math.max(10, Math.sqrt(p[2]) * 0.4),
+      label: { show: true, formatter: '{b}', position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+      labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
+      emphasis: { label: { show: true, fontWeight: 700 } } }
+  ]
 });
 
 // 新規：記事長クラス分布
@@ -3862,10 +3908,10 @@ const chartNewsTags = createDashboardChart(document.getElementById('chart-news-t
 chartNewsTags.setOption({
   textStyle:{fontFamily:"'Zen Kaku Gothic New', sans-serif"},
   tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:items=>items[0].axisValue+': '+items[0].value+'件'},
-  grid:{left:118,right:48,top:22,bottom:30,containLabel:true},
-  xAxis:{type:'value',min:0,minInterval:1,name:'記事数',axisLabel:{color:DASH.muted,fontSize: 12,fontFamily:"'Zen Kaku Gothic New', sans-serif"},splitLine:{show:true,lineStyle:{color:DASH.line,type:'dashed'}}},
-  yAxis:{type:'category',inverse:true,data:tagPieData.map(item=>item.name),axisLabel:{color:DASH.ink2,fontSize: 12,fontFamily:"'Zen Kaku Gothic New', sans-serif",width:108,overflow:'truncate'}},
-  series:[{name:'ニュース記事数',type:'bar',data:tagPieData.map(item=>item.value),barMaxWidth:22,itemStyle:{color:DASH.red,borderRadius:[0,5,5,0]},label:{show:true,position:'right',color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New', sans-serif",fontSize: 12,formatter:'{c}件'}}]
+  grid:{left:172,right:56,top:44,bottom:30,containLabel:true},
+  xAxis:{type:'value',min:0,minInterval:1,name:'記事数',axisLabel:{color:DASH.muted,fontSize: 14,fontFamily:"'Zen Kaku Gothic New', sans-serif"},splitLine:{show:true,lineStyle:{color:DASH.line,type:'dashed'}}},
+  yAxis:{type:'category',inverse:true,data:tagPieData.map(item=>item.name),axisLabel:{color:DASH.ink2,fontSize: 14,fontFamily:"'Zen Kaku Gothic New', sans-serif",width:160,overflow:'break',hideOverlap:false}},
+  series:[{name:'ニュース記事数',type:'bar',data:tagPieData.map(item=>item.value),barMaxWidth:22,itemStyle:{color:DASH.red,borderRadius:[0,5,5,0]},label:{show:true,position:'right',color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New', sans-serif",fontSize: 14,formatter:'{c}件'}}]
 });
 
 const catCount = {};
@@ -3876,10 +3922,10 @@ const chartColCats = createDashboardChart(document.getElementById('chart-col-cat
 chartColCats.setOption({
   textStyle:{fontFamily:"'Zen Kaku Gothic New', sans-serif"},
   tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:items=>items[0].axisValue+': '+items[0].value+'件'},
-  grid:{left:112,right:48,top:22,bottom:30,containLabel:true},
-  xAxis:{type:'value',min:0,minInterval:1,name:'記事数',axisLabel:{color:DASH.muted,fontSize: 12,fontFamily:"'Zen Kaku Gothic New', sans-serif"},splitLine:{show:true,lineStyle:{color:DASH.line,type:'dashed'}}},
-  yAxis:{type:'category',inverse:true,data:catPieData.map(item=>item.name),axisLabel:{color:DASH.ink2,fontSize: 12,fontFamily:"'Zen Kaku Gothic New', sans-serif",width:102,overflow:'truncate'}},
-  series:[{name:'コラム記事数',type:'bar',data:catPieData.map(item=>item.value),barMaxWidth:22,itemStyle:{color:DASH.gold,borderRadius:[0,5,5,0]},label:{show:true,position:'right',color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New', sans-serif",fontSize: 12,formatter:'{c}件'}}]
+  grid:{left:96,right:56,top:44,bottom:30,containLabel:true},
+  xAxis:{type:'value',min:0,minInterval:1,name:'記事数',axisLabel:{color:DASH.muted,fontSize: 14,fontFamily:"'Zen Kaku Gothic New', sans-serif"},splitLine:{show:true,lineStyle:{color:DASH.line,type:'dashed'}}},
+  yAxis:{type:'category',inverse:true,data:catPieData.map(item=>item.name),axisLabel:{color:DASH.ink2,fontSize: 14,fontFamily:"'Zen Kaku Gothic New', sans-serif",width:84,overflow:'break',hideOverlap:false}},
+  series:[{name:'コラム記事数',type:'bar',data:catPieData.map(item=>item.value),barMaxWidth:22,itemStyle:{color:DASH.gold,borderRadius:[0,5,5,0]},label:{show:true,position:'right',color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New', sans-serif",fontSize: 14,formatter:'{c}件'}}]
 });
 
 const groups = {
@@ -3899,11 +3945,11 @@ chartGrouped.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
   grid: { left: 5, right: 40, top: 10, bottom: 5, containLabel: true },
-  xAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  xAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   yAxis: {
     type: 'category',
     data: Object.keys(groupsFinal),
-    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     axisLine: { lineStyle: { color: DASH.line } }
   },
   series: [{
@@ -3916,7 +3962,7 @@ chartGrouped.setOption({
         return colors[params.dataIndex % colors.length];
       }
     },
-    label: { show: true, position: 'right', color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+    label: { show: true, position: 'right', color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
     labelLayout: { hideOverlap: true }
   }]
 });
@@ -3928,25 +3974,27 @@ chartGroupAvgChars.setOption({
   tooltip: {
     trigger: 'axis',
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     formatter: p => {
       const row = Array.isArray(p) ? p[0] : p;
       if (!row) return '';
       const n = Number(row.value);
-      return `${row.name || row.axisValueLabel || '分類'}<br>平均 <strong>${Number.isFinite(n) ? n.toLocaleString() + '字' : 'データなし'}</strong>`;
+      const group = groupAvgCharsArr.find(g => g.name === (row.name || row.axisValueLabel));
+      return `${row.name || row.axisValueLabel || '分類'}<br>平均 <strong>${Number.isFinite(n) ? n.toLocaleString() + '字' : 'データなし'}</strong>${group ? '（' + group.count + '件）' : ''}`;
     }
   },
   grid: { left: 5, right: 60, top: 5, bottom: 5, containLabel: true },
   xAxis: {
     type: 'value',
-    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
-    splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } },
-    max: 1200
+    axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+    min: 0,
+    name: '平均文字数',
+    splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }
   },
   yAxis: {
     type: 'category',
     data: groupAvgCharsArr.map(g => g.name),
-    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     axisLine: { lineStyle: { color: DASH.line } }
   },
   series: [{
@@ -3965,7 +4013,7 @@ chartGroupAvgChars.setOption({
       }
     })),
     barMaxWidth: 18,
-    label: { show: true, position: 'right', color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => `${p.value}字` },
+    label: { show: true, position: 'right', color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => `${p.value}字` },
     labelLayout: { hideOverlap: true }
   }]
 });
@@ -3974,10 +4022,10 @@ const chartTimeline = createDashboardChart(document.getElementById('chart-timeli
 chartTimeline.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
-  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '3%', right: '3%', bottom: '15%', top: '5%', containLabel: true },
-  xAxis: { type: 'category', data: tlDates, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }, min: 0, max: Math.max(...tlNewsData.map((count, index) => count + tlColData[index]), 1) },
+  xAxis: { type: 'category', data: tlDates, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }, min: 0, max: Math.max(...tlNewsData.map((count, index) => count + tlColData[index]), 1) },
   series: [
     { name: '社務所だより', type: 'bar', data: tlNewsData, itemStyle: { color: DASH.red }, barMaxWidth: 12, stack: 'total' },
     { name: '神籤草子', type: 'bar', data: tlColData, itemStyle: { color: DASH.gold }, barMaxWidth: 12, stack: 'total' }
@@ -3988,15 +4036,15 @@ const chartCumulative = createDashboardChart(document.getElementById('chart-cumu
 chartCumulative.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
-  legend: { data: ['累積ニュース','累積コラム','累積合計'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['累積ニュース','累積コラム','累積合計'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '8%', right: '5%', bottom: '18%', top: '10%', containLabel: true },
-  xAxis: { type: 'category', data: cumDataDynamic.map(d=>d.date), axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  xAxis: { type: 'category', data: cumDataDynamic.map(d=>d.date), axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
     { name: '累積ニュース', type: 'line', data: cumDataDynamic.map(d=>d.news), itemStyle: { color: DASH.red }, lineStyle: { color: DASH.red, width: 2 }, areaStyle: { color: DASH.inkA08 }, showSymbol: false, smooth: false },
     { name: '累積コラム',   type: 'line', data: cumDataDynamic.map(d=>d.col),  itemStyle: { color: DASH.gold }, lineStyle: { color: DASH.gold, width: 2 }, areaStyle: { color: DASH.inkA08 }, showSymbol: false, smooth: false },
     { name: '累積合計',     type: 'line', data: cumDataDynamic.map(d=>d.total), itemStyle: { color: DASH.ink2 }, lineStyle: { color: DASH.ink2, width: 2.5, type: 'dashed' }, showSymbol: false, smooth: false,
-      markPoint: { data: [{ name: '100記事', coord: ['2026-02-18', 100], value: '100!' }], label: { color: DASH.surface2, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, itemStyle: { color: DASH.red } }
+      markPoint: { data: [{ name: '100記事', coord: ['2026-02-18', 100], value: '100!' }], label: { color: DASH.surface2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, itemStyle: { color: DASH.red } }
     }
   ]
 });
@@ -4006,10 +4054,10 @@ const chartCumChars = createDashboardChart(document.getElementById('chart-cumula
 chartCumChars.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
-  legend: { data: ['ニュース累積文字数','コラム累積文字数','合計文字数'], bottom: 0, textStyle: { color: DASH.muted, fontSize: 12 } },
+  legend: { data: ['ニュース累積文字数','コラム累積文字数','合計文字数'], bottom: 0, textStyle: { color: DASH.muted, fontSize: 14 } },
   grid: { left: '8%', right: '5%', bottom: '18%', top: '10%', containLabel: true },
-  xAxis: { type: 'category', data: cumCharsData.map(d=>d.date), axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', name: '文字数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => (v/1000).toFixed(0)+'k' }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
+  xAxis: { type: 'category', data: cumCharsData.map(d=>d.date), axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', name: '文字数', nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => (v/1000).toFixed(0)+'k' }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
   series: [
     { name: 'ニュース累積文字数', type: 'line', data: cumCharsData.map(d=>d.news), color: DASH.red, smooth: false, showSymbol: false, areaStyle: { opacity: 0.05 } },
     { name: 'コラム累積文字数', type: 'line', data: cumCharsData.map(d=>d.col), color: DASH.gold, smooth: false, showSymbol: false, areaStyle: { opacity: 0.05 } },
@@ -4023,8 +4071,8 @@ chartHours.setOption({
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, formatter: p => `${p[0].name}台: <strong>${p[0].value}本</strong>` },
   grid: { left: '5%', right: '5%', bottom: '12%', top: '8%', containLabel: true },
   xAxis: { type: 'category', data: Array.from({length:24}, (_,i) => i+'時'),
-    axisLabel: { color: DASH.muted, fontSize: 12, interval: 1, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+    axisLabel: { color: DASH.muted, fontSize: 14, interval: 1, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   visualMap: { show: false, min: 0, max: Math.max(...hourCounts), inRange: { color: [DASH.surface2, DASH.goldLight, DASH.red] } },
   series: [{ type: 'bar', data: hourCounts, barMaxWidth: 16,
     markArea: { data: [[{ xAxis: '16時' }, { xAxis: '19時' }]], itemStyle: { color: DASH.inkA08 } }
@@ -4035,12 +4083,12 @@ chartHours.setOption({
 const chartDowHour = createDashboardChart(document.getElementById('chart-dow-hour-heatmap'));
 chartDowHour.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
-  tooltip: { position: 'top', formatter: p => `${dowLabels[p.data[1]]}曜日 ${p.data[0]}時台: <strong>${p.data[2]}本</strong>`, backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  tooltip: { position: 'top', formatter: p => `${dowLabels[p.data[1]]}曜日 ${p.data[0]}時台: <strong>${p.data[2]}本</strong>`, backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '10%', right: '5%', bottom: '15%', top: '5%', containLabel: true },
-  xAxis: { type: 'category', data: Array.from({length:24}, (_,i)=>i+'時'), axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
-  yAxis: { type: 'category', data: dowLabels, axisLabel: { color: DASH.ink2, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
+  xAxis: { type: 'category', data: Array.from({length:24}, (_,i)=>i+'時'), axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
+  yAxis: { type: 'category', data: dowLabels, axisLabel: { color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
   visualMap: { show: false, min: 0, max: Math.max(...dowHourData.map(d=>d[2]), 1), inRange: { color: [DASH.surface2, DASH.pale, DASH.red] } },
-  series: [{ type: 'heatmap', data: dowHourData, label: { show: true, color: DASH.ink, fontSize: 12, formatter: p => p.data[2] > 0 ? p.data[2] : '' }, itemStyle: { borderColor: DASH.surface2, borderWidth: 1 } }]
+  series: [{ type: 'heatmap', data: dowHourData, label: { show: true, color: DASH.ink, fontSize: 14, formatter: p => p.data[2] > 0 ? p.data[2] : '' }, itemStyle: { borderColor: DASH.surface2, borderWidth: 1 } }]
 });
 
 // 神籤草子 曜日別
@@ -4049,10 +4097,10 @@ const chartDowCompare = createDashboardChart(document.getElementById('chart-dow-
 chartDowCompare.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
-  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '5%', right: '5%', bottom: '18%', top: '8%', containLabel: true },
-  xAxis: { type: 'category', data: dowLabels, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 13 }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  xAxis: { type: 'category', data: dowLabels, axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
     { name: '社務所だより', type: 'bar', data: dowCounts,    itemStyle: { color: DASH.red }, barMaxWidth: 22 },
     { name: '神籤草子',     type: 'bar', data: colDowCounts, itemStyle: { color: DASH.gold }, barMaxWidth: 22 }
@@ -4063,14 +4111,14 @@ const chartHist = createDashboardChart(document.getElementById('chart-hist'));
 chartHist.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" } },
-  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '5%', right: '5%', bottom: '18%', top: '10%', containLabel: true },
   xAxis: {
     type: 'category', data: histBins,
-    axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12, rotate: 10 },
+    axisLabel: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14, rotate: 10 },
     axisLine: { lineStyle: { color: DASH.line } }
   },
-  yAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  yAxis: { type: 'value', name: '記事数', nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
     { name: '社務所だより', type: 'bar', data: hNews, itemStyle: { color: DASH.red }, barMaxWidth: 30 },
     { name: '神籤草子',     type: 'bar', data: hCol,  itemStyle: { color: DASH.gold }, barMaxWidth: 30 }
@@ -4084,7 +4132,7 @@ chartScatter.setOption({
     trigger: 'item',
     confine: true,
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.surface2, fontFamily: dashboardChartFont, fontSize: 12 },
+    textStyle: { color: DASH.surface2, fontFamily: dashboardChartFont, fontSize: 14 },
     formatter: p => {
       const row = Array.isArray(p.data) ? p.data
         : (Array.isArray(p.data?.value) ? p.data.value
@@ -4103,16 +4151,16 @@ chartScatter.setOption({
   legend: {
     data: ['社務所だより', '神籤草子'],
     bottom: 0,
-    textStyle: { color: DASH.muted, fontFamily: dashboardChartFont, fontSize: 12 }
+    textStyle: { color: DASH.muted, fontFamily: dashboardChartFont, fontSize: 14 }
   },
   grid: { left: 66, right: 28, top: 48, bottom: 64, containLabel: true },
   xAxis: {
     type: 'value',
-    name: '記事ID',
+    name: '記事ID（媒体内の連番）',
     nameLocation: 'middle',
     nameGap: 30,
-    nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont },
-    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont, hideOverlap: true },
+    nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: dashboardChartFont },
+    axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: dashboardChartFont, hideOverlap: true },
     axisLine: { lineStyle: { color: DASH.line } },
     splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }
   },
@@ -4121,10 +4169,10 @@ chartScatter.setOption({
     name: '本文文字数',
     nameLocation: 'middle',
     nameGap: 48,
-    nameTextStyle: { color: DASH.muted, fontSize: 12, fontFamily: dashboardChartFont },
+    nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: dashboardChartFont },
     axisLabel: {
       color: DASH.muted,
-      fontSize: 12,
+      fontSize: 14,
       fontFamily: dashboardChartFont,
       formatter: value => Number(value).toLocaleString(),
       hideOverlap: true
@@ -4137,6 +4185,7 @@ chartScatter.setOption({
       name: '社務所だより',
       type: 'scatter',
       data: scatterNews,
+      symbol: 'circle',
       symbolSize: 10,
       itemStyle: { color: DASH.red, opacity: 0.76 },
       emphasis: { focus: 'series', scale: 1.45 }
@@ -4145,7 +4194,8 @@ chartScatter.setOption({
       name: '神籤草子',
       type: 'scatter',
       data: scatterCol,
-      symbolSize: 10,
+      symbol: 'diamond',
+      symbolSize: 11,
       itemStyle: { color: DASH.gold, opacity: 0.82 },
       emphasis: { focus: 'series', scale: 1.45 }
     }
@@ -4158,7 +4208,7 @@ const weekdayCharGroups={news:Array.from({length:7},()=>[]),col:Array.from({leng
 allArticles.forEach(article=>{const parts=String(article.date||'').split(/[/-]/).map(Number);if(parts.length!==3||!parts.every(Number.isFinite))return;const day=new Date(parts[0],parts[1]-1,parts[2]).getDay();if(weekdayCharGroups[article.type])weekdayCharGroups[article.type][day].push(Number(article.chars)||0);});
 const weekdayAverageRows=type=>weekdayCharGroups[type].map(rows=>({value:rows.length?Math.round(rows.reduce((sum,v)=>sum+v,0)/rows.length):null,count:rows.length}));
 const chartWeekdayAverageChars=createDashboardChart(document.getElementById('chart-weekday-average-chars'));
-chartWeekdayAverageChars.setOption({textStyle:{fontFamily:"'Zen Kaku Gothic New',sans-serif"},tooltip:{trigger:'axis',axisPointer:{type:'shadow'},backgroundColor:DASH.tooltipBg,textStyle:{color:DASH.surface2,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 12},formatter:params=>'<strong>'+params[0].axisValueLabel+'</strong><br>'+params.map(item=>{const row=item.data||{};return item.marker+item.seriesName+': '+(row.value==null?'該当なし':Number(row.value).toLocaleString()+'字')+'（'+row.count+'件）';}).join('<br>')},legend:{data:['社務所だより','神籤草子'],bottom:0,textStyle:{color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 12}},grid:{left:78,right:28,top:46,bottom:70,containLabel:true},xAxis:{type:'category',data:weekdayAverageLabels,axisLabel:{color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 12,interval:0,hideOverlap:true},axisLine:{lineStyle:{color:DASH.line}}},yAxis:{type:'value',min:0,name:'平均本文文字数',nameTextStyle:{color:DASH.ink2,fontSize: 12},axisLabel:{color:DASH.ink2,fontSize: 12,fontFamily:"'Zen Kaku Gothic New',sans-serif",formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},series:[{name:'社務所だより',type:'bar',data:weekdayAverageRows('news'),barMaxWidth:34,itemStyle:{color:DASH.red,borderRadius:[4,4,0,0]},label:{show:true,position:'top',color:DASH.red,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 12,formatter:p=>p.value==null?'':Number(p.value).toLocaleString()}},{name:'神籤草子',type:'bar',data:weekdayAverageRows('col'),barMaxWidth:34,itemStyle:{color:DASH.gold,borderRadius:[4,4,0,0]},label:{show:true,position:'top',color:DASH.goldDeep,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 12,formatter:p=>p.value==null?'':Number(p.value).toLocaleString()}}]});
+chartWeekdayAverageChars.setOption({textStyle:{fontFamily:"'Zen Kaku Gothic New',sans-serif"},tooltip:{trigger:'axis',axisPointer:{type:'shadow'},backgroundColor:DASH.tooltipBg,textStyle:{color:DASH.surface2,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 14},formatter:params=>'<strong>'+params[0].axisValueLabel+'</strong><br>'+params.map(item=>{const row=item.data||{};return item.marker+item.seriesName+': '+(row.value==null?'該当なし':Number(row.value).toLocaleString()+'字')+'（'+row.count+'件）';}).join('<br>')},legend:{data:['社務所だより','神籤草子'],bottom:0,textStyle:{color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 14}},grid:{left:78,right:28,top:46,bottom:70,containLabel:true},xAxis:{type:'category',data:weekdayAverageLabels,axisLabel:{color:DASH.ink2,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 14,interval:0,hideOverlap:true},axisLine:{lineStyle:{color:DASH.line}}},yAxis:{type:'value',min:0,name:'平均本文文字数',nameTextStyle:{color:DASH.ink2,fontSize: 14},axisLabel:{color:DASH.ink2,fontSize: 14,fontFamily:"'Zen Kaku Gothic New',sans-serif",formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},series:[{name:'社務所だより',type:'bar',data:weekdayAverageRows('news'),barMaxWidth:34,itemStyle:{color:DASH.red,borderRadius:[4,4,0,0]},label:{show:true,position:'top',color:DASH.red,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 14,formatter:p=>p.value==null?'':Number(p.value).toLocaleString()}},{name:'神籤草子',type:'bar',data:weekdayAverageRows('col'),barMaxWidth:34,itemStyle:{color:DASH.gold,borderRadius:[4,4,0,0]},label:{show:true,position:'top',color:DASH.goldDeep,fontFamily:"'Zen Kaku Gothic New',sans-serif",fontSize: 14,formatter:p=>p.value==null?'':Number(p.value).toLocaleString()}}]});
 
 
 const tagChartVisibleCount = 14;
@@ -4169,19 +4219,20 @@ chartTagLen.setOption({
   tooltip: {
     trigger: 'axis',
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     formatter: p => {
       const row = Array.isArray(p) ? p[0] : p;
       if (!row) return '';
       const n = Number(row.value);
-      return `${row.name || row.axisValueLabel || 'タグ'}<br>平均 <strong>${Number.isFinite(n) ? n.toLocaleString() + '字' : 'データなし'}</strong>`;
+      const tagRow = tagAvg.find(t => t.tag === (row.name || row.axisValueLabel));
+      return `${row.name || row.axisValueLabel || 'タグ'}<br>平均 <strong>${Number.isFinite(n) ? n.toLocaleString() + '字' : 'データなし'}</strong>${tagRow ? '（' + tagRow.count + '件）' : ''}`;
     }
   },
   // 上部は操作アイコン専用、右側は値ラベルと指で操作できる縦方向スライダー専用として確保する。
   grid: { left: 5, right: 112, top: 38, bottom: 5, containLabel: true },
   xAxis: {
     type: 'value',
-    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+    axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
     splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } },
     // タグの平均文字数が将来増えても、棒と値ラベルを描画範囲に収める。
     max: value => Math.ceil(value.max * 1.18 / 500) * 500
@@ -4189,7 +4240,7 @@ chartTagLen.setOption({
   yAxis: {
     type: 'category',
     data: tagAvg.map(t => t.tag),
-    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     axisLine: { lineStyle: { color: DASH.line } }
   },
   dataZoom: [
@@ -4229,7 +4280,7 @@ chartTagLen.setOption({
         handleStyle: { color: DASH.surface2, borderColor: DASH.ink2, borderWidth: 1.5 },
         moveHandleStyle: { color: DASH.goldDeep, opacity: 1 }
       },
-      textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 }
+      textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 }
     }
   ],
   series: [{
@@ -4239,7 +4290,7 @@ chartTagLen.setOption({
       itemStyle: { color: tagColors[t.tag] || DASH.muted }
     })),
     barMaxWidth: 14,
-    label: { show: true, position: 'right', distance: 7, color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => `${p.value}字` },
+    label: { show: true, position: 'right', distance: 7, color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => `${p.value}字` },
     labelLayout: { hideOverlap: true }
   }]
 });
@@ -4250,7 +4301,7 @@ chartCatLen.setOption({
   tooltip: {
     trigger: 'axis',
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     formatter: p => {
       const row = Array.isArray(p) ? p[0] : p;
       if (!row) return '';
@@ -4264,14 +4315,14 @@ chartCatLen.setOption({
   grid: { left: 5, right: 96, top: 38, bottom: 5, containLabel: true },
   xAxis: {
     type: 'value',
-    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+    axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
     splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } },
     max: value => Math.ceil(value.max * 1.18 / 500) * 500
   },
   yAxis: {
     type: 'category',
     data: catAvg.map(t => t.cat),
-    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    axisLabel: { color: DASH.ink2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     axisLine: { lineStyle: { color: DASH.line } }
   },
   series: [{
@@ -4281,7 +4332,7 @@ chartCatLen.setOption({
       itemStyle: { color: catColors[t.cat] || DASH.muted }
     })),
     barMaxWidth: 18,
-    label: { show: true, position: 'right', distance: 7, color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => `${p.value}字` },
+    label: { show: true, position: 'right', distance: 7, color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: p => `${p.value}字` },
     labelLayout: { hideOverlap: true }
   }]
 });
@@ -4345,19 +4396,19 @@ chartTitleBodyScatter.setOption({
     trigger: 'item',
     confine: true,
     backgroundColor: DASH.tooltipBg,
-    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 },
+    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
     formatter: formatTitleBodyTooltip
   },
-  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート境界', 'コラムのパレート境界'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子', 'ニュースのパレート境界', 'コラムのパレート境界'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: 66, right: 28, top: 48, bottom: 64, containLabel: true },
   xAxis: {
-    type: 'value', name: 'タイトル文字数', nameTextStyle: { color: DASH.muted, fontSize: 12 },
-    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+    type: 'value', name: 'タイトル文字数', nameTextStyle: { color: DASH.muted, fontSize: 14 },
+    axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
     splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }
   },
   yAxis: {
-    type: 'value', name: '本文文字数', nameTextStyle: { color: DASH.muted, fontSize: 12 },
-    axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+    type: 'value', name: '本文文字数', nameTextStyle: { color: DASH.muted, fontSize: 14 },
+    axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
     splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } }
   },
   series: [
@@ -4374,17 +4425,37 @@ allArticles.forEach(article => {
   const day = articleDate(article.date).getDate();
   dayOfMonthCounts[article.type][day - 1] += 1;
 });
+// 日番号ごとの出現回数が異なるため、出現1回あたりの公開件数へ正規化する。
+const dayOfMonthExposure = Array(31).fill(0);
+allTimelineDates.forEach(date => { dayOfMonthExposure[date.getDate() - 1] += 1; });
+const dayOfMonthRates = {
+  news: dayOfMonthCounts.news.map((count, index) => dayOfMonthExposure[index] ? Math.round(count / dayOfMonthExposure[index] * 100) / 100 : null),
+  col: dayOfMonthCounts.col.map((count, index) => dayOfMonthExposure[index] ? Math.round(count / dayOfMonthExposure[index] * 100) / 100 : null)
+};
 const chartDayOfMonth = createDashboardChart(document.getElementById('chart-day-of-month'));
 chartDayOfMonth.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
-  tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisPointer: { type: 'shadow' } },
-  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
-  grid: { left: '6%', right: '4%', top: '12%', bottom: '17%', containLabel: true },
-  xAxis: { type: 'category', data: dayOfMonthLabels, name: '月内の日付', nameLocation: 'middle', nameGap: 30, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", interval: 1 }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', name: '公開件数', minInterval: 1, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  tooltip: {
+    trigger: 'axis', axisPointer: { type: 'shadow' },
+    backgroundColor: DASH.tooltipBg,
+    textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 },
+    formatter: params => {
+      const rows = Array.isArray(params) ? params : [params];
+      const index = rows[0]?.dataIndex ?? 0;
+      return '<strong>' + (index + 1) + '日</strong>（対象期間に' + dayOfMonthExposure[index] + '回出現）<br>'
+        + rows.map(p => {
+            const count = dayOfMonthCounts[p.seriesIndex === 0 ? 'news' : 'col'][index];
+            return p.marker + p.seriesName + ': ' + count + '本（出現1回あたり' + Number(p.value).toFixed(2) + '本）';
+          }).join('<br>');
+    }
+  },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
+  grid: { left: 64, right: 28, top: 48, bottom: 86, containLabel: true },
+  xAxis: { type: 'category', data: dayOfMonthLabels, name: '月内の日付', nameLocation: 'middle', nameGap: 30, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", interval: 1, hideOverlap: true }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', name: '出現1回あたりの公開件数', min: 0, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => Number(v).toFixed(2) }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
-    { name: '社務所だより', type: 'bar', data: dayOfMonthCounts.news, itemStyle: { color: DASH.red }, barMaxWidth: 16 },
-    { name: '神籤草子', type: 'bar', data: dayOfMonthCounts.col, itemStyle: { color: DASH.gold }, barMaxWidth: 16 }
+    { name: '社務所だより', type: 'bar', data: dayOfMonthRates.news, itemStyle: { color: DASH.red }, barMaxWidth: 14 },
+    { name: '神籤草子', type: 'bar', data: dayOfMonthRates.col, itemStyle: { color: DASH.gold }, barMaxWidth: 14 }
   ]
 });
 
@@ -4407,10 +4478,10 @@ const chartTitleLength = createDashboardChart(document.getElementById('chart-tit
 chartTitleLength.setOption({
   textStyle: { fontFamily: "'Zen Kaku Gothic New', sans-serif" },
   tooltip: { trigger: 'axis', backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisPointer: { type: 'shadow' } },
-  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 12 } },
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
   grid: { left: '7%', right: '4%', top: '12%', bottom: '18%', containLabel: true },
-  xAxis: { type: 'category', data: titleLengthBands, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif", interval: 0 }, axisLine: { lineStyle: { color: DASH.line } } },
-  yAxis: { type: 'value', name: '記事数', minInterval: 1, axisLabel: { color: DASH.muted, fontSize: 12, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  xAxis: { type: 'category', data: titleLengthBands, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", interval: 0 }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', name: '記事数', minInterval: 1, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
     { name: '社務所だより', type: 'bar', data: titleLengthCounts.news, itemStyle: { color: DASH.red }, barMaxWidth: 28 },
     { name: '神籤草子', type: 'bar', data: titleLengthCounts.col, itemStyle: { color: DASH.gold }, barMaxWidth: 28 }
@@ -4518,9 +4589,14 @@ function reserveChartToolbarSpace(chart) {
 }
 
 function createChartAria(label) {
+  // ECharts公式のaria.enabled + decalで、色だけに頼らない模様と読み上げ説明を付ける。
+  // 数値の代替は直下の洞察・考察と、操作アイコンの数値表が担う。
   return {
-    show: true,
-    description: `${label}。右上の操作アイコンから数値表の確認、PNG画像の保存、初期表示への復元ができます。`
+    enabled: true,
+    decal: { show: true },
+    label: {
+      description: `${label}のグラフ。概要と数値は直下の洞察・考察に記載しています。右上の操作アイコンから数値表の確認、PNG画像の保存、初期表示への復元ができます。`
+    }
   };
 }
 
@@ -4550,6 +4626,8 @@ function adaptiveAxisMax(value) {
 
 function addChartCapabilities(chart, label, options = {}) {
   const { zoom = false, zoomGridBottom = 92, zoomLegendBottom = 5, brush = false, magic = false } = options;
+  const chartDom = chart.getDom?.();
+  if (chartDom) { chartDom.setAttribute('role', 'img'); chartDom.setAttribute('tabindex', '0'); }
   chart.setOption({
     toolbox: createChartToolbox(label, { brush, zoom, magic }),
     aria: createChartAria(label),
@@ -4579,11 +4657,10 @@ function addChartCapabilities(chart, label, options = {}) {
       tooltip: { axisPointer: { type: 'cross' } },
       // スライダー、凡例、プロット領域を互いに干渉しない位置へ分離する。
       grid: { bottom: zoomGridBottom },
-      yAxis: {
-        scale: true,
-        min: adaptiveAxisMin,
-        max: adaptiveAxisMax
-      },
+      // 棒は長さで量を示すため、拡大時もゼロ基線を崩さない。折れ線だけ適応尺度を使う。
+      yAxis: (chart.getOption().series || []).some(series => series.type === 'bar')
+        ? { scale: false, min: 0, max: adaptiveAxisMax }
+        : { scale: true, min: adaptiveAxisMin, max: adaptiveAxisMax },
       dataZoom: [
         {
           type: 'inside',
@@ -4617,7 +4694,7 @@ function addChartCapabilities(chart, label, options = {}) {
             handleStyle: { color: DASH.surface2, borderColor: DASH.ink2, borderWidth: 1.5 },
             moveHandleStyle: { color: DASH.goldDeep, opacity: 1 }
           },
-          textStyle: { color: DASH.muted, fontFamily: dashboardChartFont, fontSize: 12 }
+          textStyle: { color: DASH.muted, fontFamily: dashboardChartFont, fontSize: 14 }
         }
       ]
     };
@@ -4646,8 +4723,8 @@ function setAdvancedOption(chart, id, option) {
   }
 }
 /* ═══════════════════════════════════════════════════════════════════════
-   ADVANCED VIEWS — treemap / sunburst / sankey / boxplot / themeRiver /
-   graph / parallel / radar. Every value is derived from allArticles.
+   ADVANCED VIEWS — treemap / sankey / boxplot / cumulative classes /
+   profile bars / pareto. Every value is derived from allArticles.
    ═══════════════════════════════════════════════════════════════════════ */
 const advancedFont = dashboardChartFont;
 const advancedArticles = allArticles.map(article => {
@@ -4669,7 +4746,7 @@ const advancedArticles = allArticles.map(article => {
 });
 const advancedMediumColors = { '社務所だより': DASH.red, '神籤草子': DASH.gold };
 const advancedLengthBands = ['500字未満', '500〜999字', '1,000〜1,999字', '2,000〜3,999字', '4,000字以上'];
-const advancedFontText = { color: DASH.muted, fontFamily: advancedFont, fontSize: 12 };
+const advancedFontText = { color: DASH.muted, fontFamily: advancedFont, fontSize: 14 };
 const advancedTooltip = {
   backgroundColor: DASH.tooltipBg,
   borderColor: DASH.gold,
@@ -4712,9 +4789,9 @@ setAdvancedOption(chartAdvancedTreemap, 'chart-advanced-treemap', {
   series: [{
     type: 'treemap', data: advancedHierarchy, roam: true, nodeClick: 'zoomToNode',
     breadcrumb: { show: true, height: 22, itemStyle: { color: DASH.surface2, borderColor: DASH.line }, textStyle: advancedFontText },
-    visibleMin: 1, squareRatio: 1.15, leafDepth: 2,
-    label: { show: true, formatter: '{b}\n{c}件', fontFamily: advancedFont, color: DASH.surface, fontSize: 12 },
-    upperLabel: { show: true, height: 24, color: DASH.surface, fontFamily: advancedFont, fontSize: 12 },
+    visibleMin: 1, squareRatio: 1.15, leafDepth: 1,
+    label: { show: true, formatter: '{b}\n{c}件', fontFamily: advancedFont, color: DASH.surface, fontSize: 14 },
+    upperLabel: { show: true, height: 24, color: DASH.surface, fontFamily: advancedFont, fontSize: 14 },
     itemStyle: { borderColor: DASH.surface, borderWidth: 2, gapWidth: 2 },
     levels: [
       { itemStyle: { borderColor: DASH.surface, borderWidth: 3, gapWidth: 3 }, upperLabel: { show: true } },
@@ -4729,20 +4806,27 @@ const sankeyNodeNames = new Set();
 function addSankeyNode(name, label, depth, color) {
   if (sankeyNodeNames.has(name)) return;
   sankeyNodeNames.add(name);
-  sankeyNodes.push({ name, depth, itemStyle: { color }, label: { formatter: label, fontFamily: advancedFont, color: DASH.ink2, fontSize: 12 } });
+  sankeyNodes.push({ name, depth, itemStyle: { color }, label: { formatter: label, fontFamily: advancedFont, color: DASH.ink2, fontSize: 14 } });
 }
 ['社務所だより','神籤草子'].forEach(medium => {
   const mediumId = 'medium:' + medium;
   addSankeyNode(mediumId, medium, 0, advancedMediumColors[medium]);
   const rows = advancedArticles.filter(a => a.mediumLabel === medium);
-  const classifications = [...new Set(rows.map(a => a.classification))];
-  classifications.forEach(classification => {
+  // 分類数が多く全ラベルを並べると重なるため、4本未満の分類は集約する。
+  const classificationCounts = [...new Set(rows.map(a => a.classification))]
+    .map(classification => ({ classification, count: rows.filter(a => a.classification === classification).length }))
+    .sort((a, b) => b.count - a.count || a.classification.localeCompare(b.classification, 'ja'));
+  const sankeyGroups = classificationCounts.filter(row => row.count >= 4)
+    .map(row => ({ label: row.classification, rows: rows.filter(a => a.classification === row.classification) }));
+  const sankeyOtherRows = rows.filter(a => (classificationCounts.find(row => row.classification === a.classification)?.count || 0) < 4);
+  if (sankeyOtherRows.length) sankeyGroups.push({ label: 'その他分類（各4本未満）', rows: sankeyOtherRows });
+  sankeyGroups.forEach(group => {
+    const classification = group.label;
     const classId = 'class:' + medium + ':' + classification;
     addSankeyNode(classId, classification, 1, advancedMediumColors[medium]);
-    const count = rows.filter(a => a.classification === classification).length;
-    sankeyLinks.push({ source: mediumId, target: classId, value: count });
+    sankeyLinks.push({ source: mediumId, target: classId, value: group.rows.length });
     advancedLengthBands.forEach(band => {
-      const bandCount = rows.filter(a => a.classification === classification && a.lengthBand === band).length;
+      const bandCount = group.rows.filter(a => a.lengthBand === band).length;
       if (!bandCount) return;
       const bandId = 'length:' + band;
       addSankeyNode(bandId, band, 2, DASH.muted);
@@ -4763,7 +4847,7 @@ setAdvancedOption(chartAdvancedSankey, 'chart-advanced-sankey', {
     draggable: true, layoutIterations: 48,
     emphasis: { focus: 'adjacency' },
     lineStyle: { color: 'gradient', opacity: 0.36, curveness: 0.5 },
-    label: { fontFamily: advancedFont, fontSize: 12, color: DASH.ink2 },
+    label: { fontFamily: advancedFont, fontSize: 14, color: DASH.ink2 },
     levels: [
       { depth: 0, itemStyle: { color: DASH.red }, lineStyle: { opacity: 0.35 } },
       { depth: 1, itemStyle: { color: DASH.gold }, lineStyle: { opacity: 0.35 } },
@@ -4812,57 +4896,35 @@ setAdvancedOption(chartAdvancedBoxplot, 'chart-advanced-boxplot', {
     itemStyle: { borderWidth: 2 }, boxWidth: ['30%','58%']
   }]
 });
-const themeRiverData = [];
-const themeRiverMonths = sortedMonths.map(month => {
-  const parts = month.match(/\d+/g).map(Number);
-  return String(parts[0]) + '-' + String(parts[1]).padStart(2,'0') + '-01';
-});
-sortedMonths.forEach((month, index) => {
-  ['社務所だより','神籤草子'].forEach(medium => {
-    const value = advancedArticles.filter(a=>a.month===month && a.mediumLabel===medium).length;
-    themeRiverData.push([themeRiverMonths[index], value, medium]);
+// 累積分類数。各月末までに一度でも使われた分類種類数を媒体別に数える。
+const cumulativeClassSeries = ['news', 'col'].map(type => sortedMonths.map((month, monthIndex) => {
+  const seen = new Set();
+  advancedArticles.forEach(article => {
+    if (article.type !== type) return;
+    if (sortedMonths.indexOf(article.month) <= monthIndex) seen.add(article.classification);
   });
-});
-const chartAdvancedThemeRiver = createAdvancedChart('chart-advanced-themeriver');
-setAdvancedOption(chartAdvancedThemeRiver, 'chart-advanced-themeriver', {
+  return seen.size;
+}));
+const chartAdvancedCumulativeClasses = createAdvancedChart('chart-advanced-cumulative-classes');
+setAdvancedOption(chartAdvancedCumulativeClasses, 'chart-advanced-cumulative-classes', {
   textStyle: { fontFamily: advancedFont },
-  tooltip: { ...advancedTooltip, trigger: 'axis' },
-  legend: { data: ['社務所だより','神籤草子'], bottom: 0, textStyle: advancedFontText },
-  singleAxis: {
-    type: 'time', min: themeRiverMonths[0], max: themeRiverMonths[themeRiverMonths.length-1],
-    boundaryGap: false, top: 42, bottom: 42,
-    axisLabel: { ...advancedFontText, rotate: 20, formatter: value => {
-      const date = new Date(value);
-      return (date.getMonth()+1) + '月';
-    }},
-    axisLine: { lineStyle: { color: DASH.line } }, axisTick: { show: false }
-  },
-  series: [{
-    type: 'themeRiver', data: themeRiverData, emphasis: { itemStyle: { shadowBlur: 18, shadowColor: DASH.redA25 } },
-    label: { show: false }, itemStyle: { opacity: .86 }
-  }]
-});
-const parallelRows = advancedArticles.map(a => [a.id, a.chars, a.dayOffset, a.type==='news'?'ニュース':'コラム']);
-const chartAdvancedParallel = createAdvancedChart('chart-advanced-parallel', 'canvas');
-setAdvancedOption(chartAdvancedParallel, 'chart-advanced-parallel', {
-  textStyle: { fontFamily: advancedFont },
-  tooltip: { ...advancedTooltip, trigger: 'item', confine: true, formatter: p => {
-    const row = p.data;
-    const article = advancedArticles.find(a=>a.id===row[0] && a.type===(row[3]==='ニュース'?'news':'col'));
-    return article ? '<strong>#' + article.id + ' ' + article.title.slice(0,34) + '</strong><br>媒体: ' + article.mediumLabel + '<br>文字数: ' + article.chars.toLocaleString() + '字<br>公開日: ' + article.date.toLocaleDateString('ja-JP') : '';
+  tooltip: { ...advancedTooltip, trigger: 'axis', axisPointer: { type: 'line' }, formatter: params => {
+    const rows = Array.isArray(params) ? params : [params];
+    return '<strong>' + (rows[0]?.axisValueLabel || '') + '末</strong><br>'
+      + rows.map(p => p.marker + p.seriesName + ': ' + p.value + '種類').join('<br>');
   }},
-  parallel: { left: 48, right: 35, top: 55, bottom: 38 },
-  parallelAxis: [
-    { dim: 0, name: '記事ID', type: 'value', min: Math.min(...parallelRows.map(r=>r[0])), max: Math.max(...parallelRows.map(r=>r[0])), nameTextStyle: advancedFontText, axisLabel: advancedFontText },
-    { dim: 1, name: '文字数', type: 'value', min: 0, nameTextStyle: advancedFontText, axisLabel: advancedFontText },
-    { dim: 2, name: '期間内の日数', type: 'value', min: 0, max: activeDayCount, nameTextStyle: advancedFontText, axisLabel: advancedFontText },
-    { dim: 3, name: '媒体', type: 'category', data: ['ニュース','コラム'], nameTextStyle: advancedFontText, axisLabel: advancedFontText }
-  ],
+  legend: { data: ['ニュースのタグ', 'コラムのカテゴリ'], bottom: 0, textStyle: advancedFontText },
+  grid: { left: 58, right: 28, top: 48, bottom: 86, containLabel: true },
+  xAxis: { type: 'category', data: sortedMonths, boundaryGap: false, axisLabel: { ...advancedFontText, rotate: 28, hideOverlap: true }, axisLine: { lineStyle: { color: DASH.line } } },
+  yAxis: { type: 'value', min: 0, name: '累積分類数', axisLabel: advancedFontText, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   series: [
-    { name: '社務所だより', type: 'parallel', data: parallelRows.filter(r=>r[3]==='ニュース'), lineStyle: { color: DASH.red, opacity: .18, width: 1.2 }, smooth: false },
-    { name: '神籤草子', type: 'parallel', data: parallelRows.filter(r=>r[3]==='コラム'), lineStyle: { color: DASH.gold, opacity: .24, width: 1.2 }, smooth: false }
+    { name: 'ニュースのタグ', type: 'line', step: 'end', data: cumulativeClassSeries[0], symbol: 'circle', symbolSize: 8, itemStyle: { color: DASH.red }, lineStyle: { color: DASH.red, width: 2.6 },
+      endLabel: { show: true, color: DASH.ink2, fontFamily: advancedFont, fontSize: 14, formatter: p => p.value + '種類' } },
+    { name: 'コラムのカテゴリ', type: 'line', step: 'end', data: cumulativeClassSeries[1], symbol: 'diamond', symbolSize: 9, itemStyle: { color: DASH.gold }, lineStyle: { color: DASH.gold, width: 2.6, type: 'dashed' },
+      endLabel: { show: true, color: DASH.ink2, fontFamily: advancedFont, fontSize: 14, formatter: p => p.value + '種類' } }
   ]
 });
+
 function advancedMedian(values) {
   const sorted = [...values].sort((a,b)=>a-b);
   return sorted.length ? advancedQuantile(sorted,.5) : 0;
@@ -4884,27 +4946,33 @@ const colMetrics = advancedMetricRows('col');
 const metricKeys = ['count','average','median','max','classes','months'];
 const metricLabels = ['記事数','平均文字数','中央値','最大文字数','分類数','活動月数'];
 const metricMaxima = metricKeys.map(key=>Math.max(newsMetrics[key],colMetrics[key])||1);
-const radarSeries = [
-  { name: '社務所だより', value: metricKeys.map((key,i)=>Math.round(newsMetrics[key]/metricMaxima[i]*100)), itemStyle: { color: DASH.red }, lineStyle: { color: DASH.red, width: 2 }, areaStyle: { color: DASH.redA15 } },
-  { name: '神籤草子', value: metricKeys.map((key,i)=>Math.round(colMetrics[key]/metricMaxima[i]*100)), itemStyle: { color: DASH.gold }, lineStyle: { color: DASH.gold, width: 2 }, areaStyle: { color: DASH.redA15 } }
-];
-const chartAdvancedRadar = createAdvancedChart('chart-advanced-radar');
-setAdvancedOption(chartAdvancedRadar, 'chart-advanced-radar', {
+const profileRelative = metrics => metricKeys.map((key, i) => Math.round(metrics[key] / metricMaxima[i] * 100));
+const profileActual = (metrics, index) => Math.round(metrics[metricKeys[index]]).toLocaleString()
+  + (index === 0 ? '件' : index === 4 ? '分類' : index === 5 ? 'か月' : '字');
+const chartAdvancedProfile = createAdvancedChart('chart-advanced-profile');
+setAdvancedOption(chartAdvancedProfile, 'chart-advanced-profile', {
   textStyle: { fontFamily: advancedFont },
-  tooltip: { ...advancedTooltip, trigger: 'item', formatter: p => {
-    const metric = p.data.name==='社務所だより'?newsMetrics:colMetrics;
-    return '<strong>'+p.data.name+'</strong><br>'+metricLabels.map((label,i)=>label+': '+Math.round(metric[metricKeys[i]]).toLocaleString()+(i===0?'件':i===4?'分類':i===5?'か月':'字')).join('<br>');
+  tooltip: { ...advancedTooltip, trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => {
+    const rows = Array.isArray(params) ? params : [params];
+    const index = rows[0]?.dataIndex ?? 0;
+    return '<strong>' + metricLabels[index] + '</strong><br>'
+      + rows.map(p => p.marker + p.seriesName + ': ' + profileActual(p.seriesIndex === 0 ? newsMetrics : colMetrics, index)
+          + '（相対値' + p.value + '）').join('<br>');
   }},
-  legend: { data: ['社務所だより','神籤草子'], bottom: 0, textStyle: advancedFontText },
-  radar: {
-    center: ['50%','49%'], radius: '66%',
-    indicator: metricLabels.map(name=>({ name, max: 100 })),
-    axisName: { color: DASH.ink2, fontFamily: advancedFont, fontSize: 12 },
-    splitArea: { areaStyle: { color: [DASH.surface,DASH.surface2] } },
-    splitLine: { lineStyle: { color: DASH.line } },
-    axisLine: { lineStyle: { color: DASH.line } }
-  },
-  series: [{ type: 'radar', data: radarSeries }]
+  legend: { data: ['社務所だより', '神籤草子'], bottom: 0, textStyle: advancedFontText },
+  grid: { left: 118, right: 132, top: 48, bottom: 72, containLabel: true },
+  xAxis: { type: 'value', min: 0, max: 100, name: '相対値（大きい方=100）', axisLabel: advancedFontText, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  yAxis: { type: 'category', inverse: true, data: metricLabels, axisLabel: { ...advancedFontText, hideOverlap: false }, axisLine: { lineStyle: { color: DASH.line } } },
+  series: [
+    { name: '社務所だより', type: 'bar', data: profileRelative(newsMetrics), itemStyle: { color: DASH.red }, barMaxWidth: 16,
+      label: { show: true, position: 'right', color: DASH.ink2, fontFamily: advancedFont, fontSize: 14,
+        formatter: p => p.value + '（' + profileActual(newsMetrics, p.dataIndex) + '）' },
+      labelLayout: { hideOverlap: true } },
+    { name: '神籤草子', type: 'bar', data: profileRelative(colMetrics), itemStyle: { color: DASH.gold }, barMaxWidth: 16,
+      label: { show: true, position: 'right', color: DASH.ink2, fontFamily: advancedFont, fontSize: 14,
+        formatter: p => p.value + '（' + profileActual(colMetrics, p.dataIndex) + '）' },
+      labelLayout: { hideOverlap: true } }
+  ]
 });
 
 const paretoCounts = [...advancedCounts.entries()].map(([key,value])=>({key,value}))
@@ -4914,26 +4982,40 @@ if(paretoCounts.length>11) paretoTop.push({key:'その他',value:paretoCounts.sl
 const paretoTotal = paretoTop.reduce((sum,row)=>sum+row.value,0)||1;
 let paretoRunning = 0;
 const paretoFullLabels = paretoTop.map(row => row.key.replace('社務所だより::','ニュース・').replace('神籤草子::','コラム・'));
-const paretoLabels = paretoFullLabels.map(full => full.length > 13 ? full.slice(0, 12) + '…' : full);
 const paretoValues = paretoTop.map(row=>row.value);
 const paretoPercent = paretoValues.map(value=>{paretoRunning+=value;return Math.round(paretoRunning/paretoTotal*1000)/10;});
 const chartAdvancedPareto = createAdvancedChart('chart-advanced-pareto');
 setAdvancedOption(chartAdvancedPareto, 'chart-advanced-pareto', {
   textStyle: { fontFamily: advancedFont },
-  tooltip: { ...advancedTooltip, trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => {
-    const i=params[0].dataIndex;
-    return '<strong>'+paretoFullLabels[i]+'</strong><br>記事数: '+paretoValues[i]+'件<br>累積構成比: '+paretoPercent[i]+'%';
+  tooltip: { ...advancedTooltip, trigger: 'item', formatter: p => {
+    const i = p.dataIndex;
+    return '<strong>' + paretoFullLabels[i] + '</strong><br>記事数: ' + paretoValues[i] + '件<br>累積構成比: ' + paretoPercent[i] + '%';
   }},
-  legend: { data: ['記事数','累積構成比'], bottom: 0, textStyle: advancedFontText },
-  grid: { left: 58, right: 72, top: 58, bottom: 128, containLabel: true },
-  xAxis: { type: 'category', data: paretoLabels, axisLabel: { ...advancedFontText, rotate: 38, interval: 0, fontSize: 12, margin: 18, hideOverlap: true }, axisTick: { alignWithLabel: true } },
-  yAxis: [
-    { type: 'value', name: '記事数', min: 0, axisLabel: advancedFontText, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
-    { type: 'value', name: '累積比率', min: 0, max: 100, axisLabel: { ...advancedFontText, formatter: '{value}%' }, splitLine: { show: false } }
-  ],
+  legend: { data: ['社務所だより', '神籤草子', 'その他分類'], bottom: 0, textStyle: advancedFontText },
+  grid: { left: 176, right: 118, top: 48, bottom: 72, containLabel: true },
+  xAxis: { type: 'value', min: 0, name: '記事数', axisLabel: advancedFontText, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  yAxis: { type: 'category', inverse: true, data: paretoFullLabels,
+    axisLabel: { ...advancedFontText, width: 168, overflow: 'break', hideOverlap: false },
+    axisLine: { lineStyle: { color: DASH.line } } },
   series: [
-    { name: '記事数', type: 'bar', data: paretoValues, barMaxWidth: 34, itemStyle: { color: DASH.gold, borderRadius: [4,4,0,0] }, label: { show: true, position: 'top', color: DASH.muted, fontFamily: advancedFont, fontSize: 12 } },
-    { name: '累積構成比', type: 'line', yAxisIndex: 1, data: paretoPercent, smooth: false, symbol: 'circle', symbolSize: 7, lineStyle: { color: DASH.red, width: 3 }, itemStyle: { color: DASH.red }, label: { show: true, position: 'top', color: DASH.red, fontFamily: advancedFont, fontSize: 12, formatter: '{c}%' } }
+    { name: '社務所だより', type: 'bar', stack: 'pareto', barMaxWidth: 18,
+      data: paretoTop.map(row => row.key.startsWith('社務所だより::') ? row.value : null),
+      itemStyle: { color: DASH.red },
+      label: { show: true, position: 'right', color: DASH.ink2, fontFamily: advancedFont, fontSize: 14,
+        formatter: p => paretoValues[p.dataIndex] + '件・累積' + paretoPercent[p.dataIndex] + '%' },
+      labelLayout: { hideOverlap: true } },
+    { name: '神籤草子', type: 'bar', stack: 'pareto', barMaxWidth: 18,
+      data: paretoTop.map(row => row.key.startsWith('神籤草子::') ? row.value : null),
+      itemStyle: { color: DASH.gold },
+      label: { show: true, position: 'right', color: DASH.ink2, fontFamily: advancedFont, fontSize: 14,
+        formatter: p => paretoValues[p.dataIndex] + '件・累積' + paretoPercent[p.dataIndex] + '%' },
+      labelLayout: { hideOverlap: true } },
+    { name: 'その他分類', type: 'bar', stack: 'pareto', barMaxWidth: 18,
+      data: paretoTop.map(row => row.key === 'その他' ? row.value : null),
+      itemStyle: { color: DASH.muted },
+      label: { show: true, position: 'right', color: DASH.ink2, fontFamily: advancedFont, fontSize: 14,
+        formatter: p => paretoValues[p.dataIndex] + '件・累積' + paretoPercent[p.dataIndex] + '%' },
+      labelLayout: { hideOverlap: true } }
   ]
 });
 const lengthBandCounts={
@@ -4945,8 +5027,8 @@ setAdvancedOption(chartAdvancedLengthBand,'chart-advanced-lengthband',{
   textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'shadow'}},
   legend:{data:['社務所だより','神籤草子'],bottom:5,textStyle:advancedFontText},
   grid:{left:64,right:28,top:52,bottom:90,containLabel:true},
-  xAxis:{type:'category',data:advancedLengthBands,axisLabel:{...advancedFontText,fontSize: 12,rotate:18,interval:0,hideOverlap:true},axisTick:{alignWithLabel:true}},
-  yAxis:{type:'value',name:'記事数',min:0,axisLabel:{...advancedFontText,fontSize: 12},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
+  xAxis:{type:'category',data:advancedLengthBands,axisLabel:{...advancedFontText,fontSize: 14,rotate:18,interval:0,hideOverlap:true},axisTick:{alignWithLabel:true}},
+  yAxis:{type:'value',name:'記事数',min:0,axisLabel:{...advancedFontText,fontSize: 14},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
   series:[
     {name:'社務所だより',type:'bar',data:lengthBandCounts.news,barMaxWidth:42,itemStyle:{color:DASH.red,borderRadius:[4,4,0,0]}},
     {name:'神籤草子',type:'bar',data:lengthBandCounts.col,barMaxWidth:42,itemStyle:{color:DASH.gold,borderRadius:[4,4,0,0]}}
@@ -4965,10 +5047,10 @@ setAdvancedOption(chartAdvancedWeekdayMonthHeatmap,'chart-advanced-weekday-month
  textStyle:{fontFamily:advancedFont},
  tooltip:{...advancedTooltip,trigger:'item',formatter:p=>p.data?'<strong>'+sortedMonths[p.data[0]]+'</strong><br>'+weekdayLabels[p.data[1]]+'<br>公開記事: '+p.data[2]+'件':''},
  grid:{left:86,right:42,top:28,bottom:86,containLabel:true},
- xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 12,rotate:28,interval:0,hideOverlap:true}},
- yAxis:{type:'category',data:weekdayLabels,axisLabel:{...advancedFontText,fontSize: 12},splitArea:{show:true}},
+ xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 14,rotate:28,interval:0,hideOverlap:true}},
+ yAxis:{type:'category',data:weekdayLabels,axisLabel:{...advancedFontText,fontSize: 14},splitArea:{show:true}},
  visualMap:{min:0,max:weekdayMonthMax,calculable:true,orient:'horizontal',left:'center',bottom:8,inRange:{color:[DASH.surface2,DASH.goldLight,DASH.red]},textStyle:advancedFontText},
- series:[{type:'heatmap',data:weekdayMonthHeatData,emphasis:{itemStyle:{borderColor:DASH.ink2,borderWidth:1.5}},label:{show:true,formatter:p=>p.data[2]||'',color:DASH.ink2,fontSize: 12}}]
+ series:[{type:'heatmap',data:weekdayMonthHeatData,emphasis:{itemStyle:{borderColor:DASH.ink2,borderWidth:1.5}},label:{show:true,formatter:p=>p.data[2]||'',color:DASH.ink2,fontSize: 14}}]
 });
 /* ── Monthly median title length. ── */
 const titleMonthlyMedian=type=>sortedMonths.map(month=>{
@@ -4980,7 +5062,7 @@ setAdvancedOption(chartAdvancedTitleMonthlyMedian,'chart-advanced-title-monthly-
  textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis'},
  legend:{data:['社務所だより','神籤草子'],bottom:5,textStyle:advancedFontText},
  grid:{left:72,right:30,top:42,bottom:88,containLabel:true},
- xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 12,rotate:28,interval:0,hideOverlap:true}},
+ xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 14,rotate:28,interval:0,hideOverlap:true}},
  yAxis:{type:'value',min:0,name:'タイトル文字数（中央値）',axisLabel:{...advancedFontText,formatter:v=>v+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
  series:[
   {name:'社務所だより',type:'line',data:titleMonthlyMedian('news'),connectNulls:false,smooth:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.red,width:2.6},itemStyle:{color:DASH.red}},
@@ -5002,7 +5084,7 @@ setAdvancedOption(chartAdvancedWeekdayBoxplot,'chart-advanced-weekday-boxplot',{
  }},
  legend:{data:['社務所だより','神籤草子'],bottom:5,textStyle:advancedFontText},
  grid:{left:78,right:30,top:42,bottom:82,containLabel:true},
- xAxis:{type:'category',data:weekdayLabels,axisLabel:{...advancedFontText,fontSize: 12}},
+ xAxis:{type:'category',data:weekdayLabels,axisLabel:{...advancedFontText,fontSize: 14}},
  yAxis:{type:'value',min:0,name:'本文文字数',axisLabel:{...advancedFontText,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
  series:[
   {name:'社務所だより',type:'boxplot',data:weekdayBoxStats('news'),itemStyle:{color:DASH.redA12,borderColor:DASH.red,borderWidth:2},boxWidth:['28%','44%']},
@@ -5016,8 +5098,8 @@ setAdvancedOption(chartAdvancedDateScatter,'chart-advanced-date-scatter',{
   tooltip:{...advancedTooltip,trigger:'item',formatter:p=>{const a=p.data.article;return a?'<strong>'+a.title+'</strong><br>媒体: '+a.mediumLabel+'<br>公開日: '+a.date.toLocaleDateString('ja-JP')+'<br>文字数: '+a.chars.toLocaleString()+'字':'';}},
   legend:{data:['社務所だより','神籤草子'],bottom:5,textStyle:advancedFontText},
   grid:{left:72,right:32,top:52,bottom:78,containLabel:true},
-  xAxis:{type:'time',name:'公開日',nameLocation:'middle',nameGap:42,axisLabel:{...advancedFontText,fontSize: 12,hideOverlap:true,formatter:v=>{const d=new Date(v);return d.getFullYear()+'/'+(d.getMonth()+1);}},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
-  yAxis:{type:'value',name:'文字数',min:0,axisLabel:{...advancedFontText,fontSize: 12},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
+  xAxis:{type:'time',name:'公開日',nameLocation:'middle',nameGap:42,axisLabel:{...advancedFontText,fontSize: 14,hideOverlap:true,formatter:v=>{const d=new Date(v);return d.getFullYear()+'/'+(d.getMonth()+1);}},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
+  yAxis:{type:'value',name:'文字数',min:0,axisLabel:{...advancedFontText,fontSize: 14},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},
   series:[
     {name:'社務所だより',type:'scatter',data:advancedArticles.filter(a=>a.type==='news').map(a=>({value:[a.date.getTime(),a.chars],article:a})),symbolSize:13,itemStyle:{color:DASH.red,opacity:.76,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}},
     {name:'神籤草子',type:'scatter',data:advancedArticles.filter(a=>a.type==='col').map(a=>({value:[a.date.getTime(),a.chars],article:a})),symbolSize:13,itemStyle:{color:DASH.gold,opacity:.82,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}}
@@ -5041,21 +5123,21 @@ setAdvancedOption(chartAdvancedRolling,'chart-advanced-rolling',{
     ...advancedTooltip,trigger:'axis',axisPointer:{type:'line',lineStyle:{color:DASH.gold,width:1.2,type:'dashed'}},
     valueFormatter:value=>Number.isFinite(Number(value))?Number(value).toFixed(2)+' 本/日':'—'
   },
-  legend:{data:['ニュース','コラム','合計'],bottom:5,itemWidth:12,itemHeight:8,itemGap:18,textStyle:{...advancedFontText,color:DASH.ink2,fontSize: 12}},
+  legend:{data:['ニュース','コラム','合計'],bottom:5,itemWidth:12,itemHeight:8,itemGap:18,textStyle:{...advancedFontText,color:DASH.ink2,fontSize: 14}},
   grid:{left:70,right:34,top:58,bottom:94,containLabel:true},
   xAxis:{
     type:'category',data:timelineDateKeys,boundaryGap:false,
-    axisLabel:{...advancedFontText,color:DASH.muted,fontSize: 12,hideOverlap:true,margin:13,formatter:v=>{const d=new Date(v+'T00:00:00');return(d.getMonth()+1)+'/'+d.getDate();}},
+    axisLabel:{...advancedFontText,color:DASH.muted,fontSize: 14,hideOverlap:true,margin:13,formatter:v=>{const d=new Date(v+'T00:00:00');return(d.getMonth()+1)+'/'+d.getDate();}},
     axisLine:{lineStyle:{color:DASH.line}},axisTick:{show:false},splitLine:{show:false}
   },
   yAxis:{
     type:'value',min:0,minInterval:.1,name:'1日あたりの記事数',nameTextStyle:{...advancedFontText,color:DASH.muted,padding:[0,0,8,0]},
-    axisLabel:{...advancedFontText,color:DASH.muted,fontSize: 12},axisLine:{show:false},axisTick:{show:false},
+    axisLabel:{...advancedFontText,color:DASH.muted,fontSize: 14},axisLine:{show:false},axisTick:{show:false},
     splitLine:{lineStyle:{color:DASH.line,type:'dashed',width:1}}
   },
   dataZoom:[
     {type:'inside',filterMode:'none',zoomOnMouseWheel:true,moveOnMouseMove:true},
-    {type:'slider',height:16,bottom:34,borderColor:'transparent',backgroundColor:DASH.surface2,fillerColor:DASH.redA14,handleStyle:{color:DASH.red,borderColor:DASH.red},textStyle:{...advancedFontText,color:DASH.muted,fontSize: 12},dataBackground:{lineStyle:{color:DASH.line},areaStyle:{color:DASH.line}},selectedDataBackground:{lineStyle:{color:DASH.red},areaStyle:{color:DASH.redA18}}}
+    {type:'slider',height:16,bottom:34,borderColor:'transparent',backgroundColor:DASH.surface2,fillerColor:DASH.redA14,handleStyle:{color:DASH.red,borderColor:DASH.red},textStyle:{...advancedFontText,color:DASH.muted,fontSize: 14},dataBackground:{lineStyle:{color:DASH.line},areaStyle:{color:DASH.line}},selectedDataBackground:{lineStyle:{color:DASH.red},areaStyle:{color:DASH.redA18}}}
   ],
   series:[
     {name:'ニュース',type:'line',data:rollingNews,showSymbol:false,symbol:'circle',symbolSize:6,smooth:.24,connectNulls:false,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red},areaStyle:{color:DASH.inkA045},emphasis:{focus:'series',scale:1.15,lineStyle:{width:3.8}}},
@@ -5068,37 +5150,37 @@ const activePublicationDates=[...new Set(advancedArticles.map(a=>calendarDateKey
 const maxRollingCharDay=Math.max(...advancedArticles.map(a=>a.dayOffset)),rollingCharSeries={news:[],col:[]};
 for(let day=0;day<=maxRollingCharDay;day++){for(const type of ['news','col']){const rows=advancedArticles.filter(a=>a.type===type&&a.dayOffset<=day&&a.dayOffset>=day-29);const avg=rows.length?Math.round(rows.reduce((sum,a)=>sum+a.chars,0)/rows.length):null;rollingCharSeries[type].push([firstArticleDate.getTime()+day*86400000,avg]);}}
 const chartAdvancedRollingChars=createAdvancedChart('chart-advanced-rolling-chars','canvas');
-setAdvancedOption(chartAdvancedRollingChars,'chart-advanced-rolling-chars',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'cross'},formatter:items=>{const d=new Date(items[0].axisValue);return '<strong>'+d.toLocaleDateString('ja-JP')+'</strong><br>'+items.map(item=>item.marker+item.seriesName+': '+(item.value[1]==null?'該当なし':Number(item.value[1]).toLocaleString()+'字')).join('<br>');}},legend:{data:['ニュース・平均本文文字数','コラム・平均本文文字数'],bottom:5,textStyle:advancedFontText},grid:{left:82,right:30,top:52,bottom:78,containLabel:true},xAxis:{type:'time',name:'対象日の直近30日間',axisLabel:{...advancedFontText,fontSize: 12,hideOverlap:true,formatter:v=>{const d=new Date(v);return (d.getMonth()+1)+'/'+d.getDate();}},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},yAxis:{type:'value',min:0,name:'平均本文文字数',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},series:[{name:'ニュース・平均本文文字数',type:'line',data:rollingCharSeries.news,showSymbol:false,connectNulls:false,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム・平均本文文字数',type:'line',data:rollingCharSeries.col,showSymbol:false,connectNulls:false,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
+setAdvancedOption(chartAdvancedRollingChars,'chart-advanced-rolling-chars',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'cross'},formatter:items=>{const d=new Date(items[0].axisValue);return '<strong>'+d.toLocaleDateString('ja-JP')+'</strong><br>'+items.map(item=>item.marker+item.seriesName+': '+(item.value[1]==null?'該当なし':Number(item.value[1]).toLocaleString()+'字')).join('<br>');}},legend:{data:['ニュース・平均本文文字数','コラム・平均本文文字数'],bottom:5,textStyle:advancedFontText},grid:{left:82,right:30,top:52,bottom:78,containLabel:true},xAxis:{type:'time',name:'対象日の直近30日間',axisLabel:{...advancedFontText,fontSize: 14,hideOverlap:true,formatter:v=>{const d=new Date(v);return (d.getMonth()+1)+'/'+d.getDate();}},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},yAxis:{type:'value',min:0,name:'平均本文文字数',axisLabel:{...advancedFontText,fontSize: 14,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},series:[{name:'ニュース・平均本文文字数',type:'line',data:rollingCharSeries.news,showSymbol:false,connectNulls:false,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム・平均本文文字数',type:'line',data:rollingCharSeries.col,showSymbol:false,connectNulls:false,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
 
 const publicationGaps=[];
 for(let i=1;i<activePublicationDates.length;i++){const p=activePublicationDates[i-1].split('-').map(Number),n=activePublicationDates[i].split('-').map(Number);publicationGaps.push((Date.UTC(n[0],n[1]-1,n[2])-Date.UTC(p[0],p[1]-1,p[2]))/86400000);}
 const gapBands=['1日','2日','3〜4日','5〜7日','8〜14日','15日以上'],gapCounts=[0,0,0,0,0,0];
 publicationGaps.forEach(g=>gapCounts[g===1?0:g===2?1:g<=4?2:g<=7?3:g<=14?4:5]++);
 const chartAdvancedGap=createAdvancedChart('chart-advanced-gap');
-setAdvancedOption(chartAdvancedGap,'chart-advanced-gap',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:72,right:28,top:48,bottom:76,containLabel:true},xAxis:{type:'category',data:gapBands,axisLabel:{...advancedFontText,fontSize:12,interval:0}},yAxis:{type:'value',min:0,name:'日付間隔の回数',axisLabel:{...advancedFontText,fontSize: 12},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{type:'bar',data:gapCounts,barMaxWidth:54,itemStyle:{color:DASH.ink2,borderRadius:[5,5,0,0]},label:{show:true,position:'top',color:DASH.ink2,fontFamily:advancedFont,fontSize: 12}}]});
+setAdvancedOption(chartAdvancedGap,'chart-advanced-gap',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'shadow'}},grid:{left:72,right:28,top:48,bottom:76,containLabel:true},xAxis:{type:'category',data:gapBands,axisLabel:{...advancedFontText,fontSize: 14,interval:0}},yAxis:{type:'value',min:0,name:'日付間隔の回数',axisLabel:{...advancedFontText,fontSize: 14},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{type:'bar',data:gapCounts,barMaxWidth:54,itemStyle:{color:DASH.ink2,borderRadius:[5,5,0,0]},label:{show:true,position:'top',color:DASH.ink2,fontFamily:advancedFont,fontSize: 14}}]});
 
 function medianOf(values){const a=values.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return null;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
 const monthlyMedianNews=sortedMonths.map(m=>medianOf(advancedArticles.filter(a=>a.type==='news'&&a.month===m).map(a=>a.chars)));
 const monthlyMedianCol=sortedMonths.map(m=>medianOf(advancedArticles.filter(a=>a.type==='col'&&a.month===m).map(a=>a.chars)));
 const chartAdvancedMedian=createAdvancedChart('chart-advanced-median');
-setAdvancedOption(chartAdvancedMedian,'chart-advanced-median',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',formatter:p=>p.map(x=>x.seriesName+': '+(x.value==null?'該当なし':Number(x.value).toLocaleString()+'字')).join('<br>')},legend:{data:['ニュース中央値','コラム中央値'],bottom:4,textStyle:advancedFontText},grid:{left:76,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 12,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'文字数（中央値）',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>Number(v).toLocaleString()},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュース中央値',type:'line',data:monthlyMedianNews,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム中央値',type:'line',data:monthlyMedianCol,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
+setAdvancedOption(chartAdvancedMedian,'chart-advanced-median',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',formatter:p=>p.map(x=>x.seriesName+': '+(x.value==null?'該当なし':Number(x.value).toLocaleString()+'字')).join('<br>')},legend:{data:['ニュース中央値','コラム中央値'],bottom:4,textStyle:advancedFontText},grid:{left:76,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 14,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'文字数（中央値）',axisLabel:{...advancedFontText,fontSize: 14,formatter:v=>Number(v).toLocaleString()},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュース中央値',type:'line',data:monthlyMedianNews,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム中央値',type:'line',data:monthlyMedianCol,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
 
 const monthlyUpperQuartile=type=>sortedMonths.map(month=>{const values=advancedArticles.filter(a=>a.type===type&&a.month===month).map(a=>a.chars).filter(Number.isFinite).sort((x,y)=>x-y);return values.length>=4?Math.round(advancedQuantile(values,.75)):null;});
 const chartAdvancedUpperQuartile=createAdvancedChart('chart-advanced-upper-quartile');
-setAdvancedOption(chartAdvancedUpperQuartile,'chart-advanced-upper-quartile',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',formatter:items=>items.map(item=>item.seriesName+': '+(item.value==null?'対象4件未満':Number(item.value).toLocaleString()+'字')).join('<br>')},legend:{data:['ニュース・第3四分位','コラム・第3四分位'],bottom:4,textStyle:advancedFontText},grid:{left:82,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 12,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'本文文字数・第3四分位',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},series:[{name:'ニュース・第3四分位',type:'line',data:monthlyUpperQuartile('news'),connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム・第3四分位',type:'line',data:monthlyUpperQuartile('col'),connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
+setAdvancedOption(chartAdvancedUpperQuartile,'chart-advanced-upper-quartile',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',formatter:items=>items.map(item=>item.seriesName+': '+(item.value==null?'対象4件未満':Number(item.value).toLocaleString()+'字')).join('<br>')},legend:{data:['ニュース・第3四分位','コラム・第3四分位'],bottom:4,textStyle:advancedFontText},grid:{left:82,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 14,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'本文文字数・第3四分位',axisLabel:{...advancedFontText,fontSize: 14,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},series:[{name:'ニュース・第3四分位',type:'line',data:monthlyUpperQuartile('news'),connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム・第3四分位',type:'line',data:monthlyUpperQuartile('col'),connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
 
 const monthlyBreadth={news:[],col:[]};
 sortedMonths.forEach(m=>{for(const type of ['news','col'])monthlyBreadth[type].push(new Set(advancedArticles.filter(a=>a.type===type&&a.month===m).map(a=>a.classification).filter(Boolean)).size);});
 const chartAdvancedBreadth=createAdvancedChart('chart-advanced-breadth');
-setAdvancedOption(chartAdvancedBreadth,'chart-advanced-breadth',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'shadow'}},legend:{data:['ニュースの分類数','コラムの分類数'],bottom:4,textStyle:advancedFontText},grid:{left:76,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 12,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'月内の異なる分類数',minInterval:1,axisLabel:{...advancedFontText,fontSize: 12},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュースの分類数',type:'bar',data:monthlyBreadth.news,barMaxWidth:28,itemStyle:{color:DASH.red,borderRadius:[3,3,0,0]}},{name:'コラムの分類数',type:'bar',data:monthlyBreadth.col,barMaxWidth:28,itemStyle:{color:DASH.gold,borderRadius:[3,3,0,0]}}]});
+setAdvancedOption(chartAdvancedBreadth,'chart-advanced-breadth',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'shadow'}},legend:{data:['ニュースの分類数','コラムの分類数'],bottom:4,textStyle:advancedFontText},grid:{left:76,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 14,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'月内の異なる分類数',minInterval:1,axisLabel:{...advancedFontText,fontSize: 14},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュースの分類数',type:'bar',data:monthlyBreadth.news,barMaxWidth:28,itemStyle:{color:DASH.red,borderRadius:[3,3,0,0]}},{name:'コラムの分類数',type:'bar',data:monthlyBreadth.col,barMaxWidth:28,itemStyle:{color:DASH.gold,borderRadius:[3,3,0,0]}}]});
 
 
 const monthlyActiveDays={news:[],col:[]},monthlyPostsPerActiveDay={news:[],col:[]};
 sortedMonths.forEach(month=>{for(const type of ['news','col']){const rows=advancedArticles.filter(a=>a.type===type&&a.month===month);const days=new Set(rows.map(a=>calendarDateKey(a.date))).size;monthlyActiveDays[type].push(days);monthlyPostsPerActiveDay[type].push(days?Math.round(rows.length/days*100)/100:null);}});
 const chartAdvancedActiveDays=createAdvancedChart('chart-advanced-active-days');
-setAdvancedOption(chartAdvancedActiveDays,'chart-advanced-active-days',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'shadow'}},legend:{data:['ニュース','コラム'],bottom:4,textStyle:advancedFontText},grid:{left:76,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 12,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'月内の活動日数',minInterval:1,axisLabel:{...advancedFontText,fontSize: 12},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュース',type:'bar',data:monthlyActiveDays.news,barMaxWidth:28,itemStyle:{color:DASH.red,borderRadius:[3,3,0,0]}},{name:'コラム',type:'bar',data:monthlyActiveDays.col,barMaxWidth:28,itemStyle:{color:DASH.gold,borderRadius:[3,3,0,0]}}]});
+setAdvancedOption(chartAdvancedActiveDays,'chart-advanced-active-days',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',axisPointer:{type:'shadow'}},legend:{data:['ニュース','コラム'],bottom:4,textStyle:advancedFontText},grid:{left:76,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 14,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'月内の活動日数',minInterval:1,axisLabel:{...advancedFontText,fontSize: 14},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュース',type:'bar',data:monthlyActiveDays.news,barMaxWidth:28,itemStyle:{color:DASH.red,borderRadius:[3,3,0,0]}},{name:'コラム',type:'bar',data:monthlyActiveDays.col,barMaxWidth:28,itemStyle:{color:DASH.gold,borderRadius:[3,3,0,0]}}]});
 const chartAdvancedIntensity=createAdvancedChart('chart-advanced-intensity');
-setAdvancedOption(chartAdvancedIntensity,'chart-advanced-intensity',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',formatter:p=>(Array.isArray(p)?p:[]).map(x=>{const n=Number(x.value);return (x.seriesName||'系列')+': '+(x.value==null||!Number.isFinite(n)?'該当なし':n.toFixed(2)+'本/活動日');}).join('<br>')},legend:{data:['ニュース','コラム'],bottom:4,textStyle:advancedFontText},grid:{left:80,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 12,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'一活動日あたりの記事数',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>Number(v).toFixed(1)},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュース',type:'line',data:monthlyPostsPerActiveDay.news,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム',type:'line',data:monthlyPostsPerActiveDay.col,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
+setAdvancedOption(chartAdvancedIntensity,'chart-advanced-intensity',{textStyle:{fontFamily:advancedFont},tooltip:{...advancedTooltip,trigger:'axis',formatter:p=>(Array.isArray(p)?p:[]).map(x=>{const n=Number(x.value);return (x.seriesName||'系列')+': '+(x.value==null||!Number.isFinite(n)?'該当なし':n.toFixed(2)+'本/活動日');}).join('<br>')},legend:{data:['ニュース','コラム'],bottom:4,textStyle:advancedFontText},grid:{left:80,right:30,top:52,bottom:86,containLabel:true},xAxis:{type:'category',data:sortedMonths,axisLabel:{...advancedFontText,fontSize: 14,rotate:28,interval:0,hideOverlap:true}},yAxis:{type:'value',min:0,name:'一活動日あたりの記事数',axisLabel:{...advancedFontText,fontSize: 14,formatter:v=>Number(v).toFixed(1)},splitLine:{lineStyle:{color:DASH.surface2,type:'dashed'}}},series:[{name:'ニュース',type:'line',data:monthlyPostsPerActiveDay.news,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.red,width:2.8},itemStyle:{color:DASH.red}},{name:'コラム',type:'line',data:monthlyPostsPerActiveDay.col,connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{color:DASH.gold,width:2.8},itemStyle:{color:DASH.gold}}]});
 
 const ecdfRows = type => advancedArticles.filter(article => article.type === type)
   .map(article => article.chars).filter(Number.isFinite).sort((a,b)=>a-b);
@@ -5235,8 +5317,8 @@ setAdvancedOption(chartAdvancedGapScatter,'chart-advanced-gap-scatter',{
   }},
   legend:{data:['社務所だより','神籤草子','ニュースのパレート境界','コラムのパレート境界'],bottom:5,textStyle:advancedFontText},
   grid:{left:78,right:32,top:52,bottom:82,containLabel:true},
-  xAxis:{type:'value',min:0,name:'同一媒体の前回公開からの日数',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>v+'日'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
-  yAxis:{type:'value',min:0,name:'本文文字数',axisLabel:{...advancedFontText,fontSize: 12,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
+  xAxis:{type:'value',min:0,name:'同一媒体の前回公開からの日数',axisLabel:{...advancedFontText,fontSize: 14,formatter:v=>v+'日'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
+  yAxis:{type:'value',min:0,name:'本文文字数',axisLabel:{...advancedFontText,fontSize: 14,formatter:v=>Number(v).toLocaleString()+'字'},splitLine:{lineStyle:{color:DASH.line,type:'dashed'}}},
   series:[
     {name:'社務所だより',type:'scatter',data:sameMediumNewsGaps,symbolSize:10,itemStyle:{color:DASH.red,opacity:.74,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}},
     {name:'神籤草子',type:'scatter',data:sameMediumColGaps,symbolSize:10,itemStyle:{color:DASH.gold,opacity:.82,borderColor:DASH.surface,borderWidth:1},emphasis:{focus:'series',scale:1.45}},
@@ -5247,7 +5329,8 @@ setAdvancedOption(chartAdvancedGapScatter,'chart-advanced-gap-scatter',{
 
 const dashboardCharts = [
   { chart: chartMonthly, label: '月別投稿数', options: { magic: true } },
-  { chart: chartMonthlyAvg, label: '月別ニュース文字数と平均文字数', options: { magic: true } },
+  { chart: chartMonthlyAvg, label: '月別ニュース文字数と平均文字数' },
+  { chart: chartMonthlyChars, label: '月別総文字数' },
   { chart: chartHeatmap, label: '日別投稿ヒートマップ' },
   { chart: chartWeekly, label: '週別投稿数', options: { zoom: true, magic: true } },
   { chart: chartWeeklyChars, label: '週別ニュース総文字数', options: { zoom: true, magic: true } },
@@ -5273,9 +5356,8 @@ const dashboardCharts = [
   { chart: chartAdvancedTreemap, label: '媒体・分類別記事構成' },
   { chart: chartAdvancedSankey, label: '媒体から分類・記事長への流れ' },
   { chart: chartAdvancedBoxplot, label: '媒体・分類別文字数分布' },
-  { chart: chartAdvancedThemeRiver, label: '月別媒体構成の変化' },
-  { chart: chartAdvancedParallel, label: '記事単位の多変量比較' },
-  { chart: chartAdvancedRadar, label: '媒体別特徴プロファイル' },
+  { chart: chartAdvancedCumulativeClasses, label: '累積分類数の推移' },
+  { chart: chartAdvancedProfile, label: '媒体別特徴プロファイル' },
   { chart: chartAdvancedPareto, label: '分類別記事数と累積構成比' },
   { chart: chartAdvancedLengthBand, label: '媒体別の記事長クラス比較' },
   { chart: chartAdvancedDateScatter, label: '公開日と記事文字数の関係' },
@@ -5303,10 +5385,6 @@ function polishDashboardChartOptions() {
  const font=dashboardChartFont;
  const palette=DASH.series;
  const paletteSet=new Set(palette);
- const numericValue=datum=>{const raw=datum&&typeof datum==='object'&&!Array.isArray(datum)?datum.value:datum;if(Array.isArray(raw)){const nums=raw.filter(value=>typeof value==='number'&&Number.isFinite(value));return nums.length?nums[nums.length-1]:null;}const value=Number(raw);return raw!==null&&raw!==''&&Number.isFinite(value)?value:null;};
- const medianValue=datum=>{const raw=datum&&typeof datum==='object'&&!Array.isArray(datum)?datum.value:datum;if(!Array.isArray(raw))return numericValue(raw);const nums=raw.filter(value=>typeof value==='number'&&Number.isFinite(value)).sort((a,b)=>a-b);return nums.length?nums[Math.floor(nums.length/2)]:null;};
- const valueColor=(value,min,max)=>{const stops=DASH.valueStops;if(!Number.isFinite(value))return stops[0];const t=max===min?.5:Math.max(0,Math.min(1,(value-min)/(max-min)));const scaled=t*(stops.length-1),index=Math.min(stops.length-2,Math.floor(scaled)),local=scaled-index;const channel=(hex,offset)=>parseInt(hex.slice(offset,offset+2),16);const toHex=n=>Math.round(n).toString(16).padStart(2,'0');return '#'+[1,3,5].map(offset=>toHex(channel(stops[index],offset)+(channel(stops[index+1],offset)-channel(stops[index],offset))*local)).join('');};
- const extent=values=>{const valid=values.filter(value=>Number.isFinite(value));return valid.length?[Math.min(...valid),Math.max(...valid)]:[0,1];};
  const hashIndex=name=>{const value=String(name||'');let hash=2166136261;for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);return hash>>>0;};
  const createColorResolver=()=>{
   const used=new Set(),assigned=new Map();
@@ -5342,105 +5420,97 @@ function polishDashboardChartOptions() {
    ...(numeric&&axis.splitNumber==null?{splitNumber:5}:{}),
    axisLine:{...axis.axisLine,lineStyle:{...axis.axisLine?.lineStyle,color:DASH.line,width:1}},
    axisTick:{...axis.axisTick,show:axis.axisTick?.show??false,lineStyle:{...axis.axisTick?.lineStyle,color:DASH.line}},
-   axisLabel:{...axis.axisLabel,color:DASH.muted,fontFamily:font,fontSize:Math.max(12,axis.axisLabel?.fontSize||12),margin:axis.axisLabel?.margin||10,hideOverlap:axis.axisLabel?.hideOverlap??true},
-   nameTextStyle:{...axis.nameTextStyle,color:DASH.ink2,fontFamily:font,fontSize: 12,fontWeight:600},
+   axisLabel:{...axis.axisLabel,color:DASH.muted,fontFamily:font,fontSize:Math.max(14,axis.axisLabel?.fontSize||14),margin:axis.axisLabel?.margin||10,hideOverlap:axis.axisLabel?.hideOverlap??true,...(type==='category'&&Array.isArray(axis.data)&&axis.data.length>12?{interval:'auto'}:{})},
+   nameTextStyle:{...axis.nameTextStyle,color:DASH.ink2,fontFamily:font,fontSize: 14,fontWeight:600},
    splitLine:{...axis.splitLine,show:role==='y'&&numeric?true:(axis.splitLine?.show===false?false:(axis.splitLine?.show??numeric)),lineStyle:{...axis.splitLine?.lineStyle,color:DASH.line,type:'dashed',width:1}}
   };
  };
- const colorizeTree=(nodes,resolver)=>(nodes||[]).map((node,index)=>({...node,itemStyle:{...node.itemStyle,color:resolver(node.name,node.itemStyle?.color,index),borderColor:DASH.surface,borderWidth:1},...(node.children?{children:colorizeTree(node.children,resolver)}:{})}));
+ const labelOnColor=hex=>{const m=String(hex||'').match(/^#([0-9a-f]{6})$/i);if(!m)return DASH.ink;const n=parseInt(m[1],16);const lum=(0.2126*((n>>16)&255)+0.7152*((n>>8)&255)+0.0722*(n&255))/255;return lum>0.55?DASH.ink:'#ffffff';};
+ const colorizeTree=(nodes)=>(nodes||[]).map(node=>{const color=node.itemStyle?.color||DASH.muted;return {...node,label:{...node.label,color:labelOnColor(color),fontFamily:font,fontSize:14},itemStyle:{...node.itemStyle,color,borderColor:DASH.surface,borderWidth:1},...(node.children?{children:colorizeTree(node.children)}:{})};});
  dashboardCharts.forEach(({chart})=>{
   try{
    if(!chart||chart.isDisposed?.())return;
    const current=chart.getOption()||{},series=current.series||[];
    const resolveColor=createColorResolver();
-   const barSeriesIndexes=series.map((item,index)=>item.type==='bar'?index:-1).filter(index=>index>=0);
-   const barExtent=extent(barSeriesIndexes.flatMap(index=>(series[index].data||[]).map(numericValue)));
-   const scatterSeriesIndexes=series.map((item,index)=>item.type==='scatter'?index:-1).filter(index=>index>=0);
-   const scatterExtent=extent(scatterSeriesIndexes.flatMap(index=>(series[index].data||[]).map(datum=>{const raw=datum&&typeof datum==='object'&&!Array.isArray(datum)?datum.value:datum;return Array.isArray(raw)?(Number.isFinite(raw[1])?raw[1]:numericValue(raw)):numericValue(raw);})));
-   const boxSeriesIndexes=series.map((item,index)=>item.type==='boxplot'?index:-1).filter(index=>index>=0);
-   const boxExtent=extent(boxSeriesIndexes.flatMap(index=>(series[index].data||[]).map(medianValue)));
    const integerForAxis=axisIndex=>{
     const relevant=series.filter(item=>(item.yAxisIndex||0)===axisIndex&&['bar','line'].includes(item.type));
     const values=relevant.flatMap(item=>(item.data||[]).flat(Infinity)).map(value=>Array.isArray(value)?value[value.length-1]:value).filter(value=>typeof value==='number'&&Number.isFinite(value));
     return values.length>0&&values.every(Number.isInteger);
    };
    const option={
-    backgroundColor:'transparent',color:palette,animationDuration:520,animationDurationUpdate:320,
-    textStyle:{fontFamily:font,color:DASH.ink2,fontSize:12},
-    tooltip:{...current.tooltip?.[0],backgroundColor:DASH.tooltipBg,borderColor:DASH.gold,borderWidth:1,padding:[11,14],textStyle:{...current.tooltip?.[0]?.textStyle,fontFamily:font,color:DASH.tooltipText,fontSize:14},extraCssText:'border-radius:8px;box-shadow:0 10px 28px rgba(26,26,26,.16);'},
-    axisPointer:{...current.axisPointer?.[0],lineStyle:{color:DASH.goldDeep,width:1,type:'dashed'},crossStyle:{color:DASH.goldDeep},label:{backgroundColor:DASH.ink2,color:DASH.surface,fontFamily:font,fontSize:12}},
-    toolbox:{...current.toolbox?.[0],show:true,right:8,top:6,itemSize:14,itemGap:8,backgroundColor:DASH.toolboxBg,borderColor:DASH.line,borderWidth:1,iconStyle:{...current.toolbox?.[0]?.iconStyle,borderColor:DASH.ink2},emphasis:{...current.toolbox?.[0]?.emphasis,iconStyle:{borderColor:DASH.red}}}
+    backgroundColor:'transparent',color:palette,animation:!window.matchMedia('(prefers-reduced-motion: reduce)').matches,animationDuration:520,animationDurationUpdate:320,
+    textStyle:{fontFamily:font,color:DASH.ink2,fontSize: 14},
+    tooltip:{...current.tooltip?.[0],confine:true,backgroundColor:DASH.tooltipBg,borderColor:DASH.gold,borderWidth:1,padding:[11,14],textStyle:{...current.tooltip?.[0]?.textStyle,fontFamily:font,color:DASH.tooltipText,fontSize:14},extraCssText:'border-radius:8px;box-shadow:0 10px 28px rgba(26,26,26,.16);'},
+    axisPointer:{...current.axisPointer?.[0],lineStyle:{color:DASH.goldDeep,width:1,type:'dashed'},crossStyle:{color:DASH.goldDeep},label:{backgroundColor:DASH.ink2,color:DASH.surface,fontFamily:font,fontSize: 14}},
+    toolbox:{...current.toolbox?.[0],show:true,right:8,top:6,itemSize:18,itemGap:10,backgroundColor:DASH.toolboxBg,borderColor:DASH.line,borderWidth:1,iconStyle:{...current.toolbox?.[0]?.iconStyle,borderColor:DASH.ink2},emphasis:{...current.toolbox?.[0]?.emphasis,iconStyle:{borderColor:DASH.red}}}
    };
    if(current.xAxis?.length)option.xAxis=current.xAxis.map(axis=>axisStyle(axis,'x'));
    if(current.yAxis?.length)option.yAxis=current.yAxis.map((axis,index)=>axisStyle(axis,'y',integerForAxis(index)));
    if(current.singleAxis?.length)option.singleAxis=current.singleAxis.map(axis=>axisStyle(axis,'single'));
-   if(current.parallelAxis?.length)option.parallelAxis=current.parallelAxis.map(axis=>({...axis,nameTextStyle:{...axis.nameTextStyle,fontFamily:font,color:DASH.ink2,fontSize: 12},axisLabel:{...axis.axisLabel,fontFamily:font,color:DASH.muted,fontSize: 12},axisLine:{...axis.axisLine,lineStyle:{...axis.axisLine?.lineStyle,color:DASH.line}}}));
    if(current.grid?.length)option.grid=current.grid.map(grid=>({...grid,containLabel:grid.containLabel!==false,backgroundColor:'transparent',borderColor:'transparent'}));
    if(current.visualMap?.length)option.visualMap=current.visualMap.map(map=>({
     ...map,
     ...(chart.getDom?.()?.id==='chart-heatmap'?{orient:'horizontal',left:'center',bottom:18,itemWidth:12,itemHeight:170}:{}),
     inRange:{...map.inRange,color:DASH.heat},
-    textStyle:{...map.textStyle,fontFamily:font,color:DASH.ink2,fontSize:12}
+    textStyle:{...map.textStyle,fontFamily:font,color:DASH.ink2,fontSize: 14}
    }));
-   if(current.dataZoom?.length)option.dataZoom=current.dataZoom.map(zoom=>({...zoom,borderColor:DASH.line,backgroundColor:DASH.surface2,fillerColor:DASH.goldDeepA20,handleStyle:{...zoom.handleStyle,color:DASH.surface,borderColor:DASH.goldDeep},moveHandleStyle:{...zoom.moveHandleStyle,color:DASH.goldDeep},textStyle:{...zoom.textStyle,fontFamily:font,color:DASH.muted,fontSize:12}}));
+   if(current.dataZoom?.length)option.dataZoom=current.dataZoom.map(zoom=>zoom?{...zoom,borderColor:DASH.line,backgroundColor:DASH.surface2,fillerColor:DASH.goldDeepA20,handleStyle:{...zoom.handleStyle,color:DASH.surface,borderColor:DASH.goldDeep},moveHandleStyle:{...zoom.moveHandleStyle,color:DASH.goldDeep},textStyle:{...zoom.textStyle,fontFamily:font,color:DASH.muted,fontSize: 14}}:zoom));
    if(series.length)option.series=series.map((item,index)=>{
     const rawColor=item.itemStyle?.color??item.lineStyle?.color??item.areaStyle?.color;
-    const dataLegendSeries=['pie','funnel'].includes(item.type)||(item.type==='radar'&&Array.isArray(item.data)&&item.data.length>0);
+    const dataLegendSeries=['pie','funnel'].includes(item.type);
     const color=dataLegendSeries?null:(typeof rawColor==='function'&&series.length===1?rawColor:resolveColor(item.name,typeof rawColor==='function'?null:rawColor,index));
     const output={};
     if(item.type==='line'){
-     output.lineStyle={...item.lineStyle,...(typeof color==='function'?{}:{color}),width:item.lineStyle?.width||2.5};
+     output.lineStyle={...item.lineStyle,...(typeof color==='function'?{}:{color}),width:item.lineStyle?.width||2.5,...(item.lineStyle?.type?{}:{type:['solid','dashed','dotted'][index%3]})};
      output.itemStyle={...item.itemStyle,...(typeof color==='function'?{}:{color})};
-     if(item.symbolSize==null)output.symbolSize=6;
+     if(!item.symbol)output.symbol=['circle','diamond','triangle','rect'][index%4];
+     if(item.symbolSize==null)output.symbolSize=7;
     }else if(item.type==='bar'){
-     output.colorBy='data';
-     output.data=(item.data||[]).map((datum,j)=>{
-      const entry=datum&&typeof datum==='object'&&!Array.isArray(datum)?datum:{value:datum};
-      const numeric=numericValue(entry);
-      return {...entry,itemStyle:{...entry.itemStyle,color:Number.isFinite(numeric)?valueColor(numeric,...barExtent):DASH.lineStrong}};
-     });
+     // 色は系列（媒体・分類）の識別に使う。値の大小は棒の長さで示し、色で二重符号化しない。
      const {color:ignoredSeriesColor,...barItemStyle}=item.itemStyle||{};
-     output.itemStyle={...barItemStyle,borderRadius:item.itemStyle?.borderRadius??[4,4,0,0]};
+     const horizontalBar=(current.yAxis||[]).some(axis=>axis.type==='category');
+     output.itemStyle={...barItemStyle,...(typeof color==='function'?{}:{color}),borderColor:DASH.surface,borderWidth:item.itemStyle?.borderWidth??1,borderRadius:item.itemStyle?.borderRadius??(horizontalBar?[0,4,4,0]:[4,4,0,0])};
+     if(Array.isArray(item.data))output.data=item.data.map(datum=>{
+      if(!datum||typeof datum!=='object'||Array.isArray(datum))return datum;
+      const {color:ignoredDatumColor,...datumStyle}=datum.itemStyle||{};
+      return {...datum,itemStyle:datumStyle};
+     });
      output.barMaxWidth=item.barMaxWidth||36;
+     output.labelLayout={hideOverlap:true};
     }else if(item.type==='scatter'){
      const {color:ignoredScatterColor,...scatterItemStyle}=item.itemStyle||{};
-     output.itemStyle={...scatterItemStyle,opacity:item.itemStyle?.opacity??.82};
+     output.itemStyle={...scatterItemStyle,...(typeof color==='function'?{}:{color}),opacity:item.itemStyle?.opacity??.82,borderColor:DASH.surface,borderWidth:item.itemStyle?.borderWidth??1};
+     if(!item.symbol)output.symbol=['circle','diamond','triangle','rect'][index%4];
      if(Array.isArray(item.data))output.data=item.data.map(datum=>{
-      const raw=datum&&typeof datum==='object'&&!Array.isArray(datum)?datum.value:datum;
-      const numeric=Array.isArray(raw)?(Number.isFinite(raw[1])?raw[1]:numericValue(raw)):numericValue(raw);
-      return datum&&typeof datum==='object'&&!Array.isArray(datum)?{...datum,itemStyle:{...datum.itemStyle,color:Number.isFinite(numeric)?valueColor(numeric,...scatterExtent):DASH.lineStrong}}:{value:datum,itemStyle:{color:Number.isFinite(numeric)?valueColor(numeric,...scatterExtent):DASH.lineStrong}};
+      if(!datum||typeof datum!=='object'||Array.isArray(datum))return datum;
+      const {color:ignoredDatumColor,...datumStyle}=datum.itemStyle||{};
+      return {...datum,itemStyle:datumStyle};
      });
+     output.labelLayout={hideOverlap:true,moveOverlap:'shiftY'};
     }else if(item.type==='boxplot'){
      const {color:ignoredBoxColor,...boxItemStyle}=item.itemStyle||{};
-     output.itemStyle={...boxItemStyle,borderWidth:item.itemStyle?.borderWidth??2};
-     if(Array.isArray(item.data))output.data=item.data.map(datum=>{const numeric=medianValue(datum);const color=Number.isFinite(numeric)?valueColor(numeric,...boxExtent):DASH.lineStrong;return {...(datum&&typeof datum==='object'&&!Array.isArray(datum)?datum:{value:datum}),itemStyle:{...(datum?.itemStyle||{}),color,borderColor:color}};});
-    }else if(item.type==='radar'){
-     if(Array.isArray(item.data)&&item.data.length){const dataColor=resolveColor;output.data=item.data.map((datum,j)=>{const next=dataColor(datum.name,datum.itemStyle?.color||datum.lineStyle?.color||datum.areaStyle?.color,j);return {...datum,itemStyle:{...datum.itemStyle,color:next},lineStyle:{...datum.lineStyle,color:next,width:datum.lineStyle?.width||2.4},areaStyle:{...datum.areaStyle,color:next,opacity:datum.areaStyle?.opacity??.14}};});}
-     else{output.lineStyle={...item.lineStyle,...(typeof color==='function'?{}:{color}),width:item.lineStyle?.width||2.4};output.itemStyle={...item.itemStyle,...(typeof color==='function'?{}:{color})};output.areaStyle={...item.areaStyle,...(typeof color==='function'?{}:{color}),opacity:item.areaStyle?.opacity??.14};}
-    }else if(item.type==='parallel'){
-     output.lineStyle={...item.lineStyle,...(typeof color==='function'?{}:{color}),opacity:item.lineStyle?.opacity??.34};
+     output.itemStyle={...boxItemStyle,...(typeof color==='function'?{}:{color,borderColor:color}),borderWidth:item.itemStyle?.borderWidth??2};
+     // 箱ごとの色は媒体の識別に使うため、データ側の指定を保持する。
     }else if(item.type==='sankey'){
      output.lineStyle={...item.lineStyle,opacity:item.lineStyle?.opacity??.38};
-     if(Array.isArray(item.data)){const nodeColor=resolveColor;output.data=item.data.map((node,j)=>({...node,itemStyle:{...node.itemStyle,color:nodeColor(node.name,node.itemStyle?.color,j)}}));}
-     output.label={...item.label,fontFamily:font,color:DASH.ink2,fontSize: 12};
+     // ノード色は媒体の識別色として著者指定を保持する。
+     output.label={...item.label,fontFamily:font,color:DASH.ink2,fontSize: 14};
     }else if(item.type==='treemap'){
-     output.data=colorizeTree(item.data,resolveColor);
-     output.label={...item.label,fontFamily:font,color:DASH.surface,fontSize: 12};
-     output.breadcrumb={...item.breadcrumb,itemStyle:{...item.breadcrumb?.itemStyle,color:DASH.surface2,borderColor:DASH.line},textStyle:{color:DASH.muted,fontFamily:font,fontSize:12}};
-     output.upperLabel={...item.upperLabel,fontFamily:font,color:DASH.surface};
+     output.data=colorizeTree(item.data);
+     output.label={...item.label,fontFamily:font,fontSize: 14};
+     output.breadcrumb={...item.breadcrumb,itemStyle:{...item.breadcrumb?.itemStyle,color:DASH.surface2,borderColor:DASH.line},textStyle:{color:DASH.muted,fontFamily:font,fontSize: 14}};
+     output.upperLabel={...item.upperLabel,fontFamily:font,color:DASH.ink,fontSize:14};
      output.itemStyle={...item.itemStyle,borderColor:DASH.surface,borderWidth:2};
     }else if(item.type==='pie'||item.type==='funnel'){
      output.colorBy='data';
-     output.label={...item.label,fontFamily:font,color:DASH.ink2,fontSize: 12};
+     output.label={...item.label,fontFamily:font,color:DASH.ink2,fontSize: 14};
      output.labelLine={...item.labelLine,lineStyle:{...item.labelLine?.lineStyle,color:DASH.lineStrong}};
      if(Array.isArray(item.data)){const dataColor=resolveColor;output.data=item.data.map((datum,j)=>({...datum,itemStyle:{...datum.itemStyle,color:dataColor(datum.name,datum.itemStyle?.color,j)}}));}
     }else if(item.type==='heatmap'){
      output.itemStyle={...item.itemStyle,borderColor:DASH.surface,borderWidth:1};
-    }else if(item.type==='themeRiver'){
-     output.itemStyle={...item.itemStyle,opacity:.92};
     }
-    if(item.label&&!['treemap','sankey','pie','funnel'].includes(item.type))output.label={...item.label,...output.label,fontFamily:font,color:output.label?.color||DASH.ink2,fontSize:Math.max(12,item.label.fontSize||12)};
-    if(item.markPoint)output.markPoint={...item.markPoint,label:{...item.markPoint.label,color:DASH.surface,fontSize:12},itemStyle:{...item.markPoint.itemStyle,color:DASH.red}};
+    if(item.label&&!['treemap','sankey','pie','funnel'].includes(item.type))output.label={...item.label,...output.label,fontFamily:font,color:output.label?.color||DASH.ink2,fontSize:Math.max(14,item.label.fontSize||14)};
+    if(item.markPoint)output.markPoint={...item.markPoint,label:{...item.markPoint.label,color:DASH.surface,fontSize: 14},itemStyle:{...item.markPoint.itemStyle,color:DASH.red}};
     if(item.markArea)output.markArea={...item.markArea,itemStyle:{...item.markArea.itemStyle,color:DASH.inkA08}};
     return output;
    });
@@ -5449,19 +5519,18 @@ function polishDashboardChartOptions() {
     const data=sourceData.map((entry,index)=>{
      if(typeof entry==='string'){
       if(entry===''||entry==='\n')return entry;
-      const isValueMappedBar=series.some(item=>item.type==='bar'&&item.name===entry);const color=isValueMappedBar?DASH.goldDeep:resolveColor(entry,null,index);
+      const color=resolveColor(entry,null,index);
       return {name:entry,itemStyle:{color,borderColor:color},lineStyle:{color}};
      }
      if(entry&&typeof entry==='object'&&entry.name!=null){
-      const isValueMappedBar=series.some(item=>item.type==='bar'&&item.name===entry.name);const color=isValueMappedBar?DASH.goldDeep:resolveColor(entry.name,entry.itemStyle?.color,index);
+      const color=resolveColor(entry.name,entry.itemStyle?.color,index);
       return {...entry,itemStyle:{...entry.itemStyle,color,borderColor:color},lineStyle:{...entry.lineStyle,color}};
      }
      return entry;
     });
-    return {...legend,data,top:null,bottom:5,left:'center',right:null,selectedMode:'multiple',itemWidth:12,itemHeight:8,itemGap:18,icon:'roundRect',textStyle:{...legend.textStyle,fontFamily:font,color:DASH.ink2,fontSize: 12},pageTextStyle:{fontFamily:font,color:DASH.ink2,fontSize:12}};
+    return {...legend,data,type:'scroll',top:null,bottom:5,left:'center',right:null,selectedMode:'multiple',itemWidth:18,itemHeight:10,itemGap:14,icon:'roundRect',textStyle:{...legend.textStyle,fontFamily:font,color:DASH.ink2,fontSize: 14},pageTextStyle:{fontFamily:font,color:DASH.ink2,fontSize: 14},pageIconSize:16,pageButtonItemGap:8};
    });
-   if(current.radar?.length)option.radar=current.radar.map(radar=>({...radar,axisName:{...radar.axisName,fontFamily:font,color:DASH.ink2,fontSize:12},splitLine:{...radar.splitLine,lineStyle:{...radar.splitLine?.lineStyle,color:DASH.line}},splitArea:{...radar.splitArea,areaStyle:{...radar.splitArea?.areaStyle,color:[DASH.surface,DASH.surface2]}}}));
-   if(current.calendar?.length)option.calendar=current.calendar.map(calendar=>({...calendar,itemStyle:{...calendar.itemStyle,borderColor:DASH.surface,borderWidth:1},dayLabel:{...calendar.dayLabel,color:DASH.muted,fontFamily:font,fontSize: 12},monthLabel:{...calendar.monthLabel,color:DASH.ink2,fontFamily:font,fontSize: 12},yearLabel:{...calendar.yearLabel,color:DASH.ink2,fontFamily:font,fontSize:14}}));
+   if(current.calendar?.length)option.calendar=current.calendar.map(calendar=>({...calendar,itemStyle:{...calendar.itemStyle,borderColor:DASH.surface,borderWidth:1},dayLabel:{...calendar.dayLabel,color:DASH.muted,fontFamily:font,fontSize: 14},monthLabel:{...calendar.monthLabel,color:DASH.ink2,fontFamily:font,fontSize: 14},yearLabel:{...calendar.yearLabel,color:DASH.ink2,fontFamily:font,fontSize:14}}));
    chart.setOption(option);
   }catch(error){console.warn('[Dashboard shared chart theme]',chart.getDom?.()?.id,error);}
  });

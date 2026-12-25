@@ -415,12 +415,12 @@ const chartTextAt = (number) => chartDescriptions[number - 1][1].replace(/<[^>]*
 // 監査は固定値ではなく、各洞察が数値根拠を含む書式・構造を保つことを検査する。
 const insightFormatFacts = [
   [3, [/[\d,]+字/]],
-  [6, [/\d+本で平均[\d,]+字/]],
-  [13, [/[\d,]+字/, /[\d.]+%/]],
-  [14, [/16〜19時台が\d+本で全体の[\d.]+%/]],
-  [16, [/ニュースは土曜日\d+本・日曜日\d+本/, /コラムは火曜日\d+本/]],
-  [17, [/300字以下\d+本/, /1,200字超\d+本/]],
-  [22, [/「新機能・改善」は\d+本/]],
+  [7, [/\d+本で平均[\d,]+字/]],
+  [14, [/[\d,]+字/, /[\d.]+%/]],
+  [15, [/16〜19時台が\d+本で全体の[\d.]+%/]],
+  [17, [/ニュースは土曜日\d+本・日曜日\d+本/, /コラムは火曜日\d+本/]],
+  [18, [/300字以下\d+本/, /1,200字超\d+本/]],
+  [23, [/「新機能・改善」は\d+本/]],
   [31, [/約[\d.]+本\/日/]],
   [40, [/全体[\d.]+本\/日/, /ニュース[\d.]+本\/日/, /コラム[\d.]+本\/日/]],
   [42, [/0\.\d+/, /[\d.]+[％%]/]]
@@ -447,7 +447,7 @@ const descriptionLengths = chartDescriptions.map((match) =>
   Array.from(match[1].replace(/<strong class="chart-insight-label">[^<]*<\/strong>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '')).length
 );
 /* The 20th legacy insight is 410 characters in the pre-sync Git history; 428 was an incorrect baseline. */
-const originalDescriptionMinimums = [432, 406, 503, 373, 435, 435, 371, 375, 404, 399, 413, 410, 395, 421, 363, 369, 432, 458, 411, 410, 469, 489, 456, 456, 482, 472, 482, 491, 436, 440, 449, 447, 477, 437, 442, 345, 407, 393];
+const originalDescriptionMinimums = [432, 406, 503, 480, 373, 435, 435, 371, 375, 404, 399, 413, 410, 395, 421, 363, 369, 432, 458, 411, 410, 469, 489, 456, 456, 420, 440, 491, 436, 440, 449, 447, 477, 437, 442, 345, 407, 393];
 assert.strictEqual(originalDescriptionMinimums.length, 38, '既存説明文の基準文字数を38件保持します');
 assert(descriptionLengths.slice(0, 38).every((length, index) => length >= originalDescriptionMinimums[index]), '既存38件の洞察・考察本文を一文字も短縮しません');
 assert(descriptionLengths.slice(38).every((length) => length >= 340 && length <= 520), '新規グラフの考察文も既存と同程度の文章量に揃えます');
@@ -517,7 +517,7 @@ assert.deepStrictEqual(registeredChartVars, createdChartVars, '全グラフを�
 assert.strictEqual(new Set(graphIds).size, graphIds.length, 'グラフIDの重複を残しません');
 const graphTitles = [...html.matchAll(/<div class="chart-title">([\s\S]*?)<\/div>/g)].map((match) => match[1].replace(/<[^>]+>/g, '').trim());
 assert.strictEqual(new Set(graphTitles).size, graphTitles.length, '同じタイトルの重複グラフを残しません');
-assert((html.match(/max\s*:\s*100\b/g) || []).length === 6, '固定上限100は累積構成比・月内構成比・ローレンツ曲線・レーダー指標など百分率尺度の軸だけに限定します');
+assert((html.match(/max\s*:\s*100\b/g) || []).length === 5, '固定上限100は媒体別プロファイル・ECDF・月内構成比・ローレンツ曲線など百分率尺度の軸だけに限定します');
 
 const styleBlocks = [...html.matchAll(/<style\b/gi)];
 assert.strictEqual(styleBlocks.length, 1, 'Ver.5.0意匠は単一のスタイルブロックに統一します');
@@ -623,6 +623,24 @@ assert(html.includes('style="--tag-color:\${color}"'), 'タグ色は共通バッ
 assert(!chartNarrativeText.includes('Treemap') && !chartNarrativeText.includes('ThemeRiver') && !chartNarrativeText.includes('Pareto'), 'グラフ説明の専門用語は日本語表記に統一します');
 
 
+// チャート設計の回帰条件（2026-12-25 全49件見直し）
+for (const id of ['chart-monthly-chars', 'chart-advanced-cumulative-classes', 'chart-advanced-profile']) {
+  assert(html.includes('id="' + id + '"'), '追加・置換グラフの描画領域が必要です: ' + id);
+}
+for (const id of ['chart-advanced-themeriver', 'chart-advanced-parallel', 'chart-advanced-radar']) {
+  assert(!html.includes(id), '削除・置換した旧グラフを残しません: ' + id);
+}
+assert(!/type:\s*'(?:themeRiver|parallel|radar)'/.test(html), '誤読しやすい旧図種を残しません');
+const chartFontSizes = [...html.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)/g)].map((match) => Number(match[1]));
+assert(chartFontSizes.every((size) => size >= 14), 'チャート内文字は14px未満にしません');
+const cssFontSizes = [...html.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].map((match) => Number(match[1]));
+assert(cssFontSizes.every((size) => size >= 14), '画面表示の文字は14px未満にしません');
+assert(html.includes('decal: { show: true }') || html.includes('decal:{show:true}'), 'EChartsのaria decalで色以外の区別を用意します');
+assert(html.includes("setAttribute('role', 'img')") || html.includes('setAttribute("role", "img")'), 'チャート領域へrole=imgを付与します');
+assert(html.includes('dayOfMonthExposure'), '月内の公開日は日番号の出現回数で正規化します');
+assert(!html.includes('max: 1200'), '属性分類別平均文字数の軸上限で棒を切り捨てません');
+assert(html.includes("type:'scroll'") || html.includes('type: \'scroll\''), '凡例は項目が多い場合にスクロール可能にします');
+
 const summaryStart = html.indexOf('  <!-- MEGA SUMMARY -->');
 const summaryEnd = html.indexOf('  <!-- ARTICLE TABLES -->', summaryStart);
 assert(summaryStart >= 0 && summaryEnd > summaryStart, '総合分析本文が必要です');
@@ -641,7 +659,7 @@ assert.strictEqual((html.slice(summaryStart, summaryEnd).match(/<p\b/g) || []).l
 assert(/\.charts-grid > \.chart-card:only-child,[\s\S]*?grid-column: 1 \/ -1;/.test(html), '単独グラフは全幅に広げます');
 assert(/\.charts-grid > \.chart-card\.heatmap-card \{ grid-column: 1 \/ -1; \}/.test(html), 'ヒートマップは全幅で配置します');
 assert(/\.charts-grid > \.chart-card:last-child:nth-child\(odd\)/.test(html), '奇数個のグラフ群で最後のカードを全幅にします');
-assert(/id="chart-advanced-radar"[^<]*|class="chart-card advanced-chart-card advanced-chart-wide"[\s\S]*?id="chart-advanced-radar"/.test(html), '詳細分析の最後のレーダー図は全幅で行を埋めます');
+assert(/class="chart-card advanced-chart-card advanced-chart-wide"[\s\S]{0,500}id="chart-advanced-profile"/.test(html), '詳細分析の媒体別プロファイルは全幅で行を埋めます');
 assert(/\.advanced-charts-grid:not\(\.advanced-charts-grid-extra\) > \.advanced-chart-card:last-child \{ grid-column: 1 \/ -1; \}/.test(html), '詳細分析の最初のグループで右側の空白列を作りません');
 
 
