@@ -449,9 +449,11 @@ const dashboardMetaFields = [
 ];
 for (const [name, value] of dashboardMetaFields) dashboard = setDashboardMeta(dashboard, name, value);
 // ヘッダーの確認基準表示も基準コミットへ追随させる。日付は基準コミットの
-// コミット日時（ワークフローが渡す）を日本時間に直したものを使う。
-if (process.env.TENMEI_SOURCE_COMMIT && process.env.TENMEI_SOURCE_COMMIT_DATE) {
-  const commitDate = new Date(process.env.TENMEI_SOURCE_COMMIT_DATE);
+// コミット日時（ワークフローが渡す場合）を日本時間に直したものを使う。
+// ワークフローが日時を渡さない場合は、同期を実行した日（日本時間）を
+// 確認基準日として使う（渡されないことを理由にヘッダーを据え置かない）。
+if (process.env.TENMEI_SOURCE_COMMIT) {
+  const commitDate = process.env.TENMEI_SOURCE_COMMIT_DATE ? new Date(process.env.TENMEI_SOURCE_COMMIT_DATE) : new Date();
   if (Number.isNaN(commitDate.getTime())) throw new Error('invalid TENMEI_SOURCE_COMMIT_DATE');
   const jstDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(commitDate);
   const parseArticleDate = (value) => { const [y, m, d] = String(value).split('/').map(Number); return Date.UTC(y, m - 1, d); };
@@ -516,16 +518,46 @@ function updateNarrativeNumbers(text) {
       'このダッシュボードが収録するのは、' + totalCount + '本・' + formatNumber(totalChars) + '字・' + inclusiveDays + '日間'],
     [/ニュース[\d,]+字・コラム[\d,]+字の本文量/,
       'ニュース' + formatNumber(newsCharsTotal) + '字・コラム' + formatNumber(colCharsTotal) + '字の本文量'],
+    [/天命乃杜 — \d+日間の軌跡が語るもの/,
+      '天命乃杜 — ' + inclusiveDays + '日間の軌跡が語るもの'],
+    [/ニュース\d+本・コラム\d+本の内訳、/,
+      'ニュース' + news.length + '本・コラム' + cols.length + '本の内訳、'],
+    [/累積記事数は\d{4}年\d+月\d+日から\d{4}年\d+月\d+日までに\d+本へ到達した。/,
+      '累積記事数は' + japaneseDate(startTime) + 'から' + japaneseDate(endTime) + 'までに' + totalCount + '本へ到達した。'],
+    [/内訳はニュース\d+本、コラム\d+本。/,
+      '内訳はニュース' + news.length + '本、コラム' + cols.length + '本。'],
+    [/対象は全\d+本で、ニュース\d+本・コラム\d+本である。/,
+      '対象は全' + totalCount + '本で、ニュース' + news.length + '本・コラム' + cols.length + '本である。'],
+    [/翻訳原文は[\d,]+件、manifest基準のcuratedも[\d,]+件で差し引き未レビューは\d+件である。/,
+      '翻訳原文は' + formatNumber(translationEntryCount) + '件、manifest基準のcuratedも' + formatNumber(curatedEntryCount) + '件で差し引き未レビューは' + (translationEntryCount - curatedEntryCount) + '件である。'],
+    [/の\d+言語すべてがgeneration \d+・[\d,]+キーまで追随済みで、/,
+      'の' + (sourceManifest.languages || []).length + '言語すべてがgeneration ' + sourceManifest.curatedGenerationVersion + '・' + formatNumber(curatedEntryCount) + 'キーまで追随済みで、'],
   ];
+  // AI案内知識のversionも本体データから追随させる（ファイルが無い場合は据え置く）。
+  const aiGuide = readSourceJsonIfExists(path.join(SOURCE_DIR, 'assets', 'data', 'ai-guide-knowledge.json'));
+  if (aiGuide && Number.isInteger(aiGuide.version)) {
+    replacements.push([/AI案内知識はversion \d+、/, 'AI案内知識はversion ' + aiGuide.version + '、']);
+  }
   let updated = text;
   for (const [pattern, replacement] of replacements) {
     if (!pattern.test(updated)) throw new Error('narrative number pattern not found: ' + pattern);
     updated = updated.replace(pattern, replacement);
   }
-  // 最新記事の文字数（Executive Summary）はタイトル・日付を保持したまま数字だけ置換する。
+  // 最新記事の言及（Executive Summary・累積記事数の洞察）は、旧記事のID・
+  // タイトル・日付・文字数をまとめて最新記事の実データへ置換する。
+  // 旧実装は「文章が既に最新IDを名指ししていること」を前提にしていたため、
+  // 新規記事公開後の最初の同期が必ず例外で止まり、自動同期全体が停止した。
+  const slashDate = (value) => { const [y, m, d] = String(value).split('/').map(Number); return y + '/' + String(m).padStart(2, '0') + '/' + String(d).padStart(2, '0'); };
+  const monthDay = (value) => { const [, m, d] = String(value).split('/').map(Number); return m + '月' + d + '日'; };
   const latestPatterns = [
-    [new RegExp('(最新ニュースはID' + latestNews.id + '「[\\s\\S]*?」（\\d{4}/\\d{2}/\\d{2}、)[\\d,]+字'), '$1' + formatNumber(newsChars[String(latestNews.id)]) + '字'],
-    [new RegExp('(最新コラムはID' + latestColumn.id + '「[\\s\\S]*?」（\\d{4}/\\d{2}/\\d{2}、)[\\d,]+字'), '$1' + formatNumber(colChars[String(latestColumn.id)]) + '字'],
+    [/最新ニュースはID\d+「[\s\S]*?」（\d{4}\/\d{2}\/\d{2}、[\d,]+字）/,
+      '最新ニュースはID' + latestNews.id + '「' + latestNews.title + '」（' + slashDate(latestNews.date) + '、' + formatNumber(newsChars[String(latestNews.id)]) + '字）'],
+    [/最新コラムはID\d+「[\s\S]*?」（\d{4}\/\d{2}\/\d{2}、[\d,]+字）/,
+      '最新コラムはID' + latestColumn.id + '「' + latestColumn.title + '」（' + slashDate(latestColumn.date) + '、' + formatNumber(colChars[String(latestColumn.id)]) + '字）'],
+    [/最新ニュースは\d+月\d+日公開のID\d+「[\s\S]*?」、/,
+      '最新ニュースは' + monthDay(latestNews.date) + '公開のID' + latestNews.id + '「' + latestNews.title + '」、'],
+    [/最新コラムは\d+月\d+日公開のID\d+「[\s\S]*?」である。/,
+      '最新コラムは' + monthDay(latestColumn.date) + '公開のID' + latestColumn.id + '「' + latestColumn.title + '」である。'],
   ];
   for (const [pattern, replacement] of latestPatterns) {
     if (!pattern.test(updated)) throw new Error('latest article narrative pattern not found: ' + pattern);
@@ -533,7 +565,10 @@ function updateNarrativeNumbers(text) {
   }
   return updated;
 }
-const maskNumbers = (value) => value.replace(/[0-9][0-9,.]*/g, '#');
+const maskNumbers = (value) => value
+  .replace(/最新(ニュース|コラム)はID\d+「[\s\S]*?」（\d{4}\/\d{2}\/\d{2}、[\d,]+字）/g, '最新$1')
+  .replace(/最新(ニュース|コラム)は\d+月\d+日公開のID\d+「[\s\S]*?」/g, '最新$1')
+  .replace(/[0-9][0-9,.]*/g, '#');
 const insightsBeforeNarrative = extractInsights(dashboard);
 const comprehensiveBeforeNarrative = extractComprehensive(dashboard);
 dashboard = updateNarrativeNumbers(dashboard);

@@ -29,8 +29,8 @@ const sourceCuratedByLanguage = Object.fromEntries(supportedTranslationLanguages
   JSON.parse(fs.readFileSync('tenmei-mori/assets/data/static-translations/' + sourceCuratedFiles[language], 'utf8'))
 ]));
 // 翻訳追随は言語ごとに分割pushされることがあり、先行言語だけ新しい世代・キー数になる
-// 中間状態が実在する（例: en/ko/zh/zh_hant が generation 85・4,340キー、残り7言語が
-// generation 84・4,269キー）。全言語のキー集合・世代の一致を前提にせず、各言語の
+// 中間状態が実在する（例: en/ko/zh/zh_hant が generation 87・4,362キー、残り7言語が
+// generation 86・4,360キー）。全言語のキー集合・世代の一致を前提にせず、各言語の
 // entryCountと実キーの一致、世代がmanifest基準以上であることを検証する。
 const sourceCuratedKeyCounts = [];
 for (const language of supportedTranslationLanguages) {
@@ -329,6 +329,32 @@ assert(analysisSummaryText.includes('このダッシュボードが収録する�
   '結語の総件数・総文字数・対象日数を実データの再計算値と一致させます');
 assert(html.includes('<dd id="print-total-summary">' + totalArticleCount + '記事・' + formatAuditNumber(totalArticleChars) + '字</dd>'),
   '印刷概要の静的表示も実データの再計算値と一致させます');
+// 見出し級の数値は同期スクリプトが自動追随させるため、監査でも実データとの
+// 一致を動的に検証する（固定値を書かず、新規記事追加でもそのまま使える）。
+const slashAuditDate = (value) => { const [y, m, d] = String(value).split('/').map(Number); return y + '/' + String(m).padStart(2, '0') + '/' + String(d).padStart(2, '0'); };
+assert(analysisSummaryText.includes(formatJapaneseDate(startDate) + 'から' + formatJapaneseDate(endDate) + 'までの' + inclusiveDays + '日間に、社務所だより（ニュース）' + newsData.length + '本・神籤草子（コラム）' + colData.length + '本、合計' + totalArticleCount + '本'),
+  'Executive Summaryの対象期間・記事数を実データと一致させます');
+assert(analysisSummaryText.includes(('最新ニュースはID' + latestNews.id + '「' + latestNews.title + '」（' + slashAuditDate(latestNews.date) + '、' + formatAuditNumber(newsChars[String(latestNews.id)]) + '字）').replace(/\s+/g, '')),
+  'Executive Summaryの最新ニュースを実データと一致させます');
+assert(analysisSummaryText.includes(('最新コラムはID' + latestColumn.id + '「' + latestColumn.title + '」（' + slashAuditDate(latestColumn.date) + '、' + formatAuditNumber(colChars[String(latestColumn.id)]) + '字）').replace(/\s+/g, '')),
+  'Executive Summaryの最新コラムを実データと一致させます');
+assert(analysisSummaryText.includes('翻訳原文は' + formatAuditNumber(sourceManifest.entryCount) + '件、manifest基準のcuratedも' + formatAuditNumber(sourceManifest.curatedEntryCount) + '件で差し引き未レビューは' + (sourceManifest.entryCount - sourceManifest.curatedEntryCount) + '件'),
+  'Executive Summaryの翻訳件数を本体manifestと一致させます');
+assert(analysisSummaryText.includes(sourceManifest.languages.length + '言語すべてがgeneration' + sourceManifest.curatedGenerationVersion + '・' + formatAuditNumber(sourceManifest.curatedEntryCount) + 'キー'),
+  'Executive Summaryの翻訳世代・キー数を本体manifestと一致させます');
+if (fs.existsSync('tenmei-mori/assets/data/ai-guide-knowledge.json')) {
+  const aiGuideKnowledge = JSON.parse(fs.readFileSync('tenmei-mori/assets/data/ai-guide-knowledge.json', 'utf8'));
+  assert(analysisSummaryText.includes('AI案内知識はversion' + aiGuideKnowledge.version),
+    'Executive SummaryのAI案内知識versionを本体データと一致させます');
+}
+assert(html.includes('記事データ最新公開：' + endDate.toISOString().slice(0, 10) + '（社務所だより ID' + latestNews.id + '／神籤草子 ID' + latestColumn.id + '）'),
+  'ヘッダーの最新公開日・最新IDを実データと一致させます');
+assert(html.includes('<dd id="print-period-summary">' + formatJapaneseDate(startDate) + '〜' + formatJapaneseDate(endDate) + '（' + inclusiveDays + '日間）</dd>'),
+  '印刷概要の対象期間を実データと一致させます');
+assert(html.includes('"label":"全記事データ（' + totalArticleCount + '件）"'),
+  '全記事CSVの件数ラベルを実データと一致させます');
+assert(html.includes('天命乃杜 — ' + inclusiveDays + '日間の軌跡が語るもの'),
+  '総合分析のリード見出しの日数を実データと一致させます');
 // ニュース属性分類は8グループ＋「その他」で全件を覆い、合計が総数と一致する。
 assert(html.includes('publicationDayCount') && html.includes("getElementById('overview-activity-days').innerText = publicationDayCount"), '概要の活動日数は対象日数ではなく実公開日数で表示します');
 assert(html.includes("groupCharData['その他']") && html.includes('groupedNewsIds'),
@@ -342,7 +368,12 @@ assert(html.includes("document.getElementById('print-period-summary').textConten
   '印刷概要の対象期間は実データから算出した値で上書きします');
 assert(inclusiveDays > 0 && endDate >= startDate, '対象期間は実データの最古・最新日から算出できます');
 assert(html.includes('2025年12月10日〜2026年11月22日の348日間'), '前回同期スナップショットの日数を日付範囲から正しく計算します');
-assert(!html.includes('162,787字'), '過去の監査記録にもニュース・コラム合計との算術不整合を残しません');
+// 159本時点（2026年12月1日・2日照合）の本文総文字数は、12月6日公開のID92・ID69分を
+// 含まない100,665字＋62,122字＝162,787字が正しい。171,907字は161本時点の値であり、
+// 159本の記録にそのまま残すと記事数と文字数が矛盾する。
+assert(html.includes('合計162,787字'), '159本時点のスナップショット総文字数を内訳の合計と一致させます');
+assert(!html.includes('ニュース107,211字・コラム64,696字・合計171,907字で、対象期間は2025年12月10日〜2026年11月22日'),
+  '161本時点の文字数を159本時点の記録に残しません');
 assert(html.includes('data-control-id="csv-export-type"') && /"label":"全記事データ（\d+件）"/.test(html), '全記事CSVの件数ラベルの表示形式を保持します');
 assert(html.includes('全記事データ（${totalArticles}件）'), '全記事CSVの件数は実データから算出して表示します');
 assert((html.match(/<th>内容（抜粋）<\/th>/g) || []).length === 2, '両媒体の一覧説明列を統一する必要があります');
@@ -630,7 +661,11 @@ try {
   fs.writeFileSync(tempDashboardFile, html, 'utf8');
   const syncScriptFile = path.resolve('scripts/sync-tenmei-data.mjs');
   const sourceFile = path.resolve(process.env.TENMEI_SOURCE_FILE || 'tenmei-mori/index.html');
-  const syncEnvironment = { ...process.env, TENMEI_SOURCE_FILE: sourceFile, DASHBOARD_FILE: tempDashboardFile };
+  // ヘッダーの確認基準日は同期実行日で更新されるため、冪等性検査では
+  // 現在のヘッダー日付を基準日として渡し、実行日に依存しないようにする。
+  const headerDateMatch = html.match(/GitHub本体リポジトリ確認基準：(\d{4}-\d{2}-\d{2})/);
+  const syncEnvironment = { ...process.env, TENMEI_SOURCE_FILE: sourceFile, DASHBOARD_FILE: tempDashboardFile,
+    TENMEI_SOURCE_COMMIT_DATE: headerDateMatch ? headerDateMatch[1] + 'T00:00:00+09:00' : process.env.TENMEI_SOURCE_COMMIT_DATE };
   let firstSyncOutput = null;
   for (let pass = 0; pass < 2; pass += 1) {
     const result = spawnSync(process.execPath, [syncScriptFile], { cwd: process.cwd(), env: syncEnvironment, encoding: 'utf8' });
@@ -643,6 +678,15 @@ try {
       assert.strictEqual(syncedCopy, firstSyncOutput, '同一ソースへの連続同期で文字数やスナップショットが揺り戻りません');
     }
   }
+  // 新規記事公開直後の再現: 最新コラムの言及が旧記事のまま残った状態から
+  // 同期しても、例外で止まらず最新記事へ置き換わることを検証する。
+  // （旧実装は文章が既に最新IDを名指ししている前提で、ここで必ず失敗した。）
+  const staleLatest = '最新コラムはID' + latestColumn.id + '「' + latestColumn.title + '」';
+  assert(html.includes(staleLatest), '最新コラムの言及が同期前の前提として存在します');
+  fs.writeFileSync(tempDashboardFile, html.replace(staleLatest, '最新コラムはID1「旧記事のタイトル」'), 'utf8');
+  const staleResult = spawnSync(process.execPath, [syncScriptFile], { cwd: process.cwd(), env: syncEnvironment, encoding: 'utf8' });
+  assert.strictEqual(staleResult.status, 0, '最新記事の言及が古い状態からでも同期は正常終了します: ' + (staleResult.stderr || staleResult.stdout));
+  assert.strictEqual(fs.readFileSync(tempDashboardFile, 'utf8'), html, '古い最新記事の言及は同期で最新記事へ置き換わります');
 } finally {
   fs.rmSync(tempSyncDirectory, { recursive: true, force: true });
 }
