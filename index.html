@@ -3268,6 +3268,7 @@ const firstArticleDate = articleDates[0];
 const lastArticleDate = articleDates[articleDates.length - 1];
 const allTimelineDates = dateRange(firstArticleDate, lastArticleDate);
 const activeDayCount = allTimelineDates.length;
+const publicationDayCount = new Set(allArticles.map(a => calendarDateKey(articleDate(a.date)))).size;
 const periodLabel = firstArticleDate.getFullYear() + '年' + (firstArticleDate.getMonth()+1) + '月〜' + lastArticleDate.getFullYear() + '年' + (lastArticleDate.getMonth()+1) + '月';
 const dateLabel = date => (date.getMonth()+1) + '/' + date.getDate();
 const heatmapRange = [calendarDateKey(firstArticleDate), calendarDateKey(lastArticleDate)];
@@ -3295,8 +3296,8 @@ const mNewsChars = sortedMonths.map(m => monthlyStats[m].newsChars);
 // 投稿がない月の平均文字数は「0字」ではなく、算出対象なしとしてnullにする。
 const mNewsAvg = sortedMonths.map(m => monthlyStats[m].newsCnt > 0 ? Math.round(monthlyStats[m].newsChars / monthlyStats[m].newsCnt) : null);
 document.getElementById('meta-period').innerText = periodLabel;
-document.getElementById('overview-activity-days').innerText = activeDayCount;
-document.getElementById('overview-activity-range').innerText = dateLabel(firstArticleDate) + ' → ' + dateLabel(lastArticleDate);
+document.getElementById('overview-activity-days').innerText = publicationDayCount;
+document.getElementById('overview-activity-range').innerText = '対象' + activeDayCount + '日間（' + dateLabel(firstArticleDate) + ' → ' + dateLabel(lastArticleDate) + '）';
 
 // 週別データ：日曜始まりの全週を連続生成し、投稿ゼロ週を残す。
 function startOfSunday(date) {

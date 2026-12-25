@@ -330,6 +330,7 @@ assert(analysisSummaryText.includes('このダッシュボードが収録する�
 assert(html.includes('<dd id="print-total-summary">' + totalArticleCount + '記事・' + formatAuditNumber(totalArticleChars) + '字</dd>'),
   '印刷概要の静的表示も実データの再計算値と一致させます');
 // ニュース属性分類は8グループ＋「その他」で全件を覆い、合計が総数と一致する。
+assert(html.includes('publicationDayCount') && html.includes("getElementById('overview-activity-days').innerText = publicationDayCount"), '概要の活動日数は対象日数ではなく実公開日数で表示します');
 assert(html.includes("groupCharData['その他']") && html.includes('groupedNewsIds'),
   '属性分類の集計外記事を「その他」へ集約して合計をニュース総数と一致させます');
 
