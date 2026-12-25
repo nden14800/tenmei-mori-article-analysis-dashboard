@@ -4427,7 +4427,7 @@ allArticles.forEach(article => {
 });
 // 日番号ごとの出現回数が異なるため、出現1回あたりの公開件数へ正規化する。
 const dayOfMonthExposure = Array(31).fill(0);
-allTimelineDates.forEach(date => { dayOfMonthExposure[date.getDate() - 1] += 1; });
+allTimelineDates.forEach(date => { dayOfMonthExposure[articleDate(date).getDate() - 1] += 1; });
 const dayOfMonthRates = {
   news: dayOfMonthCounts.news.map((count, index) => dayOfMonthExposure[index] ? Math.round(count / dayOfMonthExposure[index] * 100) / 100 : null),
   col: dayOfMonthCounts.col.map((count, index) => dayOfMonthExposure[index] ? Math.round(count / dayOfMonthExposure[index] * 100) / 100 : null)
