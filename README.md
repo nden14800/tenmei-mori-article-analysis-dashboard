@@ -65,6 +65,13 @@
 - **記事分析ダッシュボード（本リポジトリ）** — [nden14800/tenmei-mori-article-analysis-dashboard](https://github.com/nden14800/tenmei-mori-article-analysis-dashboard) / https://tenmei-mori-article-analysis-dashboard.pages.dev/
 - **サービス状況（status）** — 独立したリポジトリではなく、本体リポジトリの `status/` 配下で管理しています。
 
+## 🎨 アイコンシステム
+
+- UIアイコンはLucide 1.96.0のセルフホストSVGスプライトを使用し、Bootstrap Iconsのアイコンフォント依存を廃止しています。
+- スプライトは同一オリジンから取得してページ内に展開するため、外部ドメインのSVG `<use>` 参照制限を回避します。
+- 動的に挿入されるアイコンも監視して変換し、クラス対応・SVGシンボル・アクセシビリティ属性を回帰テストで確認します。
+- ライセンスは `assets/icons/LUCIDE-LICENSE.txt` を参照してください。
+
 ## ⚖️ ライセンス
 
 本体プロジェクトに準じ、本リポジトリは閲覧用公開です。独自素材の再利用条件は本リポジトリの [LICENSE](./LICENSE) をご覧ください（本体リポジトリの LICENSE と同方針です）。ECharts などの第三者ライブラリには、それぞれのライセンスが優先します。
