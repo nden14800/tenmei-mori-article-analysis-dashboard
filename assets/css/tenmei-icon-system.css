@@ -1,5 +1,6 @@
 /* Lucide SVG icons — dashboard-local, theme-aware. */
 .tm-icon-svg{display:inline-block;width:1em;height:1em;flex:0 0 auto;overflow:visible;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .15s ease,transform .15s ease}
+.tm-icon-svg[hidden]{display:none!important}
 .tm-icon-svg::before,.tm-icon-svg::after{content:none!important;display:none!important}
 :where(button:not(:disabled),a):active>.tm-icon-svg,:where(button:not(:disabled),a):active .tm-icon-svg{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.tm-icon-svg{transition:none}:where(button:not(:disabled),a):active>.tm-icon-svg,:where(button:not(:disabled),a):active .tm-icon-svg{transform:none}}
