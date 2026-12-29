@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f
 const html=read('index.html'),js=read('assets/js/tenmei-icon-system.js'),css=read('assets/css/tenmei-icon-system.css'),svg=read('assets/icons/lucide-sprite.svg'),license=read('assets/icons/LUCIDE-LICENSE.txt');
 const classes=new Set([...html.matchAll(/\bbi-[a-z0-9-]+/g)].map(m=>m[0]).filter(x=>x!=='bi-xxx'));
 const m=js.match(/var ICON_MAP=Object\.freeze\((\{[\s\S]*?\})\);/);assert.ok(m,'icon map');
-const map=new Map([...m[1].matchAll(/'(bi-[^']+)'\s*:\s*'([^']+)'/g)].map(x=>[x[1],x[2]]));
+const map=new Map([...m[1].matchAll(/'(bi-[^']+)'\s*:\s*["']([^"']+)["']/g)].map(x=>[x[1],x[2]]));
 assert.equal(map.size,63);for(const c of classes)assert.ok(map.has(c),'unmapped '+c);for(const c of map.keys())assert.ok(classes.has(c),'unused '+c);
 const symbols=new Set([...svg.matchAll(/<symbol\b[^>]*id="tm-icon-([^"]+)"/g)].map(x=>x[1]));assert.equal(symbols.size,51);for(const n of map.values())assert.ok(symbols.has(n),'missing symbol '+n);
 assert.match(js,/new URL\('assets\/icons\/lucide-sprite\.svg',document\.baseURI\)/);assert.match(js,/fetch\(SPRITE_URL,\{credentials:'same-origin'\}\)/);assert.match(js,/document\.importNode\(symbol,true\)/);assert.match(js,/MutationObserver/);
