@@ -9,5 +9,5 @@ assert.equal(map.size,63);for(const c of classes)assert.ok(map.has(c),'unmapped 
 const symbols=new Set([...svg.matchAll(/<symbol\b[^>]*id="tm-icon-([^"]+)"/g)].map(x=>x[1]));assert.equal(symbols.size,52);for(const n of map.values())assert.ok(symbols.has(n),'missing symbol '+n);
 assert.match(js,/new URL\('assets\/icons\/lucide-sprite\.svg',document\.baseURI\)/);assert.match(js,/fetch\(SPRITE_URL,\{credentials:'same-origin'\}\)/);assert.match(js,/document\.importNode\(symbol,true\)/);assert.match(js,/MutationObserver/);
 assert.match(html,/assets\/css\/tenmei-icon-system\.css/);assert.match(html,/assets\/js\/tenmei-icon-system\.js/);assert.doesNotMatch(html,/bootstrap-icons@|bootstrap-icons\.min\.css/);
-assert.match(css,/prefers-reduced-motion/);assert.match(css,/stroke:currentColor/);assert.match(license,/ISC License/);
+assert.match(css,/prefers-reduced-motion/);assert.match(css,/stroke:currentColor/);assert.match(css,/\.tm-icon-svg\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/,'hidden SVG icons must stay hidden even though the icon class sets display:inline-block');assert.match(html,/tenmei-choice__option-check\" aria-hidden=\"true\" hidden/,'custom-choice checkmark starts hidden');assert.match(license,/ISC License/);
 console.log('PASS: '+classes.size+' icon classes, '+map.size+' mappings, '+symbols.size+' SVG symbols.');
