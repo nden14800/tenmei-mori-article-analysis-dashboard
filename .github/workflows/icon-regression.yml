@@ -1,0 +1,21 @@
+name: Icon modernization regression
+on:
+  push:
+    branches: [main, feat/icon-modernization-final]
+    paths: ["index.html","assets/**","tests/icon-system-regression.cjs",".github/workflows/icon-regression.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["index.html","assets/**","tests/icon-system-regression.cjs",".github/workflows/icon-regression.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  icon-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check assets/js/tenmei-icon-system.js
+      - run: node tests/icon-system-regression.cjs
