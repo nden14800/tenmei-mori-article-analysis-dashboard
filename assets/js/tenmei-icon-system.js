@@ -9,7 +9,7 @@
   'bi-filetype-csv': "file-text",
   'bi-search': "search",
   'bi-tags': "tags",
-  'bi-arrow-down-up': "arrow-down-wide-narrow",
+  'bi-arrow-down-up': "arrow-down-up",
   'bi-bookmarks': "bookmark",
   'bi-flower1': "flower-2",
   'bi-bell': "bell",
@@ -85,7 +85,7 @@
   function load(){
     return fetch(SPRITE_URL,{credentials:'same-origin'}).then(function(response){if(!response.ok)throw new Error('SVG sprite HTTP '+response.status);return response.text();}).then(function(source){
       var doc=new DOMParser().parseFromString(source,'image/svg+xml');if(doc.querySelector('parsererror'))throw new Error('Invalid SVG sprite');
-      var symbols=doc.querySelectorAll('symbol[id^="tm-icon-"]');if(symbols.length!==51)throw new Error('Unexpected SVG symbol count: '+symbols.length);
+      var symbols=doc.querySelectorAll('symbol[id^="tm-icon-"]');if(symbols.length!==52)throw new Error('Unexpected SVG symbol count: '+symbols.length);
       var root=document.createElementNS(SVG_NS,'svg');root.setAttribute('aria-hidden','true');root.setAttribute('focusable','false');root.setAttribute('width','0');root.setAttribute('height','0');
       root.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
       Array.prototype.forEach.call(symbols,function(symbol){root.appendChild(document.importNode(symbol,true));});
