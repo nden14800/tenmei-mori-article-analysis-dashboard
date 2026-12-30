@@ -10,6 +10,8 @@ for (const marker of [
   '@media (max-width: 768px)',
   '@media (max-width: 480px)',
   'minmax(0, 1fr)',
+  'grid-template-columns: repeat(3, minmax(0, 1fr))',
+  '.charts-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr))',
   'overscroll-behavior-inline: contain',
   'prefers-reduced-motion: reduce',
   'prefers-color-scheme: dark',
@@ -34,3 +36,8 @@ const registeredChartVars = [...html.slice(dashboardChartsStart, dashboardCharts
 assert.deepStrictEqual(registeredChartVars, createdChartVars, 'every chart participates in shared resize, reset, and print handling');
 
 console.log('Dashboard responsive regression checks passed.');
+
+assert.match(css, /\.charts-grid-3\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'three-column sections must actually use three aligned tracks on wide screens');
+assert.match(css, /@media \(max-width:\s*1024px\)[\s\S]*?\.charts-grid-3\s*\{[^}]*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s, 'three-column sections must step down to two columns on medium screens');
+assert.match(css, /@media \(max-width:\s*768px\)[\s\S]*?\.charts-grid-3\s*\{[^}]*minmax\(0,\s*1fr\)/s, 'three-column sections must become one column on small screens');
+assert.doesNotMatch(css, /\.charts-grid-3 > \.chart-card:last-child:nth-child\(odd\)/, 'three-column layout must not use a two-column odd-last-card expansion rule');

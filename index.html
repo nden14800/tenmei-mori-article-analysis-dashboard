@@ -306,11 +306,19 @@ h1.site-title {
 .dashboard-toc a:hover { color: var(--tm-accent); border-bottom-color: var(--tm-gold); }
 
 /* ---------- チャート単位（カード廃止） ---------- */
-.charts-grid, .charts-grid-3, .advanced-charts-grid {
+.charts-grid, .advanced-charts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 40px;
   row-gap: 48px;
+  align-items: start;
+}
+/* The explicitly three-column sections use three equal tracks on wide screens. */
+.charts-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 40px;
   align-items: start;
 }
 .chart-card { min-width: 0; border-top: 1px solid var(--tm-border); padding-top: 24px; }
@@ -320,8 +328,7 @@ h1.site-title {
 .charts-grid-3 > .chart-card:only-child,
 .advanced-charts-grid > .chart-card:only-child { grid-column: 1 / -1; }
 .charts-grid > .chart-card.heatmap-card { grid-column: 1 / -1; }
-.charts-grid > .chart-card:last-child:nth-child(odd),
-.charts-grid-3 > .chart-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.charts-grid > .chart-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .advanced-charts-grid:not(.advanced-charts-grid-extra) > .advanced-chart-card:last-child { grid-column: 1 / -1; }
 .pareto-chart-hidden { display: none; }
 .chart-title {
@@ -532,7 +539,8 @@ h1.site-title {
 
 /* ---------- レスポンシブ（1024 / 768 / 480） ---------- */
 @media (max-width: 1024px) {
-  .charts-grid, .charts-grid-3, .advanced-charts-grid { grid-template-columns: minmax(0, 1fr); }
+  .charts-grid, .advanced-charts-grid { grid-template-columns: minmax(0, 1fr); }
+  .charts-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
   .tool-band { grid-template-columns: minmax(0, 1fr); }
   header { grid-template-columns: 64px minmax(0, 1fr); }
   .header-meta { grid-column: 1 / -1; text-align: left; }
@@ -540,6 +548,7 @@ h1.site-title {
   .advanced-chart-wide .chart-box-advanced { height: 480px; }
 }
 @media (max-width: 768px) {
+  .charts-grid-3 { grid-template-columns: minmax(0, 1fr); }
   header { padding: 32px 16px 24px; column-gap: 16px; }
   header::after { left: 16px; }
   .container { padding: 8px 16px 48px; }
