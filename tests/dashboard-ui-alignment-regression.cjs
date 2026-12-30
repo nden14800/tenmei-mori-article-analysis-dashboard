@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+const start = html.indexOf('<style id="tenmei-dashboard-design">');
+assert.notEqual(start, -1, 'single dashboard design stylesheet exists');
+const css = html.slice(start, html.indexOf('</style>', start));
+assert.match(css, /追加整列契約/, 'shared alignment contract is present');
+assert.match(css, /:where\(button, input, select, textarea, \.dashboard-toc a, \[role="button"\]\)/, 'all dashboard controls share box sizing and typography');
+assert.match(css, /line-height: 1\.45;/, 'button text uses a normalized line-height');
+assert.match(css, /align-items: center;[\s\S]*?justify-content: center;/, 'interactive controls center their contents');
+assert.match(css, /overflow-wrap: anywhere;/, 'long control labels can wrap without breaking adjacent layout');
+assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, 'chart layout remains two columns');
+assert.doesNotMatch(css, /\.charts-grid-3\s*\{[^}]*grid-template-columns:\s*repeat\(3,/, 'chart layout does not regress to three columns');
+assert.match(css, /@media \(max-width: 768px\)[\s\S]*?\.tool-band \{ grid-template-columns: minmax\(0, 1fr\);/, 'tool controls stack on narrow screens');
+console.log('Dashboard UI alignment regression checks passed.');
