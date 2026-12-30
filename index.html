@@ -306,19 +306,11 @@ h1.site-title {
 .dashboard-toc a:hover { color: var(--tm-accent); border-bottom-color: var(--tm-gold); }
 
 /* ---------- チャート単位（カード廃止） ---------- */
-.charts-grid, .advanced-charts-grid {
+.charts-grid, .charts-grid-3, .advanced-charts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 40px;
   row-gap: 48px;
-  align-items: start;
-}
-/* The explicitly three-column sections use three equal tracks on wide screens. */
-.charts-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 32px;
-  row-gap: 40px;
   align-items: start;
 }
 .chart-card { min-width: 0; border-top: 1px solid var(--tm-border); padding-top: 24px; }
@@ -328,7 +320,8 @@ h1.site-title {
 .charts-grid-3 > .chart-card:only-child,
 .advanced-charts-grid > .chart-card:only-child { grid-column: 1 / -1; }
 .charts-grid > .chart-card.heatmap-card { grid-column: 1 / -1; }
-.charts-grid > .chart-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.charts-grid > .chart-card:last-child:nth-child(odd),
+.charts-grid-3 > .chart-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .advanced-charts-grid:not(.advanced-charts-grid-extra) > .advanced-chart-card:last-child { grid-column: 1 / -1; }
 .pareto-chart-hidden { display: none; }
 .chart-title {
@@ -539,8 +532,7 @@ h1.site-title {
 
 /* ---------- レスポンシブ（1024 / 768 / 480） ---------- */
 @media (max-width: 1024px) {
-  .charts-grid, .advanced-charts-grid { grid-template-columns: minmax(0, 1fr); }
-  .charts-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
+  .charts-grid, .charts-grid-3, .advanced-charts-grid { grid-template-columns: minmax(0, 1fr); }
   .tool-band { grid-template-columns: minmax(0, 1fr); }
   header { grid-template-columns: 64px minmax(0, 1fr); }
   .header-meta { grid-column: 1 / -1; text-align: left; }
@@ -548,7 +540,6 @@ h1.site-title {
   .advanced-chart-wide .chart-box-advanced { height: 480px; }
 }
 @media (max-width: 768px) {
-  .charts-grid-3 { grid-template-columns: minmax(0, 1fr); }
   header { padding: 32px 16px 24px; column-gap: 16px; }
   header::after { left: 16px; }
   .container { padding: 8px 16px 48px; }
@@ -634,6 +625,43 @@ h1.site-title {
   .summary-editorial { max-width: none; }
   .summary-lead { font-size: 16pt; }
   .summary-subheading { font-size: 13pt; break-after: avoid-page; }
+}
+
+/* ---------- 共通操作UIの整列・折返し安定化 ---------- */
+.tool-band { align-items: start; }
+.tool-band > * { min-width: 0; }
+.chart-interaction-actions, .export-actions {
+  align-content: start;
+  min-width: 0;
+}
+.line-style-selector { min-width: 0; min-height: var(--control-height); }
+.line-style-button, .chart-reset-button, .export-button, .theme-toggle-button {
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.filter-bar { align-items: end; }
+.filter-bar > * { min-width: 0; }
+.news-bulletin-select-wrap, .column-library-select-wrap {
+  width: min(100%, 280px);
+  min-width: min(200px, 100%);
+}
+.news-bulletin-filter-control, .column-library-filter-control {
+  align-items: center;
+  min-width: 0;
+}
+.tabs { align-items: stretch; }
+.tab-btn { display: inline-flex; align-items: center; justify-content: center; }
+.dashboard-toc ul { align-items: stretch; }
+.dashboard-toc a { flex: 0 0 auto; }
+.table-wrap { scrollbar-gutter: stable; }
+@media (max-width: 768px) {
+  .tool-band { gap: 24px; padding: 20px 16px; }
+  .chart-interaction-actions, .export-actions { gap: 8px; }
+  .filter-bar { gap: 12px; }
+  .news-bulletin-select-wrap, .column-library-select-wrap { width: 100%; }
 }
 </style>
 </head>
