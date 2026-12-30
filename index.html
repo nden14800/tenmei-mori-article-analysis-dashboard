@@ -664,35 +664,43 @@ h1.site-title {
   .news-bulletin-select-wrap, .column-library-select-wrap { width: 100%; }
 }
 
-/* 追加整列契約: すべての通常操作部品で文字の基準線・高さ・折返しを統一。 */
+/* 追加整列契約: 通常操作部品の高さ・文字・アイコンの中央線を同じ基準に統一。 */
 :where(button, input, select, textarea, .dashboard-toc a, [role="button"]) {
   box-sizing: border-box;
   font-family: inherit;
 }
-:where(button, .line-style-button, .chart-reset-button, .export-button, .theme-toggle-button, .sort-button, .tab-btn) {
-  line-height: 1.45;
-  vertical-align: middle;
-  overflow-wrap: anywhere;
-}
-:where(button, .line-style-button, .chart-reset-button, .export-button, .theme-toggle-button, .sort-button, .tab-btn) > :is(i, svg, img) {
-  flex: 0 0 auto;
-  line-height: 1;
-  vertical-align: middle;
-}
-:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
-  line-height: 1.45;
-}
-.tool-band, .tool-band > *, .chart-interaction-actions, .export-actions,
-.filter-bar, .filter-bar > *, .csv-export-control { min-width: 0; }
-.chart-interaction-actions, .export-actions { align-items: center; align-content: flex-start; }
-.line-style-selector, .line-style-button, .chart-reset-button, .export-button, .theme-toggle-button {
+:where(button, [role="button"], .line-style-button, .chart-reset-button, .export-button, .theme-toggle-button, .sort-button, .tab-btn, .dashboard-toc a) {
   min-height: var(--control-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: .5rem;
+  padding-block: 10px;
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
 }
-.tab-btn { min-height: var(--control-height); }
-.dashboard-toc a { display: inline-flex; align-items: center; justify-content: center; line-height: 1.4; }
+:where(button, [role="button"], .line-style-button, .chart-reset-button, .export-button, .theme-toggle-button, .sort-button, .tab-btn, .dashboard-toc a) > :is(i, svg, img) {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  line-height: 1;
+  vertical-align: middle;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  font: inherit;
+  line-height: 1.4;
+}
+:where(label, .line-style-label, .csv-export-control > label) { line-height: 1.5; }
+.tool-band, .tool-band > *, .chart-interaction-actions, .export-actions,
+.filter-bar, .filter-bar > *, .csv-export-control { min-width: 0; }
+.chart-interaction-actions, .export-actions { align-items: center; align-content: flex-start; }
+.line-style-selector { display: inline-flex; align-items: center; gap: 8px; }
+.tab-btn { padding-block: 10px; }
+.dashboard-toc a { white-space: nowrap; }
 @media (max-width: 768px) {
   .tool-band { grid-template-columns: minmax(0, 1fr); }
   .chart-interaction-actions, .export-actions { align-items: stretch; }
