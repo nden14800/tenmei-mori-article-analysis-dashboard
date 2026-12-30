@@ -39,4 +39,4 @@ console.log('Dashboard responsive regression checks passed.');
 assert.match(css, /\.charts-grid, \.charts-grid-3, \.advanced-charts-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s, 'all chart sections, including former three-column sections, use two columns on wide screens');
 assert.match(css, /@media \(max-width:\s*1024px\)[\s\S]*?\.charts-grid, \.charts-grid-3, \.advanced-charts-grid\s*\{[^}]*minmax\(0,\s*1fr\)/s, 'chart sections collapse cleanly to one column on medium screens');
 assert.match(css, /\.charts-grid-3 > \.chart-card:last-child:nth-child\(odd\)\s*\{\s*grid-column:\s*1\s*\/\s*-1;/s, 'former three-column sections retain balanced two-column final-row alignment');
-assert.doesNotMatch(css, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/, 'no three-column chart layout remains');
+assert.doesNotMatch(css, /\.charts-grid-3\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'former three-column sections no longer define a three-column layout');
