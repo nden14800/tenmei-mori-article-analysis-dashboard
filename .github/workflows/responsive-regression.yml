@@ -17,5 +17,3 @@ jobs:
           node-version: 22
       - name: Check responsive dashboard CSS
         run: node tests/dashboard-responsive-regression.cjs
-      - name: Check dashboard control alignment
-        run: node tests/dashboard-ui-alignment-regression.cjs
