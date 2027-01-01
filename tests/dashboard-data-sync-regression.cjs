@@ -166,12 +166,24 @@ const sourceJsonPaths = [
 ];
 const existingSourceJson = sourceJsonPaths.map((file) => fs.existsSync(file));
 assert(!existingSourceJson.some(Boolean) || existingSourceJson.every(Boolean), '本体の記事JSONが一部だけ存在します。3ファイル揃うまで検査しません。');
-const sourceArticles = existingSourceJson.every(Boolean)
+const loadedSourceArticles = existingSourceJson.every(Boolean)
   ? loadSourceArticlesFromJson()
   : {
       news: Function('"use strict"; return (' + extractSourceArray('const newsData = [') + ')')(),
       columns: Function('"use strict"; return (' + extractSourceArray('const columnData = [') + ')')(),
     };
+// 予約公開ゲート: publishAtが未来の記事は公開時刻までダッシュボードへ
+// 取り込まれないため、監査の期待値も公開済み記事だけで組み立てる。
+const auditNow = process.env.TENMEI_SYNC_NOW ? Date.parse(process.env.TENMEI_SYNC_NOW) : Date.now();
+assert(Number.isFinite(auditNow), 'TENMEI_SYNC_NOWを解釈できます');
+const publishedOnlyForAudit = (items) => items.filter((item) => {
+  const publishTime = item && item.publishAt ? Date.parse(item.publishAt) : NaN;
+  return !Number.isFinite(publishTime) || publishTime <= auditNow;
+});
+const sourceArticles = {
+  news: publishedOnlyForAudit(loadedSourceArticles.news),
+  columns: publishedOnlyForAudit(loadedSourceArticles.columns),
+};
 const sourceNewsData = sourceArticles.news;
 const sourceColData = sourceArticles.columns;
 const contentHash = (content) => crypto.createHash('sha256').update(String(content || ''), 'utf8').digest('hex');

@@ -193,6 +193,18 @@ if (articleJsonEnvProvided || existingArticleJson.every(Boolean)) {
   colSource = evalArray(getArray(source, 'const columnData = ['));
   sourceMode = 'index-html';
 }
+// 予約公開ゲート: publishAtが未来の記事は、公開時刻までダッシュボードへ
+// 取り込まない。件数・総文字数・最新記事の言及が本体サイトの表示と
+// 食い違わないようにするためで、公開時刻を過ぎた後の自動同期で入る。
+// TENMEI_SYNC_NOWは回帰確認用に同期時刻を固定する。
+const syncNow = process.env.TENMEI_SYNC_NOW ? Date.parse(process.env.TENMEI_SYNC_NOW) : Date.now();
+if (!Number.isFinite(syncNow)) throw new Error('TENMEI_SYNC_NOWを解釈できません: ' + process.env.TENMEI_SYNC_NOW);
+const publishedOnly = (items) => items.filter((item) => {
+  const publishTime = item && item.publishAt ? Date.parse(item.publishAt) : NaN;
+  return !Number.isFinite(publishTime) || publishTime <= syncNow;
+});
+newsSource = publishedOnly(newsSource);
+colSource = publishedOnly(colSource);
 const news = newsSource.map(a => ({id:a.id,title:a.title,date:a.date,time:a.time||'',tag:a.tag||'',tagColor:a.tagColor||'',borderColor:a.borderColor||'',desc:a.desc||'',content:''}));
 const cols = colSource.map(a => ({id:a.id,title:a.title,date:a.date,category:a.category||'',icon:a.icon||'',colorClass:a.colorClass||'',desc:a.desc||'',content:''}));
 if (!news.length || !cols.length) throw new Error('article arrays are empty');
@@ -569,7 +581,9 @@ function updateNarrativeNumbers(text) {
 }
 const maskNumbers = (value) => value
   .replace(/最新(ニュース|コラム)はID\d+「[\s\S]*?」（\d{4}\/\d{2}\/\d{2}、[\d,]+字）/g, '最新$1')
-  .replace(/最新(ニュース|コラム)は\d+月\d+日公開のID\d+「[\s\S]*?」/g, '最新$1')
+  // 題名自体に「」を含む記事（例: Ver.5.0「紙面の杜」）でも、閉じ括弧の
+  // 直後が読点か「である」の箇所までを題名として扱い、マスク範囲を揃える。
+  .replace(/最新(ニュース|コラム)は\d+月\d+日公開のID\d+「[\s\S]*?」(?=、|である)/g, '最新$1')
   .replace(/[0-9][0-9,.]*/g, '#');
 const insightsBeforeNarrative = extractInsights(dashboard);
 const comprehensiveBeforeNarrative = extractComprehensive(dashboard);
