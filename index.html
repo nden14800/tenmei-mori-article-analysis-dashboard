@@ -4,8 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>運勢・天命乃杜 — 記事分析ダッシュボード</title>
+<meta name="description" content="天命乃杜（tenmei-mori）の社務所だより・神籤草子の記事数、文字数、分類、公開ペースを分析するダッシュボードです。">
+<meta property="og:title" content="運勢・天命乃杜 — 記事分析ダッシュボード">
+<meta property="og:description" content="天命乃杜の記事データ（本数・文字数・分類・公開ペース）の分析ダッシュボードです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tenmei-mori-article-analysis-dashboard.pages.dev/">
+<meta property="og:image" content="https://tenmei-mori.pages.dev/favicon/web-app-manifest-512x512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5f4f0">
 <!-- 旧 /favicon/ のHTMLフォールバックを取得したブラウザの失敗キャッシュを避けるための初回版。以後は固定する。 -->
-<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=20261118.1" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=20270101" sizes="any" />
 <link rel="icon" type="image/png" href="favicon/favicon-96x96.png?v=20261118.1" sizes="96x96" />
 <link rel="shortcut icon" type="image/x-icon" href="favicon/favicon.ico?v=20261118.1" />
 <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=20261118.1" />
@@ -671,7 +679,7 @@ h1.site-title {
 <body>
 
 <header>
-  <div class="header-kamon"><img src="favicon/favicon.svg?v=20261118.1" width="64" height="64" alt="天命乃杜 記事分析ダッシュボードの紋章" fetchpriority="high"></div>
+  <div class="header-kamon"><img src="favicon/favicon.svg?v=20270101" width="64" height="64" alt="天命乃杜 記事分析ダッシュボードの紋章" fetchpriority="high"></div>
   <h1 class="site-title">運勢・天命乃杜 — 記事分析ダッシュボード</h1>
   <p class="subtitle">記事の公開傾向・構成・文字数を多角的に分析</p>
   <p class="header-meta">分析対象期間: <span id="meta-period">--</span> &ensp;|&ensp; 社務所だより: <span id="meta-news-count">--</span>記事 &ensp;|&ensp; 神籤草子: <span id="meta-col-count">--</span>記事</p>
@@ -6343,7 +6351,7 @@ function sortTable(type, key) {
   }
 }
 
-// Unicode記号ではなく、本サイトと同じBootstrap Iconsで並べ替え状態を示す。
+// Unicode記号ではなく、本体と同じLucide SVGアイコン（旧bi-*クラス互換）で並べ替え状態を示す。
 function updateSortHeaders(type) {
   const activeKey = type === 'news' ? newsSortKey : colSortKey;
   const direction = type === 'news' ? newsSortDir : colSortDir;
@@ -6464,6 +6472,6 @@ window.setTimeout(() => recoverUnrenderedDashboardCharts(true), 2400);
 
 
 </script>
-</body>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8197e5ffeffa4293b7b53ab4d1b93585"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>
 
