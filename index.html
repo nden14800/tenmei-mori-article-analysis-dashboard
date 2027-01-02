@@ -3938,22 +3938,23 @@ chartTagBubble.setOption({
     backgroundColor: DASH.tooltipBg, textStyle: { color: DASH.surface2, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 }
   },
   legend: { data: ['社務所だよりのタグ', '神籤草子のカテゴリ'], bottom: 0, textStyle: { color: DASH.muted, fontFamily: "'Zen Kaku Gothic New', sans-serif", fontSize: 14 } },
-  grid: { left: '10%', right: '10%', bottom: '20%', top: '15%', containLabel: true },
-  xAxis: { type: 'value', min: 0, minInterval: 1, name: '記事数', nameLocation: 'middle', nameGap: 30, nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
-  yAxis: { type: 'value', min: 0, name: '平均文字数', nameLocation: 'middle', nameGap: 52, nameRotate: 90, nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
+  // 狭幅でも軸名・目盛・右端の大バブルとラベルが切れないよう余白はpx固定。y軸名は上端に横書き、y目盛はk表記、x軸は最大値の右に余白を取る。
+  grid: { left: 14, right: 10, bottom: 72, top: 52, containLabel: true },
+  xAxis: { type: 'value', min: -1.2, max: value => Math.ceil(value.max * 1.22), minInterval: 1, name: '記事数', nameLocation: 'middle', nameGap: 30, nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v < 0 ? '' : v }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
+  yAxis: { type: 'value', min: 0, name: '平均文字数', nameLocation: 'end', nameGap: 14, nameTextStyle: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" }, axisLabel: { color: DASH.muted, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif", formatter: v => v >= 1000 ? (v / 1000) + 'k' : v }, splitLine: { lineStyle: { type: 'dashed', color: DASH.surface2 } } },
   series: [
     { name: '社務所だよりのタグ', type: 'scatter', symbol: 'circle',
       data: bubbleData.filter(d => d.value[3] === 'news'),
       itemStyle: { color: DASH.red, opacity: .78, borderColor: DASH.surface, borderWidth: 1 },
-      symbolSize: p => Math.max(10, Math.sqrt(p[2]) * 0.4),
-      label: { show: true, formatter: '{b}', position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+      symbolSize: p => Math.max(10, Math.sqrt(p[2]) * 0.32),
+      label: { show: true, formatter: p => { const n = String(p.name || ''); if (n.length <= 7) return n; const i = n.indexOf('・'); const cut = i > 0 ? i + 1 : Math.max(3, n.length - 6); return n.slice(0, cut) + '\n' + n.slice(cut); }, position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
       labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
       emphasis: { label: { show: true, fontWeight: 700 } } },
     { name: '神籤草子のカテゴリ', type: 'scatter', symbol: 'diamond',
       data: bubbleData.filter(d => d.value[3] === 'col'),
       itemStyle: { color: DASH.gold, opacity: .85, borderColor: DASH.surface, borderWidth: 1 },
-      symbolSize: p => Math.max(10, Math.sqrt(p[2]) * 0.4),
-      label: { show: true, formatter: '{b}', position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
+      symbolSize: p => Math.max(10, Math.sqrt(p[2]) * 0.32),
+      label: { show: true, formatter: p => { const n = String(p.name || ''); if (n.length <= 7) return n; const i = n.indexOf('・'); const cut = i > 0 ? i + 1 : Math.max(3, n.length - 6); return n.slice(0, cut) + '\n' + n.slice(cut); }, position: 'top', color: DASH.ink2, fontSize: 14, fontFamily: "'Zen Kaku Gothic New', sans-serif" },
       labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
       emphasis: { label: { show: true, fontWeight: 700 } } }
   ]
@@ -4886,7 +4887,7 @@ function addSankeyNode(name, label, depth, color) {
   const sankeyGroups = classificationCounts.filter(row => row.count >= 4)
     .map(row => ({ label: row.classification, rows: rows.filter(a => a.classification === row.classification) }));
   const sankeyOtherRows = rows.filter(a => (classificationCounts.find(row => row.classification === a.classification)?.count || 0) < 4);
-  if (sankeyOtherRows.length) sankeyGroups.push({ label: 'その他分類（各4本未満）', rows: sankeyOtherRows });
+  if (sankeyOtherRows.length) sankeyGroups.push({ label: 'その他分類', rows: sankeyOtherRows }) // 狭幅で右端の文字数帯ラベルと重なるためノード名は短縮（集約条件は洞察文に明記）;
   sankeyGroups.forEach(group => {
     const classification = group.label;
     const classId = 'class:' + medium + ':' + classification;
@@ -5060,8 +5061,8 @@ setAdvancedOption(chartAdvancedPareto, 'chart-advanced-pareto', {
     return '<strong>' + paretoFullLabels[i] + '</strong><br>記事数: ' + paretoValues[i] + '件<br>累積構成比: ' + paretoPercent[i] + '%';
   }},
   legend: { data: ['社務所だより', '神籤草子', 'その他分類'], bottom: 0, textStyle: advancedFontText },
-  grid: { left: 124, right: 116, top: 48, bottom: 72, containLabel: true },
-  xAxis: { type: 'value', min: 0, name: '記事数', axisLabel: advancedFontText, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
+  grid: { left: 124, right: 116, top: 48, bottom: 94, containLabel: true },
+  xAxis: { type: 'value', min: 0, name: '記事数', nameLocation: 'middle', nameGap: 30, axisLabel: advancedFontText, splitLine: { lineStyle: { color: DASH.surface2, type: 'dashed' } } },
   yAxis: { type: 'category', inverse: true, data: paretoFullLabels,
     axisLabel: { ...advancedFontText, width: 116, overflow: 'break', hideOverlap: false },
     axisLine: { lineStyle: { color: DASH.line } } },
@@ -5341,8 +5342,8 @@ function calculateLorenzCurve(type) {
 }
 const lorenzNews=calculateLorenzCurve('news');
 const lorenzCol=calculateLorenzCurve('col');
-const lorenzNewsName='ニュース（ジニ係数 '+lorenzNews.gini.toFixed(3)+'）';
-const lorenzColName='コラム（ジニ係数 '+lorenzCol.gini.toFixed(3)+'）';
+const lorenzNewsName='ニュース（ジニ'+lorenzNews.gini.toFixed(3)+'）';
+const lorenzColName='コラム（ジニ'+lorenzCol.gini.toFixed(3)+'）';
 const chartAdvancedLorenz=createAdvancedChart('chart-advanced-lorenz');
 setAdvancedOption(chartAdvancedLorenz,'chart-advanced-lorenz',{
   textStyle:{fontFamily:advancedFont},
@@ -5596,7 +5597,7 @@ function polishDashboardChartOptions() {
      }
      return entry;
     });
-    return {...legend,data,type:'scroll',top:null,bottom:5,left:'center',right:null,selectedMode:'multiple',itemWidth:18,itemHeight:10,itemGap:14,icon:'roundRect',textStyle:{...legend.textStyle,fontFamily:font,color:DASH.ink2,fontSize: 14},pageTextStyle:{fontFamily:font,color:DASH.ink2,fontSize: 14},pageIconSize:16,pageButtonItemGap:8};
+    return {...legend,data,type:chart.getDom?.()?.id==='chart-advanced-lorenz'?'plain':'scroll',top:null,bottom:5,left:'center',right:null,selectedMode:'multiple',itemWidth:18,itemHeight:10,itemGap:14,icon:'roundRect',textStyle:{...legend.textStyle,fontFamily:font,color:DASH.ink2,fontSize: 14},pageTextStyle:{fontFamily:font,color:DASH.ink2,fontSize: 14},pageIconSize:16,pageButtonItemGap:8};
    });
    if(current.calendar?.length)option.calendar=current.calendar.map(calendar=>({...calendar,itemStyle:{...calendar.itemStyle,borderColor:DASH.surface,borderWidth:1},dayLabel:{...calendar.dayLabel,color:DASH.muted,fontFamily:font,fontSize: 14},monthLabel:{...calendar.monthLabel,color:DASH.ink2,fontFamily:font,fontSize: 14},yearLabel:{...calendar.yearLabel,color:DASH.ink2,fontFamily:font,fontSize:14}}));
    chart.setOption(option);

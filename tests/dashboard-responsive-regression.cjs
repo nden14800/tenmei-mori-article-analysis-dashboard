@@ -40,3 +40,13 @@ assert.match(css, /\.charts-grid, \.charts-grid-3, \.advanced-charts-grid\s*\{[^
 assert.match(css, /@media \(max-width:\s*1024px\)[\s\S]*?\.charts-grid, \.charts-grid-3, \.advanced-charts-grid\s*\{[^}]*minmax\(0,\s*1fr\)/s, 'chart sections collapse cleanly to one column on medium screens');
 assert.match(css, /\.charts-grid-3 > \.chart-card:last-child:nth-child\(odd\)\s*\{\s*grid-column:\s*1\s*\/\s*-1;/s, 'former three-column sections retain balanced two-column final-row alignment');
 assert.doesNotMatch(css, /\.charts-grid-3\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'former three-column sections no longer define a three-column layout');
+
+// 390px軸ラベル残存修正（2027-01-02 fix-e）の契約
+assert.ok(html.includes("grid: { left: 14, right: 10, bottom: 72, top: 52, containLabel: true }"), 'tag-bubble grid margins are px-fixed for narrow widths');
+assert.ok(html.includes("name: '平均文字数', nameLocation: 'end', nameGap: 14"), 'tag-bubble y-axis name sits at the top, clear of tick labels');
+assert.ok(html.includes("max: value => Math.ceil(value.max * 1.22)"), 'tag-bubble x-axis keeps headroom for the largest bubble label');
+assert.ok(html.includes("sankeyGroups.push({ label: 'その他分類', rows: sankeyOtherRows })"), 'sankey other-class node label stays short enough to clear length-band labels');
+assert.ok(html.includes("grid: { left: 124, right: 116, top: 48, bottom: 94, containLabel: true }")
+  && html.includes("name: '記事数', nameLocation: 'middle', nameGap: 30, axisLabel: advancedFontText"), 'pareto axis name is centered below ticks with bottom margin');
+assert.ok(html.includes("chart.getDom?.()?.id==='chart-advanced-lorenz'?'plain':'scroll'"), 'lorenz legend wraps instead of paging on narrow widths');
+console.log('Dashboard 390px axis-label regression checks passed.');
