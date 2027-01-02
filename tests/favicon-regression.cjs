@@ -14,8 +14,6 @@ const requiredFiles = [
   'site.webmanifest',
   'web-app-manifest-192x192.png',
   'web-app-manifest-512x512.png',
-  'maskable-192x192.png',
-  'maskable-512x512.png',
 ];
 
 for (const file of requiredFiles) {
@@ -43,9 +41,14 @@ assert.equal(manifest.short_name, '天命乃杜分析', 'Manifestの短縮名が
 assert(manifest.icons.some((icon) => icon.src === 'web-app-manifest-192x192.png' && icon.sizes === '192x192'), '192pxのManifestアイコン参照が不正です。');
 assert(manifest.icons.some((icon) => icon.src === 'web-app-manifest-512x512.png' && icon.sizes === '512x512'), '512pxのManifestアイコン参照が不正です。');
 assert(manifest.icons.some((icon) => icon.purpose === 'any'), 'Manifestにpurpose=anyのアイコンがありません。');
-assert(manifest.icons.some((icon) => icon.src === 'maskable-512x512.png' && icon.purpose === 'maskable'), '余白付きmaskableアイコン参照が不正です。');
-assert(html.includes('property="og:image" content="https://tenmei-mori-article-analysis-dashboard.pages.dev/assets/og-image.png"'), 'OGP画像はダッシュボード自身のドメインを参照してください。');
-assert(fs.existsSync(path.join(root, 'assets', 'og-image.png')), 'OGP専用画像がありません。');
+// maskable/OGP専用PNGはバイナリpush不可のため未着地。実在ファイルのみ参照し、
+// OGP画像は本体ドメインのビルド生成og-image.pngを参照する。
+assert(manifest.icons.every((icon) => icon.purpose === 'any'), 'Manifestは実在するpurpose=anyアイコンのみ参照してください。');
+assert(manifest.icons.every((icon) => fs.existsSync(path.join(faviconDir, icon.src))), 'Manifestのアイコン参照先が実在しません。');
+assert(!JSON.stringify(manifest).includes('maskable'), '未着地のmaskableアイコン参照が残っています。');
+assert(html.includes('property="og:image" content="https://tenmei-mori.pages.dev/assets/og-image.png"'), 'OGP画像は本体ドメインのog-image.pngを参照してください。');
+assert(html.includes('name="twitter:image" content="https://tenmei-mori.pages.dev/assets/og-image.png"'), 'twitter:imageも本体ドメインのog-image.pngを参照してください。');
+assert(!html.includes('tenmei-mori-article-analysis-dashboard.pages.dev/assets/og-image.png'), '未着地のダッシュボードOGP画像参照が残っています。');
 
 assert.equal(fs.existsSync(path.join(root, 'favicon (2)')), false, '旧ファビコンディレクトリが残っています。');
 
