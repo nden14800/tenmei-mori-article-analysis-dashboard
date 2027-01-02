@@ -4,3 +4,4 @@
 .tm-icon-svg::before,.tm-icon-svg::after{content:none!important;display:none!important}
 :where(button:not(:disabled),a):active>.tm-icon-svg,:where(button:not(:disabled),a):active .tm-icon-svg{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.tm-icon-svg{transition:none}:where(button:not(:disabled),a):active>.tm-icon-svg,:where(button:not(:disabled),a):active .tm-icon-svg{transform:none}}
+html.tm-icons-failed i.bi{display:none!important}

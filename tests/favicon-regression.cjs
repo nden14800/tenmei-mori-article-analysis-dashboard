@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const faviconDir = path.join(root, 'favicon');
-assert(html.includes('<div class="header-kamon"><img src="favicon/favicon.svg?v=20261118.1"'), 'ページ内のブランドアイコンはダッシュボード自身のfavicon.svgを使用する必要があります。');
+assert(html.includes('<div class="header-kamon"><img src="favicon/favicon.svg?v=20270102"'), 'ページ内のブランドアイコンはダッシュボード自身のfavicon.svgを使用する必要があります。');
 const requiredFiles = [
   'favicon.svg',
   'favicon.ico',
@@ -14,6 +14,8 @@ const requiredFiles = [
   'site.webmanifest',
   'web-app-manifest-192x192.png',
   'web-app-manifest-512x512.png',
+  'maskable-192x192.png',
+  'maskable-512x512.png',
 ];
 
 for (const file of requiredFiles) {
@@ -21,11 +23,11 @@ for (const file of requiredFiles) {
 }
 
 [
-  '<link rel="icon" type="image/png" href="favicon/favicon-96x96.png?v=20261118.1" sizes="96x96" />',
-  '<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=20261118.1" sizes="any" />',
-  '<link rel="shortcut icon" type="image/x-icon" href="favicon/favicon.ico?v=20261118.1" />',
-  '<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=20261118.1" />',
-  '<link rel="manifest" href="favicon/site.webmanifest?v=20261118.1" />',
+  '<link rel="icon" type="image/png" href="favicon/favicon-96x96.png?v=20270102" sizes="96x96" />',
+  '<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=20270102" sizes="any" />',
+  '<link rel="shortcut icon" type="image/x-icon" href="favicon/favicon.ico?v=20270102" />',
+  '<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=20270102" />',
+  '<link rel="manifest" href="favicon/site.webmanifest?v=20270102" />',
 ].forEach((reference) => {
   assert(html.includes(reference), `検索・ブラウザ向けファビコン宣言が不足しています: ${reference}`);
 });
@@ -40,6 +42,10 @@ assert.equal(manifest.name, '天命乃杜 記事分析ダッシュボード', 'M
 assert.equal(manifest.short_name, '天命乃杜分析', 'Manifestの短縮名がダッシュボード名と一致しません。');
 assert(manifest.icons.some((icon) => icon.src === 'web-app-manifest-192x192.png' && icon.sizes === '192x192'), '192pxのManifestアイコン参照が不正です。');
 assert(manifest.icons.some((icon) => icon.src === 'web-app-manifest-512x512.png' && icon.sizes === '512x512'), '512pxのManifestアイコン参照が不正です。');
+assert(manifest.icons.some((icon) => icon.purpose === 'any'), 'Manifestにpurpose=anyのアイコンがありません。');
+assert(manifest.icons.some((icon) => icon.src === 'maskable-512x512.png' && icon.purpose === 'maskable'), '余白付きmaskableアイコン参照が不正です。');
+assert(html.includes('property="og:image" content="https://tenmei-mori-article-analysis-dashboard.pages.dev/assets/og-image.png"'), 'OGP画像はダッシュボード自身のドメインを参照してください。');
+assert(fs.existsSync(path.join(root, 'assets', 'og-image.png')), 'OGP専用画像がありません。');
 
 assert.equal(fs.existsSync(path.join(root, 'favicon (2)')), false, '旧ファビコンディレクトリが残っています。');
 

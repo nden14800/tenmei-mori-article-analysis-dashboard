@@ -21,7 +21,7 @@ for (const marker of [
 }
 assert.strictEqual((html.match(/<style\b/gi) || []).length, 1, 'design CSS stays in a single block');
 assert.ok((html.match(/!important/g) || []).length <= 6, '!important stays limited to print and reduced-motion');
-assert.ok(html.includes('name="viewport" content="width=device-width, initial-scale=1.0"'), 'viewport meta is present');
+assert.ok(html.includes('name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"'), 'viewport meta is present');
 assert.ok(html.indexOf('全体概要') < html.indexOf('class="tool-band"')
   && html.indexOf('class="tool-band"') < html.indexOf('class="dashboard-toc"')
   && html.indexOf('class="dashboard-toc"') < html.indexOf('投稿の推移'),

@@ -4,13 +4,11 @@
   var ICON_MAP=Object.freeze({
   'bi-moon-stars': "moon-star",
   'bi-file-earmark-pdf': "file-text",
-  'bi-file-earmark-spreadsheet': "file-text",
+  'bi-file-earmark-spreadsheet': "file-spreadsheet",
   'bi-chevron-down': "chevron-down",
-  'bi-filetype-csv': "file-text",
+  'bi-filetype-csv': "file-spreadsheet",
   'bi-search': "search",
-  'bi-tags': "tags",
   'bi-arrow-down-up': "arrow-down-up",
-  'bi-bookmarks': "bookmark",
   'bi-flower1': "flower-2",
   'bi-bell': "bell",
   'bi-snow2': "snowflake",
@@ -64,7 +62,8 @@
   'bi-chevron-left': "chevron-left",
   'bi-chevron-right': "chevron-right",
   'bi-sort-up': "arrow-up-wide-narrow",
-  'bi-sort-down': "arrow-down-wide-narrow"
+  'bi-sort-down': "arrow-down-wide-narrow",
+  'bi-funnel-fill': "funnel"
 });
   var SPRITE_URL=new URL('assets/icons/lucide-sprite.svg',document.baseURI).href;
   var SVG_NS='http://www.w3.org/2000/svg',XLINK_NS='http://www.w3.org/1999/xlink',READY=false;
@@ -85,7 +84,7 @@
   function load(){
     return fetch(SPRITE_URL,{credentials:'same-origin'}).then(function(response){if(!response.ok)throw new Error('SVG sprite HTTP '+response.status);return response.text();}).then(function(source){
       var doc=new DOMParser().parseFromString(source,'image/svg+xml');if(doc.querySelector('parsererror'))throw new Error('Invalid SVG sprite');
-      var symbols=doc.querySelectorAll('symbol[id^="tm-icon-"]');if(symbols.length!==52)throw new Error('Unexpected SVG symbol count: '+symbols.length);
+      var symbols=doc.querySelectorAll('symbol[id^="tm-icon-"]');if(!symbols.length)throw new Error('SVG sprite contains no symbols');if(symbols.length!==52)console.warn('[TenmeiDashboardIcons] Unexpected SVG symbol count: '+symbols.length+' (continuing with available symbols)');
       var root=document.createElementNS(SVG_NS,'svg');root.setAttribute('aria-hidden','true');root.setAttribute('focusable','false');root.setAttribute('width','0');root.setAttribute('height','0');
       root.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
       Array.prototype.forEach.call(symbols,function(symbol){root.appendChild(document.importNode(symbol,true));});
@@ -98,7 +97,7 @@
       if(record.type==='attributes')convert(record.target);
       else record.addedNodes.forEach(function(node){if(node.nodeType===1)refresh(node);});
     });});observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
-    load().then(function(){refresh(document);}).catch(function(error){console.error('[TenmeiDashboardIcons] Sprite load failed; icons were not converted.',error);});
+    load().then(function(){refresh(document);}).catch(function(error){console.error('[TenmeiDashboardIcons] Sprite load failed; icons were not converted.',error);document.documentElement.classList.add('tm-icons-failed');});
     window.TenmeiIconSystem=Object.freeze({refresh:refresh,version:'1.96.0',mappedIcons:Object.keys(ICON_MAP).length});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();

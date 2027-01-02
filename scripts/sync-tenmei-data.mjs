@@ -647,6 +647,59 @@ function updateNarrativeNumbers(text) {
     ? { label: '社務所だより', article: latestNews }
     : { label: '神籤草子', article: latestColumn };
   const perDay = (count) => (Math.round(count / inclusiveDays * 100) / 100).toFixed(2);
+  // 洞察・総合分析の重複文（単発タグ・時刻・曜日・ヒストグラム・中央値・
+  // 四分位・90パーセンタイル・ジニ係数・公開間隔・最新月）も実データへ
+  // 追随させるための再計算。算出方式はチャート実装（advancedQuantile の
+  // 線形補間、calculateLorenzCurve の台形面積）に合わせる。
+  const quantileOf = (values, fraction) => {
+    const sorted = [...values].sort((a, b) => a - b);
+    const position = (sorted.length - 1) * fraction;
+    const lower = Math.floor(position), upper = Math.ceil(position);
+    return sorted[lower] + (sorted[upper] - sorted[lower]) * (position - lower);
+  };
+  const newsCharValues = Object.values(newsChars);
+  const colCharValues = Object.values(colChars);
+  const histBins = (items, charsMap) => {
+    const bins = [0, 0, 0, 0, 0, 0];
+    for (const a of items) {
+      const chars = charsMap[String(a.id)];
+      if (chars <= 300) bins[0]++; else if (chars <= 500) bins[1]++; else if (chars <= 700) bins[2]++;
+      else if (chars <= 900) bins[3]++; else if (chars <= 1200) bins[4]++; else bins[5]++;
+    }
+    return bins;
+  };
+  const newsHist = histBins(news, newsChars);
+  const colHist = histBins(cols, colChars);
+  const giniOf = (values) => {
+    const sorted = [...values].sort((a, b) => a - b);
+    const total = sorted.reduce((sum, value) => sum + value, 0);
+    let cumulative = 0, area = 0, previousShare = 0;
+    for (const value of sorted) {
+      cumulative += value;
+      const share = cumulative / total;
+      area += ((previousShare + share) / 2) * (1 / sorted.length);
+      previousShare = share;
+    }
+    return Math.max(0, Math.min(1, 1 - 2 * area));
+  };
+  const topShare = (values, count, descending) => {
+    const sorted = [...values].sort((a, b) => descending ? b - a : a - b);
+    return percent(sorted.slice(0, count).reduce((sum, value) => sum + value, 0),
+      values.reduce((sum, value) => sum + value, 0));
+  };
+  const newsTopCount = Math.round(news.length / 5);
+  const colTopCount = Math.round(cols.length / 5);
+  const publicationGapsOf = (items) => {
+    const times = items.map((a) => parseDate(a.date)).sort((a, b) => a - b);
+    return times.slice(1).map((time, i) => Math.round((time - times[i]) / 86400000));
+  };
+  const newsGaps = publicationGapsOf(news);
+  const colGaps = publicationGapsOf(cols);
+  const latestMonthDate = new Date(endTime);
+  const latestMonthItems = (items) => items.filter((a) => {
+    const d = new Date(parseDate(a.date));
+    return d.getUTCFullYear() === latestMonthDate.getUTCFullYear() && d.getUTCMonth() === latestMonthDate.getUTCMonth();
+  }).length;
   const genericReplacements = [
     [/(\d+)本は全\d+本の約[\d.]+%/g, (m, n) => n + '本は全' + totalCount + '本の約' + percent(Number(n), totalCount) + '%'],
     [/(\d+)本、全体の約[\d.]+%が公開された/g, (m, n) => n + '本、全体の約' + percent(Number(n), totalCount) + '%が公開された'],
@@ -701,9 +754,9 @@ function updateNarrativeNumbers(text) {
       'その他が' + groupStats['その他'].count + '本・平均' + formatNumber(groupStats['その他'].avg) + '字で最も長く、8グループではシステム関連が' + groupStats['システム関連'].count + '本・平均' + formatNumber(groupStats['システム関連'].avg) + '字、新機能追加が' + groupStats['新機能追加'].count + '本・平均' + formatNumber(groupStats['新機能追加'].avg) + '字、機能改善が' + groupStats['機能改善'].count + '本・平均' + formatNumber(groupStats['機能改善'].avg) + '字、重要事項が' + groupStats['重要事項'].count + '本・平均' + formatNumber(groupStats['重要事項'].avg) + '字'],
     [/お知らせ系は\d+本・平均[\d,]+字で最も短い/g, 'お知らせ系は' + groupStats['お知らせ系'].count + '本・平均' + formatNumber(groupStats['お知らせ系'].avg) + '字で最も短い'],
     [/お知らせ系の平均[\d,]+字に対し/g, 'お知らせ系の平均' + formatNumber(groupStats['お知らせ系'].avg) + '字に対し'],
-    [/ニュース\d+本のうち\d+本（[\d.]+%）は16〜19時台に公開され、17時台と18時台が各\d+本で最多/g,
+    [/ニュース\d+本のうち\d+本（[\d.]+%）は16〜19時台に公開され、(?:17時台と18時台が各\d+本|17時台が\d+本、18時台が\d+本)で最多/g,
       'ニュース' + news.length + '本のうち' + eveningCount + '本（' + percent(eveningCount, news.length) + '%）は16〜19時台に公開され、17時台が' + hourCount(17) + '本、18時台が' + hourCount(18) + '本で最多'],
-    [/曜日別では土曜日\d+本、日曜日\d+本、水曜日\d+本、月曜・金曜が各\d+本だった。コラム\d+本は火曜日\d+本、土曜日\d+本、日曜日\d+本、金曜日\d+本/g,
+    [/曜日別では土曜日\d+本、日曜日\d+本、水曜日\d+本、(?:月曜・金曜が各\d+本|月曜日\d+本、金曜日\d+本)だった。コラム\d+本は火曜日\d+本、土曜日\d+本、日曜日\d+本、金曜日\d+本/g,
       '曜日別では土曜日' + newsWeekdays[6] + '本、日曜日' + newsWeekdays[0] + '本、水曜日' + newsWeekdays[3] + '本、月曜日' + newsWeekdays[1] + '本、金曜日' + newsWeekdays[5] + '本だった。コラム' + cols.length + '本は火曜日' + colWeekdays[2] + '本、土曜日' + colWeekdays[6] + '本、日曜日' + colWeekdays[0] + '本、金曜日' + colWeekdays[5] + '本'],
     [/5区分の内訳は500字未満\d+本（[\d.]+%）、500〜999字\d+本（[\d.]+%）、1,000〜1,999字\d+本（[\d.]+%）、2,000〜3,999字\d+本（[\d.]+%）、4,000字以上\d+本（[\d.]+%）/g,
       '5区分の内訳は500字未満' + allBins[0] + '本（' + percent(allBins[0], totalCount) + '%）、500〜999字' + allBins[1] + '本（' + percent(allBins[1], totalCount) + '%）、1,000〜1,999字' + allBins[2] + '本（' + percent(allBins[2], totalCount) + '%）、2,000〜3,999字' + allBins[3] + '本（' + percent(allBins[3], totalCount) + '%）、4,000字以上' + allBins[4] + '本（' + percent(allBins[4], totalCount) + '%）'],
@@ -711,6 +764,37 @@ function updateNarrativeNumbers(text) {
       '500字未満がニュース' + newsBins[0] + '本・コラム' + colBins[0] + '本、500〜999字がニュース' + newsBins[1] + '本・コラム' + colBins[1] + '本で最多である。1,000〜1,999字はニュース' + newsBins[2] + '本・コラム' + colBins[2] + '本、2,000〜3,999字はニュース' + newsBins[3] + '本・コラム' + colBins[3] + '本、4,000字以上はニュース' + newsBins[4] + '本・コラム' + colBins[4] + '本'],
     [/上位11分類（計\d+本）を表示し、それ以外は「その他」\d+本にまとめている/g,
       '上位11分類（計' + paretoTopSum + '本）を表示し、それ以外は「その他」' + (totalCount - paretoTopSum) + '本にまとめている'],
+    [/\d+種類のタグは1記事だけに付与されており/g, singletonTags + '種類のタグは1記事だけに付与されており'],
+    [/\d+タグ中\d+タグが1記事のみで/g, tagKinds + 'タグ中' + singletonTags + 'タグが1記事のみで'],
+    [/16〜19時台の\d+本は/g, '16〜19時台の' + eveningCount + '本は'],
+    [/ニュースは土曜日\d+本・日曜日\d+本/g, 'ニュースは土曜日' + newsWeekdays[6] + '本・日曜日' + newsWeekdays[0] + '本'],
+    [/ニュースは土曜・日曜の合計が\d+本/g, 'ニュースは土曜・日曜の合計が' + (newsWeekdays[6] + newsWeekdays[0]) + '本'],
+    [/ニュースは300字以下\d+本、301〜500字\d+本、501〜700字\d+本、701〜900字\d+本、901〜1,200字\d+本、1,200字超\d+本/g,
+      'ニュースは300字以下' + newsHist[0] + '本、301〜500字' + newsHist[1] + '本、501〜700字' + newsHist[2] + '本、701〜900字' + newsHist[3] + '本、901〜1,200字' + newsHist[4] + '本、1,200字超' + newsHist[5] + '本'],
+    [/コラムは同じ順に\d+本、\d+本、\d+本、\d+本、\d+本、\d+本/g,
+      'コラムは同じ順に' + colHist.join('本、') + '本'],
+    [/1,200字超はニュース\d+本・コラム\d+本で、長文帯/g, '1,200字超はニュース' + newsHist[5] + '本・コラム' + colHist[5] + '本で、長文帯'],
+    [/ニュースでは1,200字超が\d+本、コラムでは\d+本あり/g, 'ニュースでは1,200字超が' + newsHist[5] + '本、コラムでは' + colHist[5] + '本あり'],
+    [/1,200字超はニュース\d+本・コラム\d+本で合計\d+本、全体の約[\d.]+%/g,
+      '1,200字超はニュース' + newsHist[5] + '本・コラム' + colHist[5] + '本で合計' + (newsHist[5] + colHist[5]) + '本、全体の約' + percent(newsHist[5] + colHist[5], totalCount) + '%'],
+    [/媒体全体の中央値はニュース[\d,]+字、コラム[\d,]+字で、中央50％の範囲はニュース[\d,]+〜[\d,]+字、コラム[\d,]+〜[\d,]+字である/g,
+      '媒体全体の中央値はニュース' + formatNumber(quantileOf(newsCharValues, .5)) + '字、コラム' + formatNumber(quantileOf(colCharValues, .5)) + '字で、中央50％の範囲はニュース' + formatNumber(quantileOf(newsCharValues, .25)) + '〜' + formatNumber(quantileOf(newsCharValues, .75)) + '字、コラム' + formatNumber(quantileOf(colCharValues, .25)) + '〜' + formatNumber(quantileOf(colCharValues, .75)) + '字である'],
+    [/文字数の中央値はニュース[\d,]+字・コラム[\d,]+字、90パーセンタイルはニュース[\d,]+字・コラム[\d,]+字である/g,
+      '文字数の中央値はニュース' + formatNumber(quantileOf(newsCharValues, .5)) + '字・コラム' + formatNumber(quantileOf(colCharValues, .5)) + '字、90パーセンタイルはニュース' + formatNumber(quantileOf(newsCharValues, .9)) + '字・コラム' + formatNumber(quantileOf(colCharValues, .9)) + '字である'],
+    [/ジニ係数はニュース[\d.]+、コラム[\d.]+となり/g,
+      'ジニ係数はニュース' + giniOf(newsCharValues).toFixed(3) + '、コラム' + giniOf(colCharValues).toFixed(3) + 'となり'],
+    [/文字数上位約20％の記事（ニュース\d+本・コラム\d+本）が占める本文量はニュース[\d.]+％、コラム[\d.]+％で、下位約20％ではそれぞれ[\d.]+％・[\d.]+％である/g,
+      '文字数上位約20％の記事（ニュース' + newsTopCount + '本・コラム' + colTopCount + '本）が占める本文量はニュース' + topShare(newsCharValues, newsTopCount, true) + '％、コラム' + topShare(colCharValues, colTopCount, true) + '％で、下位約20％ではそれぞれ' + topShare(newsCharValues, newsTopCount, false) + '％・' + topShare(colCharValues, colTopCount, false) + '％である'],
+    [/直近の公開間隔はニュース\d+日、コラム\d+日となった/g,
+      '直近の公開間隔はニュース' + newsGaps[newsGaps.length - 1] + '日、コラム' + colGaps[colGaps.length - 1] + '日となった'],
+    [/最新記事までの間隔はニュース\d+日、コラム\d+日であった/g,
+      '最新記事までの間隔はニュース' + newsGaps[newsGaps.length - 1] + '日、コラム' + colGaps[colGaps.length - 1] + '日であった'],
+    [/直前記事からの間隔の中央値はニュース[\d.]+日・コラム[\d.]+日である/g,
+      '直前記事からの間隔の中央値はニュース' + quantileOf(newsGaps, .5) + '日・コラム' + quantileOf(colGaps, .5) + '日である'],
+    [/、\d{4}年\d+月はニュース\d+本・コラム\d+本で、ニュースの最新追加日は/g,
+      '、' + latestMonthDate.getUTCFullYear() + '年' + (latestMonthDate.getUTCMonth() + 1) + '月はニュース' + latestMonthItems(news) + '本・コラム' + latestMonthItems(cols) + '本で、ニュースの最新追加日は'],
+    [/\d{4}年\d+月は\d+月\d+日時点の途中経過であり/g,
+      latestMonthDate.getUTCFullYear() + '年' + (latestMonthDate.getUTCMonth() + 1) + '月は' + (latestMonthDate.getUTCMonth() + 1) + '月' + latestMonthDate.getUTCDate() + '日時点の途中経過であり'],
   ];
   const snapshotMatch = updated.match(/<p[^>]*data-source-snapshot-summary[^>]*>[\s\S]*?<\/p>/);
   let snapshotParagraph = null;
